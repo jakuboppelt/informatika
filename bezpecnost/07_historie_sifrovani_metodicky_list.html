@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Metodický list: Historie šifrování</title>
 <link rel="stylesheet" href="../styl.css">
+<script src="../nav.js" defer></script>
 </head>
 <body class="doc">
 <a class="home-fab" href="../index.html" aria-label="Všechny materiály" title="Všechny materiály"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a>
@@ -129,25 +130,25 @@
 <tr><td class="num">14–21</td><td><a href="#a3">Caesar, hrubá síla</a></td><td class="num">8, 9</td><td>dvojice, výklad</td></tr>
 <tr><td class="num">21–33</td><td><a href="#a4">26! a frekvenční analýza, studenti luští</a></td><td class="num">10, 11</td><td>dvojice</td></tr>
 <tr><td class="num">33–40</td><td><a href="#a5">Marie Stuartovna</a></td><td class="num">12</td><td>výklad, otázky</td></tr>
-<tr><td class="num">40–45</td><td><a href="#a6">Shrnutí, exit ticket</a></td><td class="num">23, 24</td><td>písemně</td></tr>
+<tr><td class="num">40–45</td><td><a href="#a6">Shrnutí, exit ticket</a></td><td class="num">27, 28</td><td>písemně</td></tr>
 </tbody></table></div>
 
 <h3>2. hodina · Vigenère až RSA</h3>
 <div class="tl-bar" role="img" aria-label="Rozdělení druhé hodiny do pěti fází">
   <a href="#b1" class="f4">1</a>
   <a href="#b2" class="f10">2 · Vigenère</a>
-  <a href="#b3" class="f9">3 · Enigma</a>
-  <a href="#b4" class="f10">4 · OTP</a>
+  <a href="#b3" class="f10">3 · Enigma</a>
+  <a href="#b4" class="f9">4 · OTP</a>
   <a href="#b5" class="f10">5 · Klíče a RSA</a>
 </div>
 <div class="tbl"><table>
 <thead><tr><th>Čas</th><th>Fáze</th><th>Snímky</th><th>Forma</th></tr></thead>
 <tbody>
 <tr><td class="num">0–4</td><td><a href="#b1">Opakování, otázka na rozehřátí</a></td><td class="num">—</td><td>rozhovor</td></tr>
-<tr><td class="num">4–14</td><td><a href="#b2">Vigenèrova šifra, histogram, Kasiského test</a></td><td class="num">13, 14</td><td>výklad, ukázka</td></tr>
-<tr><td class="num">14–23</td><td><a href="#b3">Enigma, Polsko a Bletchley Park</a></td><td class="num">15, 16</td><td>simulace, výklad</td></tr>
-<tr><td class="num">23–33</td><td><a href="#b4">Kerckhoffs a jednorázová tabulka</a></td><td class="num">17, 18</td><td>ukázka, diskuse</td></tr>
-<tr><td class="num">33–45</td><td><a href="#b5">Počet klíčů, cesta k veřejnému klíči, tabulka souboje, kvíz</a></td><td class="num">19–24</td><td>posuvník, hlasování</td></tr>
+<tr><td class="num">4–14</td><td><a href="#b2">Vigenèrova šifra, Kasiski a odpověď tvůrců</a></td><td class="num">13–15</td><td>výklad, ukázka</td></tr>
+<tr><td class="num">14–27</td><td><a href="#b3">Enigma: vzhled, válec a reflektor, cesta písmene, simulace, Polsko, Bletchley Park a Navahové</a></td><td class="num">16–20</td><td>simulace, výklad</td></tr>
+<tr><td class="num">27–35</td><td><a href="#b4">Kerckhoffs a jednorázová tabulka</a></td><td class="num">21, 22</td><td>ukázka, diskuse</td></tr>
+<tr><td class="num">35–45</td><td><a href="#b5">Počet klíčů, cesta k veřejnému klíči, tabulka souboje, kvíz</a></td><td class="num">23–28</td><td>posuvník, hlasování</td></tr>
 </tbody></table></div>
 <p class="foot">Snímek 25 jsou zdroje, nepoužívá se při výkladu.</p>
 </section>
@@ -203,9 +204,9 @@
 </section>
 
 <section id="a6" class="phase">
-<div class="ph-head"><span class="time">40–45 min</span><h2>6 · Shrnutí a exit ticket</h2><span class="slides-ref">snímky 23, 24</span></div>
+<div class="ph-head"><span class="time">40–45 min</span><h2>6 · Shrnutí a exit ticket</h2><span class="slides-ref">snímky 27, 28</span></div>
 <p class="goal">Ověřit klíčové pojmy a zjistit, co zůstalo nejasné.</p>
-<p>Kvíz na snímku 23 je osm pravdivých a nepravdivých tvrzení. Pro 1. hodinu použij jen první polovinu (Caesar, hrubá síla, substituce, frekvence). Snímek 24 je shrnutí.</p>
+<p>Kvíz na snímku 27 je osm pravdivých a nepravdivých tvrzení. Pro 1. hodinu použij jen první polovinu (Caesar, hrubá síla, substituce, frekvence). Snímek 28 je shrnutí.</p>
 <h3>Exit ticket (psaný na papír)</h3>
 <ol class="plan">
   <li>Proč se dá substituční šifra s 26! klíči prolomit?</li>
@@ -224,38 +225,38 @@
 </section>
 
 <section id="b2" class="phase">
-<div class="ph-head"><span class="time">4–14 min</span><h2>2 · Vigenère a Kasiski</h2><span class="slides-ref">snímky 13, 14</span></div>
+<div class="ph-head"><span class="time">4–14 min</span><h2>2 · Vigenère a Kasiski</h2><span class="slides-ref">snímky 13–15</span></div>
 <p class="goal">Polyalfabetická šifra zakryje četnosti, ale opakování klíče ji prozradí.</p>
 <h3>Učitel dělá</h3>
-<p>Snímek 13: porovnej histogram textu šifrovaného Caesarem (jeden vysoký sloupec) a Vigenèrem (vyrovnaný). Na snímku 14 ukaž Kasiského test: opakující se skupiny, jejich vzdálenosti a dělitelé. Délka klíče se pozná, odhad samotného klíče z krátkého textu je přibližný, což aplikace přímo říká.</p>
+<p>Snímek 13: nejdřív tabulka „text, klíč, posun, šifra“. Projdi s nimi první dvě tři písmena, třeba S + 12 = E, I + 0 = I, F + 9 = O. Pak porovnej histogram textu šifrovaného Caesarem (jeden vysoký sloupec) a Vigenèrem (vyrovnaný). Na snímku 14 ukaž šifrový text, klikni na trojici (třeba EIO) a nech studenty najít, kde se opakuje. Vzdálenosti mezi opakováními jsou dělitelné délkou klíče, ale část trojic je jen náhoda, proto se počítají všechny a vyhraje číslo, které vychází nejčastěji. Odhad samotného klíče z krátkého textu je přibližný, což aplikace říká. <strong>Snímek 15 je odpověď tvůrců:</strong> posuvníkem prodlužuj klíč a sleduj, jak Kasiskému mizí opakování. Z toho plynou tři cesty (delší klíč, klíč stejně dlouhý jako text, stroj, který klíč vyrábí), a třetí je most na Enigmu.</p>
 <details class="q"><summary>„Proč opakování klíče šifru prozradí?“</summary><div class="a"><p>Každé <i>d</i>-té písmeno se šifruje stejným posunem, takže každý sloupec je obyčejný Caesar a frekvenční analýza na něj opět funguje.</p></div></details>
 <div class="note tip"><b class="lbl">Odbočka</b><p>Šifra se jmenuje po Vigenèrovi omylem: poprvé ji popsal Bellaso (1553). Studenti to rádi slyší.</p></div>
 </section>
 
 <section id="b3" class="phase">
-<div class="ph-head"><span class="time">14–23 min</span><h2>3 · Enigma</h2><span class="slides-ref">snímky 15, 16</span></div>
+<div class="ph-head"><span class="time">14–27 min</span><h2>3 · Enigma</h2><span class="slides-ref">snímky 16–20</span></div>
 <p class="goal">Mechanizace šifry, role matematiky a lidských chyb při luštění.</p>
 <h3>Učitel dělá</h3>
-<p>Na snímku 15 studenti zadají text do simulace a všimnou si dvou věcí: stejné písmeno se šifruje pokaždé jinak a <strong>žádné písmeno se nikdy nezašifruje samo na sebe</strong>. Zkouška: zadej výsledek zpět, vznikne původní text. Na snímku 16 projdi postupně Polsko (1932, bomba 1938), předání v roce 1939 a Bletchley Park.</p>
+<p>Snímek 16 je fotografie stroje: ukaž klávesnici, lampovou desku, válce a propojovací desku. Snímek 17 vysvětluje dvě součástky: na válci nech studenty kliknout na písmeno a válec otočit, ať vidí, že stejný vstup vede po otočení jinam, a ukaž dvojice reflektoru. Na snímku 18 nech studenty klikat na klávesy a sledovat cestu písmene (klávesa, tři válce, reflektor, zpět přes válce, lampa) a zeptej se, proč se stejné písmeno šifruje pokaždé jinak: před každým stiskem se otočí pravý válec. Pak tlačítko „Dešifrovat napsané“: stroj se nastaví do stejné počáteční polohy, šifrový text se napíše znovu a na lampách vyjde původní zpráva. Na snímku 19 studenti zadají text do simulace a všimnou si dvou věcí: stejné písmeno se šifruje pokaždé jinak a <strong>žádné písmeno se nikdy nezašifruje samo na sebe</strong>. Zkouška: zadej výsledek zpět, vznikne původní text. Na snímku 20 projdi postupně Polsko (1932, bomba 1938), předání v roce 1939 a Bletchley Park. Poslední karta (1942) jsou <strong>Navahové</strong>: jako protiklad vezmi kód z jazyka, který nepřítel neznal. Zeptej se, proč nešlo o šifru a proč to fungovalo, a vrať se ke čtyřem způsobům utajení ze snímku 3.</p>
 <details class="q"><summary>„Proč bylo důležité, že se písmeno nikdy nezašifruje samo na sebe?“</summary><div class="a"><p>Luštitel pak může vyloučit nastavení, při nichž by se to stalo. Při uhodnutém slově v textu (třeba „WETTERBERICHT“) vyřadí velkou část pozic.</p></div></details>
 <div class="note warn"><b class="lbl">Co z toho plyne</b><p>Silný stroj prolomily matematika a <strong>lidské chyby</strong>. Studenti často čekají jeden geniální nápad. Řekni jim, že realita byla spolupráce Poláků, Britů, matematiků a lingvistů.</p></div>
 </section>
 
 <section id="b4" class="phase">
-<div class="ph-head"><span class="time">23–33 min</span><h2>4 · Kerckhoffs a jednorázová tabulka</h2><span class="slides-ref">snímky 17, 18</span></div>
+<div class="ph-head"><span class="time">27–35 min</span><h2>4 · Kerckhoffs a jednorázová tabulka</h2><span class="slides-ref">snímky 21, 22</span></div>
 <p class="goal">Bezpečnost stojí na klíči, ne na utajení postupu. Existuje nerozluštitelná šifra, ale je nepraktická.</p>
 <h3>Učitel dělá</h3>
-<p>Snímek 17: tři karty o Kerckhoffsově principu, nech studenty odpovědět na otázku, který systém je bezpečnější (veřejný algoritmus, nebo tajný). Snímek 18: vytvoř náhodný klíč, student napíše libovolnou zprávu stejné délky a aplikace ukáže klíč, který z téhož šifrového textu vyrobí jeho zprávu.</p>
+<p>Snímek 21: tři karty o Kerckhoffsově principu, nech studenty odpovědět na otázku, který systém je bezpečnější (veřejný algoritmus, nebo tajný). Snímek 22: vytvoř náhodný klíč, student napíše libovolnou zprávu stejné délky a aplikace ukáže klíč, který z téhož šifrového textu vyrobí jeho zprávu.</p>
 <details class="q"><summary>„Když Eva zachytí šifrový text, může najít zprávu?“ <span class="key">klíčová</span></summary><div class="a"><p>Může najít <strong>jakoukoli</strong> zprávu stejné délky, a právě proto nemá jak poznat pravou. To je Shannonův důkaz dokonalého utajení.</p></div></details>
 </section>
 
 <section id="b5" class="phase">
-<div class="ph-head"><span class="time">33–45 min</span><h2>5 · Klíče a cesta k RSA</h2><span class="slides-ref">snímky 19–24</span></div>
+<div class="ph-head"><span class="time">35–45 min</span><h2>5 · Klíče a cesta k RSA</h2><span class="slides-ref">snímky 23–28</span></div>
 <p class="goal">Problém předání klíče a růst počtu klíčů jako přechod k RSA.</p>
 <h3>Učitel dělá</h3>
-<p>Snímek 19: posuvník počtu lidí ukáže n(n − 1)/2 klíčů. Snímek 20: časová osa 1973–dnes. Snímek 21: tabulka „Souboj tvůrců a luštitelů“, nech studenty tipovat, kdo vyhrál, dřív než ji ukážeš. Snímek 22 je aktivita „Pošli zprávu“ s aplikací, snímek 23 kvíz, snímek 24 shrnutí.</p>
+<p>Snímek 23: posuvník počtu lidí ukáže n(n − 1)/2 klíčů. Snímek 24: časová osa 1973–dnes. Snímek 25: tabulka „Souboj tvůrců a luštitelů“, nech studenty tipovat, kdo vyhrál, dřív než ji ukážeš. Snímek 26 je aktivita „Pošli zprávu“ s aplikací, snímek 27 kvíz, snímek 28 shrnutí.</p>
 <blockquote class="say">„Jak předat klíč tak, abyste se nemuseli předtím potkat? Ještě v roce 1975 by vám každý kryptograf řekl, že to nejde. Příště ukážu, že jde.“</blockquote>
-<h3>Aktivita s aplikací (snímek 22, pokud máš čas)</h3>
+<h3>Aktivita s aplikací (snímek 26, pokud máš čas)</h3>
 <p>Studenti v aplikaci zašifrují větu náhodnou abecedou a pošlou šifrový text sousedovi. Klíč si pošlou zvlášť (třeba ústně). Pak je zeptej: „A co kdyby klíč zachytila Eva?“</p>
 </section>
 
@@ -315,6 +316,7 @@
 <tr><td>„Kód a šifra je totéž.“</td><td>Šifra mění písmena podle pravidla, kód nahrazuje slova nebo věty podle knihy. Kód se musí domluvit dopředu a nepokryje slova, která v knize nejsou.</td></tr>
 <tr><td>„Čím víc klíčů, tím bezpečnější šifra.“</td><td>Substituce má 26! klíčů a padla na frekvenční analýzu. Počet klíčů je nutná, ne postačující podmínka.</td></tr>
 <tr><td>„Šifra je bezpečná, protože ji nikdo nezná.“</td><td>Kerckhoffsův princip: nepřítel postup dříve či později získá. Bezpečný je jen klíč.</td></tr>
+<tr><td>„Navahové vytvořili šifru.“</td><td>Byl to <strong>kód</strong> z jejich jazyka, ne šifra. Pojmy, které v navažštině nebyly, nahradili popisnými slovy a písmena zapisovali anglickými slovy přeloženými do navažštiny.</td></tr>
 <tr><td>„Enigmu rozluštil Turing sám.“</td><td>Prolomili ji nejprve Poláci (Rejewski, Różycki, Zygalski) a Turing a další v Bletchley Parku stavěli na jejich práci.</td></tr>
 <tr><td>„Jednorázovou tabulku použiju opakovaně, je to přece nerozluštitelné.“</td><td>Při opakování klíče šifra prolomitelná je. Proto se jmenuje jednorázová.</td></tr>
 <tr><td>„Vigenèrova šifra je nerozluštitelná.“</td><td>Byla považována za takovou, ale opakování klíče ji prozradí. Kasiski (1863), dříve Babbage.</td></tr>
@@ -355,7 +357,7 @@
 
 <section id="jedna">
 <h2>Máš jen jednu hodinu?</h2>
-<p>Odučí se 1. hodina podle plánu. Z 2. hodiny přidej jen snímky 17 a 19 (Kerckhoffs a počet klíčů, asi 4 minuty) místo fáze 5 a Vigenèra, Enigmu a jednorázovou tabulku zadej jako samostudium podle <a href="07_historie_sifrovani_studijni_text.html">studijního textu</a>. Pro velmi krátkou verzi (45 minut) použij snímky 1, 2, 3, 6, 8, 9, 11, 12, 19, 20, 23 a 24.</p>
+<p>Odučí se 1. hodina podle plánu. Z 2. hodiny přidej jen snímky 21 a 23 (Kerckhoffs a počet klíčů, asi 4 minuty) místo fáze 5 a Vigenèra, Enigmu a jednorázovou tabulku zadej jako samostudium podle <a href="07_historie_sifrovani_studijni_text.html">studijního textu</a>. Pro velmi krátkou verzi (45 minut) použij snímky 1, 2, 3, 6, 8, 9, 11, 12, 23, 24, 27 a 28.</p>
 </section>
 
 <section id="reflexe">

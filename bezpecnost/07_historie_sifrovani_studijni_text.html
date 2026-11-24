@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Historie šifrování – studijní text</title>
 <link rel="stylesheet" href="../styl.css">
+<script src="../nav.js" defer></script>
 </head>
 <body class="doc">
 <a class="home-fab" href="../index.html" aria-label="Všechny materiály" title="Všechny materiály"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a>
@@ -215,9 +216,10 @@ klíč:           K L I C   K L I C K
 
 <section id="otp">
 <h2>Jednorázová tabulka</h2>
-<p>Existuje šifra, kterou nelze rozluštit vůbec. Je to <dfn>jednorázová tabulka</dfn> (<i>one-time pad</i>, Vernamova šifra, 1917). Pravidla jsou tři: klíč je <strong>skutečně náhodný</strong>, <strong>stejně dlouhý</strong> jako zpráva a <strong>použije se jen jednou</strong>. Šifruje se jako Vigenère, jen s klíčem délky zprávy. Claude Shannon v roce 1949 matematicky dokázal, že šifrový text pak neříká nic o otevřeném textu: ke každému možnému textu stejné délky existuje klíč, který z šifrového textu zprávu vyrobí.</p>
+<p>Existuje šifra, kterou nelze rozluštit vůbec. Je to <dfn>jednorázová tabulka</dfn> (<i>one-time pad</i>, Vernamova šifra; poprvé ji popsal Frank Miller v roce 1882, Vernam ji znovu vymyslel v roce 1917). Pravidla jsou tři: klíč je <strong>skutečně náhodný</strong>, <strong>stejně dlouhý</strong> jako zpráva a <strong>použije se jen jednou</strong>. Šifruje se jako Vigenère, jen s klíčem délky zprávy. Claude Shannon v roce 1949 matematicky dokázal, že šifrový text pak neříká nic o otevřeném textu: ke každému možnému textu stejné délky existuje klíč, který z šifrového textu zprávu vyrobí.</p>
 <p>V prezentaci to uvidíš: ke stejnému šifrovému textu najdeš klíč pro libovolnou zprávu stejné délky, a Eva proto nemá jak poznat, která je ta pravá.</p>
 <div class="note warn"><b class="lbl">Proč se nepoužívá všude</b><p>Klíč musí být <strong>dlouhý jako všechna data</strong>, musí se předat bezpečnou cestou a nesmí se použít podruhé. Pokud se opakuje, šifra se prolomí (sovětské zprávy z projektu Venona se luštily právě kvůli opakovaným stránkám). Předat dlouhý klíč je ten samý problém jako předat zprávu, jen o krok dřív.</p></div>
+<p>Používá se ještě? Ano, ale výjimečně: horká linka mezi USA a SSSR z roku 1963, tajné služby a špioni (tabulky KGB se vešly do dlaně nebo do skořápky ořechu) a nejcitlivější diplomatická spojení. Pro běžné použití se nehodí, protože se problém předání zprávy změní na problém předání klíče, a proto se používají standardizované šifry jako AES. Kvantová distribuce klíčů (QKD) umí klíč vyměnit po běžném kanálu s možností odhalit odposlech, má ale velká omezení.</p>
 </section>
 
 <section id="klice">
@@ -374,6 +376,7 @@ for k in range(1, 26):
   <li id="z3"><a href="https://www.csunplugged.org/en/topics/cryptography/">CS Unplugged: Cryptography</a></li>
   <li id="z4"><a href="https://www.khanacademy.org/computing/computer-science/cryptography">Khan Academy: Cryptography</a></li>
   <li id="z5"><a href="https://www.cryptoclub.org/">Cryptoclub</a></li>
+  <li id="z8"><a href="https://link.springer.com/chapter/10.1007/978-3-031-33386-6_1">Springer: kapitola o jednorázové tabulce</a> · <a href="https://www.schneier.com/blog/archives/2009/09/the_history_of.html">Schneier: The History of One-Time Pads</a> · <a href="https://en.wikipedia.org/wiki/One-time_pad">Wikipedia: One-time pad</a></li>
   <li id="z7"><a href="https://www.cia.gov/stories/story/navajo-code-talkers-and-the-unbreakable-code/">CIA: Navajo Code Talkers and the unbreakable code</a> · <a href="https://www.dvidshub.net/news/79570/americas-secret-weapon-navajo-code-talkers">DVIDS: America's secret weapon: Navajo Code Talkers</a></li>
   <li id="z6">Auguste Kerckhoffs: <i>La cryptographie militaire</i> (1883)</li>
 </ol>

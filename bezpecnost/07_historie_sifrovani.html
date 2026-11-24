@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Historie šifrování</title>
 <link rel="stylesheet" href="../styl.css">
+<script src="../nav.js" defer></script>
 </head>
 <body class="deck">
 <div class="app">
@@ -220,11 +221,98 @@
       <p class="note" id="kaCols"></p>
     </div></section>
 
-    <!-- 14 Enigma -->
+    <!-- 14 odpověď tvůrců na Kasiského -->
+    <section class="slide"><div class="slide-inner wide">
+      <div class="eyebrow">3 · Jak se šifry lámaly</div>
+      <h2 class="slide-title">Odpověď tvůrců: klíč, který se neopakuje</h2>
+      <p class="lede">Kasiski funguje jen proto, že se klíč opakuje. Co když ho prodloužíš? Posuvníkem měň délku (klíč je náhodný) a sleduj, co z opakujících se trojic Kasiski zjistí.</p>
+      <div class="slider-row"><label for="kdL">délka</label><input type="range" id="kdL" min="3" max="100" value="5" aria-label="Délka klíče"><span class="rsa-time" id="kdLv">5</span></div>
+      <div class="split">
+        <div class="stack">
+          <p class="rsa-sm rsa-muted">Co Kasiski v šifrovém textu najde:</p>
+          <p class="rsa-sm" id="kdSum"></p>
+          <p class="rsa-sm" id="kdVerdict"></p>
+        </div>
+        <div class="stack">
+          <p class="rsa-sm rsa-muted">Kolikrát je které číslo dělitelem vzdáleností:</p>
+          <div class="hs-bars is-mini is-div" id="kdDiv"></div>
+        </div>
+      </div>
+      <div class="hs-list2" id="kdAns">
+        <div><b>1 · Delší klíč.</b> Heslo z knihy nebo věty. Pořád se po čase opakuje a luštitel potřebuje víc textu.</div>
+        <div><b>2 · Klíč stejně dlouhý jako text.</b> Nikdy se neopakuje. Zbývá otázka, jak ho předat. Dokonalá varianta je jednorázová tabulka (viz snímek 22).</div>
+        <div><b>3 · Stroj, který klíč vyrábí sám.</b> Odesílatel a příjemce předají jen nastavení stroje a stroj k němu vyrobí dlouhou řadu posunů. Takový stroj je Enigma.</div>
+      </div>
+    </div></section>
+
+    <!-- 15 Enigma: jak vypadá -->
+    <section class="slide"><div class="slide-inner wide">
+      <div class="eyebrow">4 · Stroje</div>
+      <h2 class="slide-title">Enigma: jak vypadá</h2>
+      <p class="lede">Elektromechanický šifrovací stroj, který Německo používalo od 20. let a za druhé světové války. Píšeš na klávesnici, a místo písmene, které jsi stiskl, se rozsvítí jiné.</p>
+      <div class="split hs-enp">
+        <figure class="hs-photo">
+          <img src="img/enigma_stroj.jpg" alt="Armádní Enigma s popisky: Rotors, Lampboard, Keyboard, Plugboard" loading="lazy">
+          <figcaption>Armádní Enigma. Popisky jsou anglicky, český překlad je vpravo.</figcaption>
+        </figure>
+        <div class="stack hs-legend">
+          <div><b>Klávesnice</b> (<i>keyboard</i>). Sem píšeš zprávu. Uspořádání je německé, QWERTZ.</div>
+          <div><b>Lampová deska</b> (<i>lampboard</i>). Svítí na ní zašifrované písmeno.</div>
+          <div><b>Válce</b> (<i>rotors</i>). Tři otočné kotouče s propojenými drátky. Při každém stisku se otočí, a proto je šifra pokaždé jiná.</div>
+          <div><b>Propojovací deska</b> (<i>plugboard</i>). Kabely na přední straně prohazují dvojice písmen ještě před válci a za nimi.</div>
+        </div>
+      </div>
+    </div></section>
+
+    <!-- 16 Enigma: válec a reflektor -->
+    <section class="slide"><div class="slide-inner wide">
+      <div class="eyebrow">4 · Stroje</div>
+      <h2 class="slide-title">Válec a reflektor: na čem Enigma stojí</h2>
+      <p class="lede">Dvě součástky stačí, aby ses v dalším snímku neztratil. Zkus kliknout na písmeno vlevo a pak válec otočit.</p>
+      <div class="split hs-rv">
+        <div class="panel hs-pan">
+          <h3>Válec (rotor) zevnitř</h3>
+          <div id="rvSvg"></div>
+          <div class="calc-row"><button class="calc-btn" id="rvTurn" type="button">Otočit válec o jedno místo</button><span class="rsa-muted" id="rvPos"></span></div>
+          <p class="rsa-sm" id="rvInfo"></p>
+        </div>
+        <div class="stack hs-legend">
+          <div><b>Válec</b> je kotouč s 26 kontakty na každé straně. Uvnitř je 26 drátků, které kontakty propojují zamíchaně: vlevo vstoupí A, vpravo vyjde třeba B. Jeden válec je tedy obyčejná substituční šifra.</div>
+          <div><b>Otáčení.</b> Po každém stisku klávesy se pravý válec otočí o jedno místo a všechny drátky se posunou. Tím se změní celá substituční abeceda. Když pravý válec udělá celé kolo, posune se prostřední, jako na počítadle kilometrů. Proto stejné písmeno dopadne pokaždé jinak.</div>
+          <div><b>Reflektor</b> je pevná deska za posledním válcem. Spojuje písmena do dvojic a odráží proud zpátky jinou cestou. Dvojice jsou tyto:
+            <div class="hs-pairs" id="rvRef"></div>
+            Díky němu je šifrování stejné jako dešifrování a písmeno se nikdy nezašifruje samo na sebe.</div>
+        </div>
+      </div>
+    </div></section>
+
+    <!-- 17 Enigma: cesta jednoho písmene -->
+    <section class="slide"><div class="slide-inner wide">
+      <div class="eyebrow">4 · Stroje</div>
+      <h2 class="slide-title">Cesta jednoho písmene</h2>
+      <p class="lede">Klikni na klávesu. Nejdřív se otočí pravý válec, potom proud projde třemi válci, odrazí se od reflektoru a vrátí se zpět jinou cestou. Na lampové desce se rozsvítí šifrové písmeno.</p>
+      <div class="hs-ens">
+        <div class="panel hs-pan"><h3>Klávesnice</h3><div class="hs-kb" id="ekKb"></div></div>
+        <div class="panel hs-pan"><h3>Lampová deska</h3><div class="hs-kb is-lamp" id="ekLamp"></div></div>
+      </div>
+      <div class="hs-flow" id="ekFlow" aria-live="polite"></div>
+      <div class="calc-row">
+        <label class="rsa-muted">počáteční polohy válců</label>
+        <input class="text-in rsa-num" id="ekL" type="text" value="A" maxlength="1" aria-label="Levý válec">
+        <input class="text-in rsa-num" id="ekM" type="text" value="A" maxlength="1" aria-label="Prostřední válec">
+        <input class="text-in rsa-num" id="ekR" type="text" value="A" maxlength="1" aria-label="Pravý válec">
+        <button class="calc-btn" id="ekReset" type="button">Začít znovu</button>
+        <button class="calc-btn" id="ekDec" type="button">Dešifrovat napsané</button>
+      </div>
+      <div class="hs-out hs-small" id="ekLog"></div>
+      <p class="rsa-sm" id="ekMsg"></p>
+    </div></section>
+
+    <!-- 18 Enigma: simulace -->
     <section class="slide"><div class="slide-inner wide">
       <div class="eyebrow">4 · Stroje</div>
       <h2 class="slide-title">Enigma: stále jiná abeceda</h2>
-      <p class="lede">Po každém stisku klávesy se válec otočí a šifrovací abeceda se změní. Tohle je zjednodušená Enigma se třemi válci a reflektorem B, bez propojovací desky. Napiš pořád stejné písmeno a sleduj výstup.</p>
+      <p class="lede">Klíč, který se nikdy neopakuje, vyrábí stroj sám. Po každém stisku klávesy se válec otočí a šifrovací abeceda se změní. Tohle je zjednodušená Enigma se třemi válci a reflektorem B, bez propojovací desky. Napiš pořád stejné písmeno a sleduj výstup.</p>
       <div class="calc-row">
         <label class="rsa-muted">počáteční polohy</label>
         <input class="text-in rsa-num" id="enL" type="text" value="A" maxlength="1" aria-label="Levý válec">
@@ -240,7 +328,7 @@
       <p class="note">Počet nastavení armádní Enigmy se třemi z pěti válců a deseti kabely na desce je asi 1,6 · 10<sup>20</sup>. Přesto ji rozluštili.</p>
     </div></section>
 
-    <!-- 15 Polsko a Bletchley -->
+    <!-- 19 Polsko a Bletchley -->
     <section class="slide"><div class="slide-inner">
       <div class="eyebrow">4 · Stroje</div>
       <h2 class="slide-title">Válka šifer: Enigma a Navahové</h2>
@@ -249,7 +337,7 @@
       <div class="panel" id="plPanel"></div>
     </div></section>
 
-    <!-- 16 Kerckhoffs -->
+    <!-- 20 Kerckhoffs -->
     <section class="slide"><div class="slide-inner">
       <div class="eyebrow">5 · Pravidla hry</div>
       <h2 class="slide-title">Co má zůstat tajné?</h2>
@@ -258,7 +346,7 @@
       <div class="panel" id="kePanel"></div>
     </div></section>
 
-    <!-- 17 jednorázová tabulka -->
+    <!-- 21 jednorázová tabulka -->
     <section class="slide"><div class="slide-inner wide">
       <div class="eyebrow">5 · Pravidla hry</div>
       <h2 class="slide-title">Jednorázová tabulka: dokonalá šifra</h2>
@@ -270,10 +358,15 @@
         <button class="calc-btn" id="otNew" type="button">Nový příklad</button>
       </div>
       <div class="panel hs-pan"><h3>Klíč, který by to způsobil</h3><div class="rsa-eq" id="otK"></div><p class="rsa-sm" id="otMsg"></p></div>
-      <p class="note">Vernam popsal systém v roce 1917 a Claude Shannon v roce 1949 dokázal, že se z něj nedá nic zjistit. Háček: klíč musí být stejně dlouhý jako zpráva a musíte si ho nějak bezpečně předat.</p>
+      <div class="hs-list2" id="otUse">
+        <div><b>Kdo ji použil.</b> Horká linka Washington–Moskva (zřízená 1963) a špioni. Tabulky KGB se vešly do dlaně nebo do skořápky ořechu.</div>
+        <div><b>Proč ne všude.</b> Klíč je dlouhý jako data a musí se předat bezpečně. Problém s utajením zprávy se změní na problém s utajením klíče.</div>
+        <div><b>Dnes.</b> Jen výjimečně pro nejcitlivější spojení. Jinak se používá AES a klíče se domlouvají veřejným klíčem (RSA).</div>
+      </div>
+      <p class="note">Poprvé ji popsal Frank Miller v roce 1882, Vernam ji znovu vymyslel v roce 1917 (patent 1919) a Claude Shannon v roce 1949 dokázal, že se z ní nedá nic zjistit.</p>
     </div></section>
 
-    <!-- 18 problém klíčů -->
+    <!-- 22 problém klíčů -->
     <section class="slide"><div class="slide-inner wide">
       <div class="eyebrow">5 · Pravidla hry</div>
       <h2 class="slide-title">Zbývá jeden velký problém</h2>
@@ -286,7 +379,7 @@
       <p class="note">Právě tohle vyřešily myšlenky z 20. století. Na ně navazuje přednáška o RSA.</p>
     </div></section>
 
-    <!-- 19 veřejný klíč -->
+    <!-- 23 veřejný klíč -->
     <section class="slide"><div class="slide-inner">
       <div class="eyebrow">6 · Průlom</div>
       <h2 class="slide-title">Šifrování s veřejným klíčem</h2>
@@ -295,7 +388,7 @@
       <div class="panel" id="pkPanel"></div>
     </div></section>
 
-    <!-- 20 souboj -->
+    <!-- 24 souboj -->
     <section class="slide"><div class="slide-inner wide">
       <div class="eyebrow">Přehled</div>
       <h2 class="slide-title">Souboj tvůrců a luštitelů</h2>
@@ -317,7 +410,7 @@
       <p class="note">U každé šifry se opakuje totéž: někdo ji vymyslel, všichni jí věřili, někdo ji rozluštil, a vznikla lepší.</p>
     </div></section>
 
-    <!-- 21 aktivita -->
+    <!-- 25 aktivita -->
     <section class="slide"><div class="slide-inner">
       <div class="eyebrow">Aktivita</div>
       <h2 class="slide-title">Pošli zprávu spolužákovi</h2>
@@ -330,7 +423,7 @@
       </ol>
     </div></section>
 
-    <!-- 22 kvíz -->
+    <!-- 26 kvíz -->
     <section class="slide"><div class="slide-inner">
       <div class="eyebrow">Zkouška</div>
       <h2 class="slide-title">Pravda, nebo ne?</h2>
@@ -344,7 +437,7 @@
       <div class="feedback" id="qzFb"></div>
     </div></section>
 
-    <!-- 23 shrnutí -->
+    <!-- 27 shrnutí -->
     <section class="slide summary-slide"><div class="slide-inner">
       <div class="eyebrow">Shrnutí</div>
       <h2 class="slide-title">Co si odneseš</h2>
@@ -358,7 +451,7 @@
       </ul>
     </div></section>
 
-    <!-- 24 zdroje -->
+    <!-- 28 zdroje -->
     <section class="slide summary-slide"><div class="slide-inner wide">
       <div class="eyebrow">Zdroje</div>
       <h2 class="slide-title">Odkud jsou fakta a kde číst dál</h2>
@@ -759,7 +852,37 @@
   }
   $("kaKey").addEventListener("input", kaUpdate); kaUpdate();
 
-  /* ---------- 14: Enigma ---------- */
+  /* ---------- 14: odpověď na Kasiského ---------- */
+  (function () {
+    var K = lettersOnly(KTEXT), seed = 7, KEYALL = "", q;
+    for (q = 0; q < K.length; q++) { seed = (seed * 1103515245 + 12345) % 2147483648; KEYALL += ABC[Math.floor(seed / 65536) % 26]; }
+    var sl = $("kdL"); sl.max = K.length;
+    function kdUpdate() {
+      var L = +sl.value; $("kdLv").textContent = L + (L === K.length ? " (stejně dlouhý jako text)" : "");
+      var c = lettersOnly(vigenere(KTEXT, KEYALL.slice(0, L))), seen = {}, dist = [], i, j, nrep = 0;
+      for (i = 0; i + 3 <= c.length; i++) { var t = c.substr(i, 3); (seen[t] = seen[t] || []).push(i); }
+      Object.keys(seen).forEach(function (t) { var p = seen[t]; for (j = 1; j < p.length; j++) { nrep++; dist.push(p[j] - p[0]); } });
+      var tally = {}; for (i = 2; i <= 12; i++) tally[i] = 0;
+      dist.forEach(function (d) { for (var z = 2; z <= 12; z++) if (d % z === 0) tally[z]++; });
+      var mx = Math.max.apply(null, Object.keys(tally).map(function (z) { return tally[z]; })), best = 0, sum = 0;
+      for (i = 2; i <= 12; i++) { sum += tally[i]; if (mx > 0 && tally[i] >= 0.85 * mx) best = i; }
+      var host = $("kdDiv"); host.innerHTML = "";
+      for (i = 2; i <= 12; i++) {
+        var col = el("div", "hs-col"), bar = el("div", "hs-bar" + (i === best && L <= 12 ? " is-top" : "")); bar.style.height = Math.max(2, Math.round(tally[i] / (mx || 1) * 100)) + "%"; bar.title = i + ": " + tally[i] + "×";
+        col.appendChild(bar); col.appendChild(el("span", "hs-lab", i)); host.appendChild(col);
+      }
+      $("kdSum").textContent = "Opakujících se trojic: " + nrep + (K.length ? " z " + (c.length - 2) + " možných míst." : ".");
+      var clear = L <= 12 && best === L;
+      if (L === K.length) $("kdVerdict").textContent = "Klíč je stejně dlouhý jako text, takže se klíč neopakuje vůbec. Zbylé shody trojic jsou jen náhoda. Tohle je princip jednorázové tabulky.";
+      else if (!nrep) $("kdVerdict").textContent = "Žádné opakování, Kasiski nemá z čeho vycházet.";
+      else if (clear) $("kdVerdict").textContent = "Vrchol u čísla " + best + " odpovídá skutečné délce klíče. Kasiski uspěl.";
+      else if (L <= 12) $("kdVerdict").textContent = "Vrchol je slabý a nesedí na délku klíče. Zkus víc textu.";
+      else $("kdVerdict").textContent = "Graf ukazuje jen délky do 12 a ani tam nic nevyčnívá. Opakování je málo a hlavně jsou náhodná. Delší klíč by potřeboval mnohem víc textu.";
+    }
+    sl.addEventListener("input", kdUpdate); kdUpdate();
+  })();
+
+  /* ---------- 15: Enigma ---------- */
   var ROT = [{ w: "EKMFLGDQVZNTOWYHXUSPAIBRCJ", n: "Q" }, { w: "AJDKSIRUXBLHWTMCQGZNPYFVOE", n: "E" }, { w: "BDFHJLCPRTXVZNYEIWGAKMUSQO", n: "V" }];
   var REF = "YRUHQSLDPXNGOKMIEBFZCWVJAT";
   function enigma(text, pos) {
@@ -787,6 +910,110 @@
   ["enL", "enM", "enR", "enIn"].forEach(function (id) { $(id).addEventListener("input", enUpdate); });
   $("enA").addEventListener("click", function () { $("enIn").value = "AAAAAAAAAAAA"; enUpdate(); });
   enUpdate();
+
+
+
+  /* ---------- 16: Enigma, válec a reflektor ---------- */
+  (function () {
+    var NS = "http://www.w3.org/2000/svg", pos = 0, sel = 9, W = ROT[2].w;
+    function map(i) { return mod(ABC.indexOf(W[mod(i + pos, 26)]) - pos, 26); }
+    function Y(i) { return 12 + i * 13.4; }
+    function draw() {
+      var svg = document.createElementNS(NS, "svg"), i;
+      svg.setAttribute("viewBox", "0 0 260 366"); svg.setAttribute("class", "hs-rsvg");
+      function add(t, a, txt) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; svg.appendChild(e); return e; }
+      add("text", { x: 40, y: 7, "class": "hs-rt" }, "vstup");
+      add("text", { x: 220, y: 7, "class": "hs-rt" }, "výstup");
+      for (i = 0; i < 26; i++) if (i !== sel) add("line", { x1: 62, x2: 198, y1: Y(i) + 2, y2: Y(map(i)) + 2, "class": "hs-w" });
+      add("line", { x1: 62, x2: 198, y1: Y(sel) + 2, y2: Y(map(sel)) + 2, "class": "hs-w is-on" });
+      for (i = 0; i < 26; i++) {
+        var l = add("text", { x: 40, y: Y(i) + 5, "class": "hs-rl" + (i === sel ? " is-on" : "") }, ABC[i]);
+        l.addEventListener("click", (function (k) { return function () { sel = k; render(); }; })(i));
+        add("text", { x: 220, y: Y(i) + 5, "class": "hs-rl is-out" + (i === map(sel) ? " is-on" : "") }, ABC[i]);
+      }
+      return svg;
+    }
+    function render() {
+      var h = $("rvSvg"); h.innerHTML = ""; h.appendChild(draw());
+      $("rvPos").textContent = "poloha válce: " + ABC[pos];
+      $("rvInfo").textContent = "Písmeno " + ABC[sel] + " vstoupí vlevo a vyjde vpravo jako " + ABC[map(sel)] + (pos ? ". Po otočení vede stejný vstup jinam než na začátku." : ". Zkus válec otočit a sleduj, kam vede stejné písmeno.");
+    }
+    $("rvTurn").addEventListener("click", function () { pos = (pos + 1) % 26; render(); });
+    var seen = {}, pairs = [];
+    REF.split("").forEach(function (c, i) { var j = ABC.indexOf(c); if (!seen[i] && !seen[j]) { seen[i] = seen[j] = 1; pairs.push(ABC[i] + "↔" + ABC[j]); } });
+    $("rvRef").innerHTML = pairs.map(function (t) { return "<span>" + t + "</span>"; }).join("");
+    render();
+  })();
+
+  /* ---------- 17: Enigma, cesta jednoho písmene ---------- */
+  (function () {
+    var ROWS = ["QWERTZUIO", "ASDFGHJK", "PYXCVBNML"], keys = {}, lamps = {}, p, start = null, typed = [], lit = [], orig = [], busy = false, timer = 0;
+    function row(host, lamp) {
+      ROWS.forEach(function (r) {
+        var d = el("div", "hs-kr");
+        r.split("").forEach(function (c) {
+          var b = lamp ? el("span", "hs-lamp", c) : el("button", "hs-key", c);
+          if (!lamp) { b.type = "button"; b.setAttribute("aria-label", "Klávesa " + c); b.addEventListener("click", function () { if (!busy) press(c); }); keys[c] = b; } else lamps[c] = b;
+          d.appendChild(b);
+        });
+        host.appendChild(d);
+      });
+    }
+    row($("ekKb"), false); row($("ekLamp"), true);
+    function readPos() { return ["ekL", "ekM", "ekR"].map(function (id) { return ABC.indexOf(lettersOnly($(id).value).slice(0, 1) || "A"); }); }
+    function trace(c) {
+      var x = ABC.indexOf(c), t = [{ n: "Klávesa", l: c, cl: "is-key" }], i, y, st = [false, false, false];
+      if (p[1] === ABC.indexOf(ROT[1].n)) { p[0] = (p[0] + 1) % 26; p[1] = (p[1] + 1) % 26; st[0] = st[1] = true; }
+      else if (p[2] === ABC.indexOf(ROT[2].n)) { p[1] = (p[1] + 1) % 26; st[1] = true; }
+      p[2] = (p[2] + 1) % 26; st[2] = true;
+      var nm = ["I", "II", "III"];
+      for (i = 2; i >= 0; i--) { x = mod(ABC.indexOf(ROT[i].w[mod(x + p[i], 26)]) - p[i], 26); t.push({ n: "Válec " + nm[i], l: ABC[x], s: "okénko " + ABC[p[i]], cl: "is-rot" + (st[i] ? " is-turn" : "") }); }
+      x = ABC.indexOf(REF[x]); t.push({ n: "Reflektor", l: ABC[x], s: "B", cl: "is-ref" });
+      for (i = 0; i < 3; i++) { y = mod(x + p[i], 26); x = mod(ROT[i].w.indexOf(ABC[y]) - p[i], 26); t.push({ n: "Válec " + nm[i], l: ABC[x], s: "zpět", cl: "is-rot" }); }
+      t.push({ n: "Lampa", l: ABC[x], cl: "is-lamp" });
+      return { out: ABC[x], t: t, st: st };
+    }
+    function draw(tr, c) {
+      var host = $("ekFlow"); host.innerHTML = "";
+      tr.t.forEach(function (it) {
+        var d = el("div", "hs-st " + it.cl); d.appendChild(el("span", "hs-stn", it.n)); d.appendChild(el("b", "", it.l)); if (it.s) d.appendChild(el("span", "hs-sts", it.s)); host.appendChild(d);
+      });
+      Object.keys(keys).forEach(function (k) { keys[k].classList.toggle("is-down", k === c); });
+      Object.keys(lamps).forEach(function (k) { lamps[k].classList.toggle("is-lit", k === tr.out); });
+    }
+    function log() {
+      $("ekLog").innerHTML = "<div>Píšeš: <b>" + (typed.join("") || "–") + "</b></div><div>Svítí: <b>" + (lit.join("") || "–") + "</b></div>";
+    }
+    function press(c) {
+      if (!start) start = p.slice();
+      var tr = trace(c); typed.push(c); lit.push(tr.out); draw(tr, c); log();
+      $("ekMsg").textContent = "Válce po otočení: " + ABC[p[0]] + " " + ABC[p[1]] + " " + ABC[p[2]] + (tr.st[1] ? ". Otočil se i další válec." : ". Otočil se jen pravý válec.") + " Písmeno " + c + " se změnilo na " + tr.out + ".";
+    }
+    function reset() {
+      clearInterval(timer); busy = false; start = null; typed = []; lit = []; orig = []; p = readPos();
+      $("ekFlow").innerHTML = ""; $("ekMsg").textContent = "Stroj je v poloze " + ABC[p[0]] + " " + ABC[p[1]] + " " + ABC[p[2]] + ". Napiš zprávu.";
+      Object.keys(keys).forEach(function (k) { keys[k].classList.remove("is-down"); }); Object.keys(lamps).forEach(function (k) { lamps[k].classList.remove("is-lit"); }); log();
+    }
+    ["ekL", "ekM", "ekR"].forEach(function (id) { $(id).addEventListener("input", reset); });
+    $("ekReset").addEventListener("click", reset);
+    $("ekDec").addEventListener("click", function () {
+      if (busy) return;
+      if (!lit.length) { $("ekMsg").textContent = "Nejdřív napiš nějakou zprávu, ať je co dešifrovat."; return; }
+      var cipher = lit.slice(), plain = typed.slice(), i = 0;
+      p = start.slice(); typed = []; lit = []; busy = true;
+      $("ekMsg").textContent = "Dešifrování: stroj nastavíme do stejné počáteční polohy (" + ABC[p[0]] + " " + ABC[p[1]] + " " + ABC[p[2]] + ") a píšeme šifrový text " + cipher.join("") + ".";
+      log();
+      timer = setInterval(function () {
+        if (i >= cipher.length) {
+          clearInterval(timer); busy = false;
+          $("ekMsg").textContent = "Na lampách vyšla původní zpráva: " + lit.join("") + (lit.join("") === plain.join("") ? ". Stejný stroj, stejná poloha, a šifrování se vrátilo." : ".");
+          return;
+        }
+        var tr = trace(cipher[i]); typed.push(cipher[i]); lit.push(tr.out); draw(tr, cipher[i]); log(); i++;
+      }, 800);
+    });
+    reset();
+  })();
 
   /* ---------- 15: Polsko a Bletchley ---------- */
   var POL = [
