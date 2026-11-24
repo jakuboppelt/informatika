@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Počítačová grafika – cvičení</title>
+<link rel="stylesheet" href="../styl.css">
+<script src="../nav.js" defer></script>
+</head>
+<body class="doc">
+<a class="home-fab" href="../index.html" aria-label="Všechny materiály" title="Všechny materiály"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a>
+<div class="wrap">
+<aside class="toc" aria-label="Obsah">
+  <details open><summary>Obsah</summary><h2>Úkoly</h2>
+  <ol><li><a href="#priprava">Příprava</a></li><li class="grp">Filtry</li><li><a href="#u1">1 · Spusť a prozkoumej kostru</a></li><li><a href="#u2">2 · Negativ</a></li><li><a href="#u3">3 · Stupně šedi</a></li><li><a href="#u4">4 · Zesvětlení</a></li><li><a href="#u5">5 · Prohození kanálů</a></li><li class="grp">Bonus</li><li><a href="#u6">6 · Rozmazání</a></li><li><a href="#u7">7 · Změř kompresi</a></li></ol></details>
+</aside>
+<main>
+<header class="hero">
+  <p class="back"><a href="../index.html">← Všechny materiály</a></p>
+  <p class="eyebrow">Informatika · Seminář · Maturitní otázka 9 · Cvičení</p>
+  <h1>Cvičení: vlastní filtry obrázku v Pythonu</h1>
+  <p class="lead">Filtry v grafických editorech jsou jen aritmetika nad pixely. Napíšeš si je sám cyklem přes každý pixel a hned uvidíš výsledek v okně programu.</p>
+  <div class="facts">
+    <div><span class="k">Úkolů</span><span class="v">5 + 2 bonus, od nejlehčího</span></div>
+    <div><span class="k">Čas</span><span class="v">zhruba 45 minut</span></div>
+    <div><span class="k">Potřebuješ</span><span class="v">Python 3, Pillow a malou fotku</span></div>
+    <div><span class="k">Když se zasekneš</span><span class="v">nejdřív Nápověda, až potom Řešení</span></div>
+  </div>
+</header>
+
+<section id="priprava">
+<h2>Příprava</h2>
+<ol>
+  <li>Stáhni si kostru programu: <a href="09_graphics.py" download="graphics.py"><strong>graphics.py</strong></a>. Ulož ji do prázdné složky.</li>
+  <li>Nainstaluj knihovnu Pillow (stačí jednou): <code>pip install pillow</code>. Když <code>pip</code> nefunguje nebo patří k jinému Pythonu, použij <code>python -m pip install pillow</code>.</li>
+  <li>Vyber si <strong>malou fotku</strong>, třeba 800 × 600 pixelů, a ulož ji do stejné složky jako <code>photo.jpg</code>. Programy v čistém Pythonu jsou pomalé a velká fotka by čekání zbytečně natáhla.</li>
+  <li>Program se spouští s fotkou jako parametrem: <code>python graphics.py photo.jpg</code>.</li>
+</ol>
+<div class="note tip"><b class="lbl">Pravidlo</b><p>Pillow smíš použít <strong>jen</strong> pro načtení, uložení a zobrazení obrázku. Filtry píšeš ručně cyklem. Nepoužívej <code>ImageOps</code>, <code>ImageFilter</code>, <code>numpy</code> ani jiné hotové funkce. Smyslem cvičení je vidět, co se s každým pixelem děje.</p></div>
+<div class="note warn"><b class="lbl">Chyba při startu</b><p><code>No module named 'PIL'</code> znamená, že není nainstalovaný Pillow (viz krok 2). Hláška o chybějícím <code>tkinter</code> znamená, že tvůj Python nemá okna. Na Windows a macOS pomůže znovu nainstalovat Python z python.org, na Debianu a Ubuntu <code>sudo apt install python3-tk</code>.</p></div>
+<p>Teorii najdeš ve <a href="09_pocitacova_grafika_studijni_text.html">studijním textu</a>, hlavně v částech o rastrové grafice a barevných modelech.</p>
+</section>
+
+<p class="part">Filtry</p>
+<section id="u1" class="task">
+<div class="task-head"><h2><span class="num">1</span> Spusť a prozkoumej kostru</h2><span class="time">5 min</span></div>
+<p>Spusť <code>python graphics.py photo.jpg</code>. Otevře se okno s tvou fotkou a tlačítky <em>Original</em>, <em>Negative</em>, <em>Grayscale</em>, <em>Brighten</em>, <em>Swap R/B</em>, <em>Blur</em> a <em>Save</em>. Klikni na filtr. Ve stavovém řádku dole se objeví, že filtr ještě není hotový.</p>
+<p>Potom si v souboru přečti funkci <code>example_copy</code>. Zkopíruje obrázek pixel po pixelu a ukazuje vzor, podle kterého budeš psát všechny filtry. Odpověz na tyto otázky:</p>
+<ul>
+  <li>Co obsahují proměnné <code>r</code>, <code>g</code> a <code>b</code> a v jakém rozsahu jsou?</li>
+  <li>Proč jsou dva obrázky, <code>src</code> a <code>dst</code>? Co by se stalo, kdybychom zapisovali zpátky do vstupu?</li>
+  <li>K čemu je funkce <code>clamp</code>?</li>
+</ul>
+<details class="hint"><summary>Nápověda</summary><div><p>Rozsah jedné složky je dán barevnou hloubkou 8 bitů na kanál. Podívej se do studijního textu na část o barevné hloubce.</p></div></details>
+<details class="sol"><summary>Řešení</summary><div><p><code>r</code>, <code>g</code>, <code>b</code> jsou intenzita červené, zelené a modré v pixelu, celá čísla 0 až 255 (8 bitů na kanál, dohromady 24 bitů, tedy True Color).</p><p>Vstup se nesmí měnit, protože každý pixel počítáme z <strong>původních</strong> hodnot. Kdybychom přepisovali vstup, další pixely by se počítaly už z upravených hodnot. U jednoduchých filtrů by to nevadilo, u rozmazání by výsledek byl špatně. Navíc by tlačítko <em>Original</em> nemělo co zobrazit.</p><p><code>clamp</code> zaokrouhlí číslo na celé a ořízne ho na 0 až 255. Použije se všude, kde výpočet může vyjít mimo rozsah.</p></div></details>
+</section><section id="u2" class="task">
+<div class="task-head"><h2><span class="num">2</span> Negativ</h2><span class="time">5 min</span></div>
+<p>Doplň funkci <code>negative(img)</code>. Každou složku pixelu nahraď hodnotou <code>255 − hodnota</code>. Po spuštění klikni na <em>Negative</em>.</p>
+<p><strong>Co máš vidět:</strong> modrá obloha je oranžová, bílé je černé a černé je bílé. Když na <em>Original</em> klikneš a potom znovu na <em>Negative</em>, dostaneš totéž.</p>
+<details class="hint"><summary>Nápověda</summary><div><p>Zkopíruj tělo funkce <code>example_copy</code> a změň jediný řádek, ten, který zapisuje nový pixel do <code>dst</code>.</p></div></details>
+<details class="sol"><summary>Řešení</summary><div><pre><code class="language-python">def negative(img):
+    width, height = img.size
+    result = create_blank(width, height)
+    src = img.load()
+    dst = result.load()
+
+    for y in range(height):
+        for x in range(width):
+            r, g, b = src[x, y]
+            dst[x, y] = (255 - r, 255 - g, 255 - b)
+
+    return result</code></pre><p>Ořez pomocí <code>clamp</code> tady není potřeba. Pokud je vstup v rozsahu 0 až 255, je v něm i <code>255 − hodnota</code>.</p></div></details>
+</section><section id="u3" class="task">
+<div class="task-head"><h2><span class="num">3</span> Stupně šedi</h2><span class="time">7 min</span></div>
+<p>Doplň funkci <code>grayscale(img)</code>. Z každého pixelu spočítej jednu hodnotu šedé podle vzorce</p>
+<p><code>šedá = 0,299 · R + 0,587 · G + 0,114 · B</code></p>
+<p>a tu zapiš do všech tří složek: <code>(šedá, šedá, šedá)</code>.</p>
+<p><strong>Otázka k zamyšlení:</strong> proč nepoužít obyčejný průměr <code>(R + G + B) / 3</code>? Zkus oba způsoby a porovnej, jak vypadá zelená tráva a modrá obloha.</p>
+<details class="hint"><summary>Nápověda</summary><div><p>Výsledek vzorce je desetinné číslo, ale pixel potřebuje celé číslo. Použij <code>clamp</code>, který zaokrouhlí na celé číslo. Stačí ho zavolat jednou a výsledek uložit do proměnné.</p></div></details>
+<details class="sol"><summary>Řešení</summary><div><pre><code class="language-python">def grayscale(img):
+    width, height = img.size
+    result = create_blank(width, height)
+    src = img.load()
+    dst = result.load()
+
+    for y in range(height):
+        for x in range(width):
+            r, g, b = src[x, y]
+            gray = clamp(0.299 * r + 0.587 * g + 0.114 * b)
+            dst[x, y] = (gray, gray, gray)
+
+    return result</code></pre><p>Lidské oko je nejcitlivější na zelenou a nejméně na modrou, proto má zelená největší váhu. Při obyčejném průměru by sytě modrá a sytě zelená vypadaly stejně světle, což neodpovídá tomu, jak je vnímáme. Váhy dávají dohromady 1, takže výsledek nepřeteče přes 255.</p></div></details>
+</section><section id="u4" class="task">
+<div class="task-head"><h2><span class="num">4</span> Zesvětlení</h2><span class="time">7 min</span></div>
+<p>Doplň funkci <code>brighten(img, amount=40)</code>. Ke každé složce přičti <code>amount</code> a výsledek ořízni funkcí <code>clamp</code>.</p>
+<ol>
+  <li>Spusť filtr a zkontroluj, že je obrázek světlejší.</li>
+  <li>Dočasně vyměň <code>clamp(r + amount)</code> za prosté <code>r + amount</code>. Změní se výsledek? Pak vrať ořez zpátky.</li>
+  <li>Zkus <code>amount = -40</code>. Co se stane?</li>
+  <li>Vyzkoušej opak: v úkolu 3 (stupně šedi) vynech <code>clamp</code>. Co program ohlásí a proč?</li>
+</ol>
+<details class="hint"><summary>Nápověda</summary><div><p>Jedna složka pixelu má 8 bitů, takže se do ní vejdou jen čísla 0 až 255. V bodě 3 se zeptej, jestli pixel může mít desetinné číslo.</p></div></details>
+<details class="sol"><summary>Řešení</summary><div><pre><code class="language-python">def brighten(img, amount=40):
+    width, height = img.size
+    result = create_blank(width, height)
+    src = img.load()
+    dst = result.load()
+
+    for y in range(height):
+        for x in range(width):
+            r, g, b = src[x, y]
+            dst[x, y] = (clamp(r + amount),
+                         clamp(g + amount),
+                         clamp(b + amount))
+
+    return result</code></pre><p>Pixel, který má 230, dostane po přičtení 40 hodnotu 270, a ta se do 8 bitů nevejde. Výsledek bez <code>clamp</code> ti přesto bude vypadat stejně, protože Pillow při zápisu pixelu hodnoty mimo rozsah tiše ořízne na 0 až 255. Nespoléhej na to. V jiných nástrojích se hodnota 270 uloží jako 270 − 256 = 14 (třeba v poli <code>numpy</code> typu <code>uint8</code> nebo v jazyce C) a světlý pixel by byl skoro černý. Správné řešení je ořezávat sám.</p><p>Se zápornou hodnotou obrázek ztmavneš a <code>clamp</code> hlídá dolní mez 0. Tatáž funkce tedy umí zesvětlit i ztmavit.</p><p>V bodě 3 skončí program chybou <code>TypeError</code>. Vzorec pro šedou dává desetinné číslo a pixel musí mít celé číslo. <code>clamp</code> proto kromě ořezu také zaokrouhluje.</p></div></details>
+</section><section id="u5" class="task">
+<div class="task-head"><h2><span class="num">5</span> Prohození kanálů</h2><span class="time">5 min</span></div>
+<p>Doplň funkci <code>swap_red_blue(img)</code>. Nový pixel bude <code>(B, G, R)</code> místo <code>(R, G, B)</code>.</p>
+<p><strong>Co máš vidět:</strong> kůže vypadá namodrale, modrá obloha je oranžová až hnědá a zeleň zůstává stejná. Proč zelená zůstala?</p>
+<details class="hint"><summary>Nápověda</summary><div><p>Stačí změnit pořadí v n-tici, kterou zapisuješ do <code>dst</code>. Žádný výpočet není potřeba.</p></div></details>
+<details class="sol"><summary>Řešení</summary><div><pre><code class="language-python">def swap_red_blue(img):
+    width, height = img.size
+    result = create_blank(width, height)
+    src = img.load()
+    dst = result.load()
+
+    for y in range(height):
+        for x in range(width):
+            r, g, b = src[x, y]
+            dst[x, y] = (b, g, r)
+
+    return result</code></pre><p>Zelená složka zůstává na místě, proto se zelené objekty příliš nezmění. Tuhle chybu uvidíš v praxi, když program omylem čte obrázek v pořadí BGR místo RGB. Tak ukládá pixely například knihovna OpenCV.</p></div></details>
+</section>
+
+<p class="part">Bonus</p>
+<section id="u6" class="task">
+<div class="task-head"><h2><span class="num">6</span> Rozmazání</h2><span class="time">10 min</span></div>
+<p>Doplň funkci <code>blur(img)</code>. Každý pixel nahraď <strong>průměrem okolí 3 × 3</strong>, tedy sebe a osmi sousedů. Průměr počítej pro každou složku zvlášť.</p>
+<p>Pozor na okraje. Pixel v rohu má jen tři sousedy. Průměruj jen ty sousedy, kteří existují, a dej si pozor, abys dělil jejich skutečným počtem, ne vždy devíti.</p>
+<p><strong>Otázka:</strong> co by se změnilo u okolí 5 × 5? Zkus to a porovnej rychlost i výsledek.</p>
+<details class="hint"><summary>Nápověda</summary><div><p>Uvnitř cyklu přes pixel přidej dva vnořené cykly <code>for dy in (-1, 0, 1)</code> a <code>for dx in (-1, 0, 1)</code>. Před čtením souseda ověř, že <code>0 &lt;= nx &lt; width</code> a <code>0 &lt;= ny &lt; height</code>. Čti vždy z <code>src</code>, nikdy z <code>dst</code>.</p></div></details>
+<details class="sol"><summary>Řešení</summary><div><pre><code class="language-python">def blur(img):
+    width, height = img.size
+    result = create_blank(width, height)
+    src = img.load()
+    dst = result.load()
+
+    for y in range(height):
+        for x in range(width):
+            sum_r = sum_g = sum_b = 0
+            count = 0
+
+            for dy in (-1, 0, 1):
+                for dx in (-1, 0, 1):
+                    nx = x + dx
+                    ny = y + dy
+                    if 0 &lt;= nx &lt; width and 0 &lt;= ny &lt; height:
+                        r, g, b = src[nx, ny]
+                        sum_r += r
+                        sum_g += g
+                        sum_b += b
+                        count += 1
+
+            dst[x, y] = (clamp(sum_r / count),
+                         clamp(sum_g / count),
+                         clamp(sum_b / count))
+
+    return result</code></pre><p>Čteme z původního obrázku <code>src</code>. Kdybychom četli z <code>dst</code>, počítaly by se průměry z už rozmazaných hodnot a výsledek by závisel na pořadí průchodu. Okolí 5 × 5 je rozmazanější, ale má 25 sousedů místo 9, takže program trvá zhruba třikrát déle. Tomuto průměrování se říká konvoluce a stejným principem fungují i další filtry, třeba zostření a detekce hran.</p></div></details>
+</section><section id="u7" class="task">
+<div class="task-head"><h2><span class="num">7</span> Změř kompresi</h2><span class="time">8 min</span></div>
+<p>Klikni v programu na každý hotový filtr a na tlačítko <em>Save</em>. Soubory se uloží do složky <code>output</code> jako PNG. Pak spočítej, jak velký by byl obrázek bez komprese, a porovnej to se skutečnou velikostí souboru.</p>
+<pre><code class="language-python">import os
+
+width, height = 800, 600              # rozměry tvé fotky
+raw = width * height * 3              # nekomprimovaná velikost v bajtech
+png = os.path.getsize("output/negative.png")
+print(raw, png, raw / png)</code></pre>
+<p>Dopočítej kompresní poměr pro každý uložený obrázek. Který se zkomprimoval nejlépe a proč? Bonus: v kódu zkus uložit výsledek jako JPEG příkazem <code>result.save("test.jpg", quality=20)</code> a porovnej velikost i vzhled.</p>
+<details class="hint"><summary>Nápověda</summary><div><p>Vzorec velikosti nekomprimovaného obrázku je ve studijním textu v části o rastrové grafice. PNG používá bezztrátovou kompresi Deflate, která využívá opakující se vzory v datech.</p></div></details>
+<details class="sol"><summary>Řešení</summary><div><p>Kompresní poměr je <code>původní velikost / komprimovaná velikost</code>. Čím víc jsou data pravidelná, tím líp se komprimují. Obrázky ve stupních šedi a s velkými jednobarevnými plochami se zmenší víc než fotografie plná jemného šumu. Rozmazání může komprimaci pomoci, protože sousední pixely jsou si podobnější.</p><p>Konkrétní čísla se u každé fotky liší, proto je změř. Ve studijním textu je část o ztrátové kompresi JPEG: zkus ten samý obrázek uložit s nižší kvalitou. U velmi nízké kvality uvidíš čtverečky 8 × 8 pixelů a „duchy“ kolem hran.</p></div></details>
+</section>
+<p class="foot">Hotovo? Vyzkoušej vlastní filtr: sépie (hnědý nádech), prahování na černobílý obrázek nebo zrcadlení. Teorie je ve <a href="09_pocitacova_grafika_studijni_text.html">studijním textu</a>.</p>
+</main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" data-manual></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script>
+(function () {
+  try { if (window.Prism) Prism.highlightAll(); } catch (e) {}
+  if (window.matchMedia('(max-width: 900px)').matches) { var d = document.querySelector('.toc details'); if (d) d.open = false; }
+})();
+</script>
+</body>
+</html>
