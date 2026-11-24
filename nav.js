@@ -443,6 +443,11 @@
       "Studijní text"
     ],
     [
+      "09_pocitacova_grafika_cviceni.html",
+      "Počítačová grafika",
+      "Cvičení"
+    ],
+    [
       "09_pocitacova_grafika_metodicky_list.html",
       "Počítačová grafika",
       "Metodický list"

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jak funguje internet – metodický list</title>
+<link rel="stylesheet" href="../styl.css">
+</head>
+<body class="doc">
+<a class="home-fab" href="../index.html" aria-label="Všechny materiály" title="Všechny materiály"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a>
+<div class="wrap">
+<aside class="toc" aria-label="Obsah">
+  <details open>
+  <summary>Obsah</summary>
+  <h2>Obsah</h2>
+  <ol>
+    <li class="grp">Před hodinou</li>
+    <li><a href="#prehled">Přehled a cíle</a></li>
+    <li><a href="#priprava">Příprava</a></li>
+    <li><a href="#tabule">Tabule</a></li>
+    <li class="grp">1. hodina</li>
+    <li><a href="#h1-video">Video IT Crowd</a></li>
+    <li><a href="#h1-historie">Historie</a></li>
+    <li><a href="#h1-fyzicka">Kabely a světlo</a></li>
+    <li><a href="#h1-pakety">Pakety</a></li>
+    <li><a href="#h1-vrstvy">Vrstvy</a></li>
+    <li><a href="#h1-ip">IP adresa</a></li>
+    <li><a href="#h1-ipq">Otázky k IP adrese</a></li>
+    <li class="grp">2. hodina</li>
+    <li><a href="#h2-rozcvicka">Rozcvička</a></li>
+    <li><a href="#h2-nat">IPv6 a NAT</a></li>
+    <li><a href="#h2-tracert">tracert</a></li>
+    <li><a href="#h2-dns">DNS</a></li>
+    <li><a href="#h2-tcp">TCP a UDP</a></li>
+    <li><a href="#h2-porty">Porty</a></li>
+    <li><a href="#h2-http">HTTP</a></li>
+    <li><a href="#h2-cesta">Cesta stránky</a></li>
+    <li><a href="#h2-vpn">VPN</a></li>
+    <li><a href="#h2-zaver">Kvíz a shrnutí</a></li>
+    <li class="grp">Po hodině</li>
+    <li><a href="#ukol">Domácí úkol</a></li>
+    <li><a href="#chyby">Časté omyly</a></li>
+    <li><a href="#zkraceni">Když nestíháš</a></li>
+  </ol>
+  </details>
+</aside>
+
+<main>
+<header class="hero">
+  <p class="eyebrow">Informatika · Sítě a internet · Metodický list</p>
+  <h1>Jak funguje internet <span class="t">2 × 45 minut</span></h1>
+  <p class="lead">Průvodce k <a href="01_internet.html">prezentaci</a> a <a href="01_internet_studijni_text.html">studijnímu textu</a>. Hodinu otevírá scénka z IT Crowd, kde Moss a Roy tvrdí Jen, že celý internet je v jedné krabičce. Na konci druhé hodiny by studenti měli umět vysvětlit, proč je to nesmysl. Čísla snímků odpovídají prezentaci.</p>
+  <div class="must">
+    <h2>Po dvou hodinách student umí</h2>
+    <ul>
+      <li>vysvětlit, že internet je síť sítí, a odlišit ho od webu</li>
+      <li>vyjmenovat 4 až 5 milníků historie internetu</li>
+      <li>popsat přepojování paketů a proč je odolné proti výpadkům</li>
+      <li>vyjmenovat vrstvy TCP/IP s jedním protokolem na každé vrstvě</li>
+      <li>najít IP adresu svého počítače a poznat, že je soukromá</li>
+      <li>vysvětlit NAT a DNS vlastními slovy</li>
+      <li>porovnat TCP a UDP a uvést, kde se který hodí</li>
+      <li>přečíst požadavek a odpověď HTTP a rozlišit stavové kódy 2xx, 4xx, 5xx</li>
+      <li>říct, co skryje HTTPS a co VPN, a co ne</li>
+    </ul>
+  </div>
+</header>
+
+<p class="part">Před hodinou</p>
+
+<section id="prehled">
+<h2>Přehled obou hodin</h2>
+<p>Pruh ukazuje rozložení času v minutách. Kliknutím skočíš na fázi.</p>
+<h3>1. hodina: co internet je a jak se v něm adresuje</h3>
+<div class="tl-bar">
+  <a class="f8" href="#h1-video">Video 8</a>
+  <a class="f6" href="#h1-historie">Historie 6</a>
+  <a class="f4" href="#h1-fyzicka">Kabely 4</a>
+  <a class="f6" href="#h1-pakety">Pakety 6</a>
+  <a class="f7" href="#h1-vrstvy">Vrstvy 7</a>
+  <a class="f10" href="#h1-ip">IP adresa 10</a>
+  <a class="f4" href="#h1-ipq">Otázky 4</a>
+</div>
+<h3>2. hodina: jak se data dostanou ke správnému programu</h3>
+<div class="tl-bar">
+  <a class="f3" href="#h2-rozcvicka">3</a>
+  <a class="f6" href="#h2-nat">NAT 6</a>
+  <a class="f4" href="#h2-tracert">tracert 4</a>
+  <a class="f5" href="#h2-dns">DNS 5</a>
+  <a class="f8" href="#h2-tcp">TCP × UDP 8</a>
+  <a class="f2" href="#h2-porty">2</a>
+  <a class="f5" href="#h2-http">HTTP 5</a>
+  <a class="f4" href="#h2-cesta">Cesta 4</a>
+  <a class="f4" href="#h2-vpn">VPN 4</a>
+  <a class="f4" href="#h2-zaver">Kvíz 4</a>
+</div>
+<div class="note tip"><b class="lbl">Pořadí snímků</b><p>V 1. hodině po historii přeskoč na snímek <b>22</b> (kabely, světlo a rádiové vlny), protože přímo odpovídá na otázku z videa „kde internet fyzicky je“. Pak se vrať na snímek 5. Na snímek se dostaneš kliknutím na tečku v dolní liště.</p></div>
+</section>
+
+<section id="priprava">
+<h2>Příprava</h2>
+<ul class="check">
+  <li>Projektor se zvukem. Video je anglicky, asi 3 minuty. Pokud třída angličtinu nezvládá, zapni na YouTube titulky nebo video po klíčových větách zastavuj.</li>
+  <li>Otevřená prezentace <code>site/01_internet.html</code>, ovládání šipkami.</li>
+  <li>Studenti u počítačů s přístupem do příkazového řádku (Windows: <code>cmd</code>, Linux a macOS: terminál). Příkazy zkouší živě na svých strojích.</li>
+  <li>Ověř si předem, jestli školní síť propouští <code>ping</code> a <code>tracert</code> ven. Když <code>ping</code> nebo <code>tracert</code> neprojde, je to samo o sobě dobrý příklad (firewall zahazuje pakety ICMP).</li>
+  <li>Na tabuli si připrav tři sloupce podle náčrtu níže.</li>
+</ul>
+</section>
+
+<section id="tabule">
+<h2>Tabule</h2>
+<p>Co má být na tabuli na konci 2. hodiny. Levý sloupec vzniká v 1. hodině, prostřední a pravý ve 2.</p>
+<div class="board">
+  <div class="bcol">
+    <span class="bh">Internet = síť sítí</span>
+    <span>není krabička, nikomu nepatří celý</span>
+    <span class="bs">pakety</span>
+    <span>každý jde sám, příjemce je složí</span>
+    <span class="bs">vrstvy TCP/IP</span>
+    <span class="bcode">aplikační · HTTP, DNS<br>transportní · TCP, UDP<br>síťová · IP<br>spojová · Ethernet, Wi-Fi</span>
+  </div>
+  <div class="bcol">
+    <span class="bh">Adresy a jména</span>
+    <span class="bs">IPv4 · 32 bitů</span>
+    <span class="bcode">192.168.1.37/24<br>síť 192.168.1.0</span>
+    <span>soukromá → NAT → veřejná</span>
+    <span class="bs">IPv6 · 128 bitů</span>
+    <span class="bs">DNS</span>
+    <span class="bcode">www.skola.cz → 203.0.113.80</span>
+  </div>
+  <div class="bcol">
+    <span class="bh">Přenos</span>
+    <span class="bs">TCP</span>
+    <span>spojení, potvrzení, pořadí · web, e-mail</span>
+    <span class="bs">UDP</span>
+    <span>bez záruk, rychlé · hry, hovory, DNS</span>
+    <span class="bs">port = program</span>
+    <span class="bcode">80 HTTP · 443 HTTPS · 53 DNS</span>
+    <span class="bs">HTTP</span>
+    <span class="bcode">GET → 200 · 404 · 500</span>
+  </div>
+</div>
+</section>
+
+<p class="part">1. hodina</p>
+
+<section class="phase" id="h1-video">
+<div class="ph-head"><h2>Video: tohle je internet</h2><span class="slides-ref">snímky 2–3 · 8 min</span><span class="key">motivace</span></div>
+<p class="goal">Studenti zjistí, že sami neumí přesně říct, co internet je. Vzniknou otázky, na které odpoví zbytek obou hodin.</p>
+<p>Snímek 2 pusť bez úvodu, jen řekni, že jde o britský sitcom z roku 2008. Po videu přepni na snímek 3 a nech studenty 2 minuty ve dvojicích odpovídat na tři otázky. Odpovědi zatím neopravuj, jen je sbírej na kraj tabule.</p>
+<blockquote class="say">„Jen tomu uvěřila a akcionáři na její prezentaci taky. Kdo z vás by dokázal přesně říct, kde internet je a komu patří? Za dvě hodiny se k těm otázkám vrátíme a uvidíme, jestli odpovíte líp.“</blockquote>
+<h3>Odpovědi pro učitele</h3>
+<details class="q"><summary>1. Proč se internet nevejde do jedné krabičky? Z čeho se ve skutečnosti skládá?</summary><div class="a"><p>Internet je <b>síť sítí</b>: desetitisíce samostatných sítí (poskytovatelé, firmy, školy, domácnosti) propojených směrovači a kabely. Domlouvají se stejnými pravidly, protokoly TCP/IP. Je to tedy hardware rozesetý po celém světě plus dohoda o tom, jak spolu mluvit. Žádné místo, kde by „byl celý“, neexistuje.</p></div></details>
+<details class="q"><summary>2. Kde internet fyzicky je a komu patří?</summary><div class="a"><p>Fyzicky v kabelech pod zemí a na dně oceánů, ve směrovačích u poskytovatelů, v datových centrech a v propojovacích uzlech, kde se sítě různých firem potkávají (v Česku hlavně NIX.CZ v Praze). Jako celek nepatří nikomu. Každou část vlastní někdo jiný. Pravidla a adresy koordinují nezávislé organizace: standardy píše IETF, adresy a jména přiděluje IANA a regionální registry, pro Evropu RIPE NCC.</p></div></details>
+<details class="q"><summary>3. Dá se internet rozbít nebo vypnout?</summary><div class="a"><p>Jako celek velmi těžko, protože nemá střed. Paket si při výpadku najde jinou cestu, a přesně tak to v roce 1964 navrhl Paul Baran. Vypnout ale jde <b>část</b>: přerušený podmořský kabel odřízne ostrov, výpadek velkého poskytovatele cloudu shodí tisíce webů najednou a státy dokážou internet vypnout na svém území. Tahle otázka je most k historii na dalším snímku.</p></div></details>
+</section>
+
+<section class="phase" id="h1-historie">
+<div class="ph-head"><h2>Historie</h2><span class="slides-ref">snímek 4 · 6 min</span></div>
+<p class="goal">Jen krátce: proč internet vznikl decentralizovaný a odkud se vzal název.</p>
+<p>Neprocházej všech 13 milníků. Stačí pět: <b>1964 Baran</b> (síť bez středu, navazuje na otázku 3), <b>1969 ARPANET</b> (zpráva „LO“), <b>1974 TCP</b> (internetworking → internet), <b>1989 web</b> (web je jen služba internetu) a <b>1992 Česko</b>. Ostatní si studenti přečtou ve studijním textu.</p>
+<blockquote class="say">„První zpráva po internetu měla být LOGIN. Došlo L a O a systém spadl. Takže první slovo internetu bylo ‚lo‘, anglicky ‚hle‘.“</blockquote>
+<p>Na tabuli napiš <b>Internet ≠ web</b>. Zeptej se: „Když vám nejde WhatsApp, ale web ano, je to problém internetu, nebo webu?“ (Ani jednoho, je to problém jedné služby.)</p>
+</section>
+
+<section class="phase" id="h1-fyzicka">
+<div class="ph-head"><h2>Kabely, světlo a rádiové vlny</h2><span class="slides-ref">snímek 22 · 4 min</span></div>
+<p class="goal">Odpověď na otázku 2 z videa: internet má fyzickou podobu.</p>
+<p>Proklikni karty, nejdéle se zastav u <b>podmořských kabelů</b>: přes 99 % mezikontinentálního provozu jde kabely po dně moře, ne přes satelity. Studenti to obvykle tipují obráceně, nech je nejdřív hlasovat rukou.</p>
+<blockquote class="say">„Jen držela krabičku. Skutečný internet mezi Evropou a Amerikou je kabel tlustý jako zahradní hadice, který leží na dně Atlantiku.“</blockquote>
+<p>Vrať se na snímek 5.</p>
+</section>
+
+<section class="phase" id="h1-pakety">
+<div class="ph-head"><h2>Přepojování paketů</h2><span class="slides-ref">snímek 5 · 6 min</span><span class="key">interaktivní</span></div>
+<p class="goal">Data se dělí na pakety, každý jde sám a příjemce je složí podle čísel.</p>
+<p>Nech jednoho studenta napsat do pole vlastní zprávu a odeslat. Pakety dorazí přeházené. Než klikneš na <b>Seřadit podle čísla</b>, zeptej se, jak by je příjemce poskládal.</p>
+<blockquote class="say">„Telefon dřív spojil drát od tebe k babičce a ten byl celý hovor jen váš, i když jste mlčeli. Internet linku nikomu nerezervuje. Proto po ní může jet video, hra a e-mail najednou.“</blockquote>
+<h3>Aktivita bez počítače (volitelně, 3 min)</h3>
+<p>Rozstříhej větu na lístečky s čísly, rozdej je po třídě a nech je poslat přes několik lavic k jednomu studentovi. Ten je musí složit. Když jeden lísteček „ztratíš“, máš rovnou úvod k TCP ve 2. hodině.</p>
+</section>
+
+<section class="phase" id="h1-vrstvy">
+<div class="ph-head"><h2>Vrstvy a zapouzdření</h2><span class="slides-ref">snímek 6 · 7 min</span><span class="key">klíčové</span></div>
+<p class="goal">Každá vrstva přidá svou obálku. Studenti umí vrstvy vyjmenovat s příkladem.</p>
+<p>Klikej <b>Zabalit ↓</b> po jedné vrstvě a u každé se zeptej, co nová obálka obsahuje. Pak <b>Rozbalit ↑</b> u příjemce. Zapiš vrstvy do levého sloupce tabule.</p>
+<blockquote class="say">„Je to jako dopis v obálce, ta v balíku a balík v kamionu. Řidič kamionu nečte dopis, čte jen adresu na balíku. Směrovač taky čte jen obálku IP.“</blockquote>
+<p>OSI se 7 vrstvami jen zmiň (je na snímku drobně). K maturitě stačí vědět, že existuje a že internet stojí na TCP/IP se 4 vrstvami.</p>
+</section>
+
+<section class="phase" id="h1-ip">
+<div class="ph-head"><h2>IP adresa</h2><span class="slides-ref">snímek 7 · 10 min</span><span class="key">praxe</span></div>
+<p class="goal">Studenti najdou IP adresu svého počítače a pochopí, že část adresy určuje síť a část zařízení.</p>
+<p>Ukaž kalkulačku s předvolbou <b>Doma</b> (192.168.1.37/24): modré bity jsou síť, oranžové zařízení. Přepni na <b>Firma</b> (/8) a ukaž, jak se se změnou prefixu posune hranice.</p>
+<h3>Studenti na svých počítačích (5 min)</h3>
+<div class="two">
+  <div class="card"><h3>Windows</h3><ul><li><code>ipconfig</code></li><li>najdi řádek IPv4 Address a Subnet Mask</li></ul></div>
+  <div class="card"><h3>Linux, macOS</h3><ul><li><code>ip a</code> (Linux)</li><li><code>ifconfig</code> nebo <code>ipconfig getifaddr en0</code> (macOS)</li></ul></div>
+</div>
+<p>Každý zadá svou adresu do kalkulačky v prezentaci nebo ve studijním textu. Zeptej se:</p>
+<ul>
+  <li>Je vaše adresa soukromá, nebo veřejná? (Ve škole skoro jistě soukromá.)</li>
+  <li>Má soused stejnou síť? Liší se jen v oranžových bitech?</li>
+</ul>
+</section>
+
+<section class="phase" id="h1-ipq">
+<div class="ph-head"><h2>Otázky k IP adrese</h2><span class="slides-ref">snímek 8 · 4 min</span><span class="key">diskuse</span></div>
+<p class="goal">Rozbít představu, že IP adresa je jako rodné číslo počítače.</p>
+<p>Klikni na otázku a nech třídu nejdřív hlasovat nebo odpovídat. Odpověď odhal tlačítkem <b>Ukázat odpověď</b>. Na 4 minuty stačí 3 až 4 otázky, nejlépe 1, 3, 4 a 6. Studenti mají těsně předtím otevřený <code>ipconfig</code>, takže si odpovědi můžou hned ověřit.</p>
+<blockquote class="say">„IP adresa neříká, kdo jsi, ale kde jsi zrovna připojený. Je to spíš adresa stolu v restauraci než tvoje jméno.“</blockquote>
+<h3>Otázky a správné odpovědi</h3>
+<details class="q"><summary>1. Máš na svém počítači pořád stejnou IP adresu?</summary><div class="a"><p>Většinou ne. Adresu ti při připojení přidělí router službou <b>DHCP</b>, a to jen na určitou dobu (zapůjčení, anglicky lease). Ve škole máš jinou adresu než doma, a i doma se může po čase změnit. Stálou adresu lze nastavit ručně nebo rezervovat v routeru, to se dělá hlavně u tiskáren a serverů.</p></div></details>
+<details class="q"><summary>2. Má tvůj mobil stejnou IP adresu doma na Wi-Fi a venku na mobilních datech?</summary><div class="a"><p>Ne. Adresu přiděluje vždy síť, ve které právě jsi. Doma ji dá domácí router, na mobilních datech operátor. IP adresa neříká, <b>kdo</b> jsi, ale <b>kde</b> jsi v síti připojený.</p></div></details>
+<details class="q"><summary>3. Můžou mít dva počítače stejnou IP adresu?</summary><div class="a"><p>V jedné síti ne, nastal by konflikt adres a jeden z nich by přestal fungovat. V různých sítích ano: soukromou adresu 192.168.1.37 má nejspíš i spolužák doma a nevadí to, protože soukromé adresy v internetu neplatí. Veřejná adresa je v celém internetu jedinečná.</p></div></details>
+<details class="q"><summary>4. Proč ti ipconfig ukáže jinou adresu než stránka typu „Jaká je moje IP“?</summary><div class="a"><p><b>ipconfig</b> ukazuje soukromou adresu počítače v místní síti. Web vidí <b>veřejnou</b> adresu routeru, která se mu ukáže po překladu adres. Všechna zařízení v domácnosti nebo ve škole mají navenek stejnou veřejnou adresu. Pokud nechceš prozradit NAT předem, nech tuhle odpověď skrytou do 2. hodiny.</p></div></details>
+<details class="q"><summary>5. Kolik IP adres má tvůj počítač?</summary><div class="a"><p>Obvykle víc než jednu. Každé síťové rozhraní (Wi-Fi, kabel) má svou adresu, k tomu často IPv4 i IPv6 najednou. Každý počítač má navíc adresu <b>127.0.0.1</b>, přes kterou mluví sám se sebou. Všechny je vidíš v ipconfig.</p></div></details>
+<details class="q"><summary>6. Pozná web z tvé IP adresy, kde bydlíš?</summary><div class="a"><p>Jen přibližně. Podle databází se dá odhadnout země, často město a poskytovatel, přesnou adresu ne. Kdo adresu v daný okamžik používal, ví jen poskytovatel internetu a vydá to jen ze zákona, například policii.</p></div></details>
+<details class="q"><summary>7. Je IP adresa napevno daná počítači, stejně jako MAC adresa síťové karty?</summary><div class="a"><p>Ne. <b>MAC</b> adresu dostane síťová karta od výrobce a platí jen v místní síti. <b>IP</b> adresu přiděluje síť podle toho, kde se připojíš. Ani MAC ale není úplně napevno: mobily ji kvůli soukromí v každé Wi-Fi síti náhodně mění.</p></div></details>
+<div class="note warn"><b class="lbl">Konec 1. hodiny</b><p>Zastav na snímku 8. Otázku 4 (proč web vidí jinou adresu než ipconfig) můžeš nechat otevřenou jako cliffhanger, odpoví na ni NAT na začátku 2. hodiny.</p></div>
+</section>
+
+<p class="part">2. hodina</p>
+
+<section class="phase" id="h2-rozcvicka">
+<div class="ph-head"><h2>Rozcvička</h2><span class="slides-ref">bez snímku · 3 min</span></div>
+<p class="goal">Zopakovat 1. hodinu jednou větou na pojem.</p>
+<p>Ukazuj na pojmy na tabuli a studenti je vysvětlují jednou větou: síť sítí, paket, vrstva, IP adresa, soukromá adresa. Pak polož otevřenou otázku z minula: proč web vidí jinou adresu, než ukáže ipconfig?</p>
+</section>
+
+<section class="phase" id="h2-nat">
+<div class="ph-head"><h2>IPv4, IPv6 a NAT</h2><span class="slides-ref">snímky 9–10 · 6 min</span><span class="key">interaktivní</span></div>
+<p class="goal">Adresy IPv4 došly. Pomáhá NAT a přechod na IPv6.</p>
+<p>Na snímku 9 nech studenty odhadnout, kolik adres IPv4 existuje (2³², asi 4,3 miliardy) a kolik je na světě zařízení. Na snímku 10 klikej na zařízení a ukaž, jak router přepisuje adresu a port a zapisuje si to do tabulky.</p>
+<blockquote class="say">„Router je jako recepce v hotelu. Pošta chodí na adresu hotelu a recepční ví, který pokoj si dopis objednal.“</blockquote>
+</section>
+
+<section class="phase" id="h2-tracert">
+<div class="ph-head"><h2>Cesta paketu: tracert</h2><span class="slides-ref">snímek 11 · 4 min</span><span class="key">praxe</span></div>
+<p class="goal">Na skutečném výpisu ukázat, že paket jde přes řadu směrovačů a sítí různých vlastníků.</p>
+<p>Klikej postupně na skupiny kroků. Ptej se dřív, než skupinu otevřeš: „Čí je tenhle směrovač? Je ta adresa soukromá?“ Studenti už znají rozsahy soukromých adres z kalkulačky a NAT ze snímku 10.</p>
+<blockquote class="say">„Na kroku 7 je NIX.CZ. Tam se v Praze potkávají sítě poskytovatelů a velkých služeb. To je kus odpovědi na otázku z videa, kde internet fyzicky je.“</blockquote>
+<p>Upozorni na hvězdičky v krocích 8 a 9: neznamenají přerušení, jen směrovač neodpovídá. Cíl v kroku 10 přece odpověděl. Pak nech studenty spustit <code>tracert seznam.cz</code> u sebe a porovnat počet kroků a časy se sousedem. Pokud školní síť <code>tracert</code> blokuje, nech ho jako domácí úkol.</p>
+</section>
+
+<section class="phase" id="h2-dns">
+<div class="ph-head"><h2>DNS</h2><span class="slides-ref">snímek 12 · 5 min</span><span class="key">praxe</span></div>
+<p class="goal">DNS překládá jména na adresy, hierarchicky od kořene.</p>
+<p>Proklikej pět kroků. Pak nech studenty zkusit:</p>
+<div class="two">
+  <div class="card"><h3>Všechny systémy</h3><ul><li><code>nslookup www.seznam.cz</code></li><li><code>nslookup www.google.com</code></li></ul></div>
+  <div class="card"><h3>Otázky</h3><ul><li>Dostali všichni stejnou adresu?</li><li>Proč má velký web víc adres? (rozložení zátěže)</li></ul></div>
+</div>
+</section>
+
+<section class="phase" id="h2-tcp">
+<div class="ph-head"><h2>TCP a UDP</h2><span class="slides-ref">snímky 13–15 · 8 min</span><span class="key">klíčové</span></div>
+<p class="goal">TCP zaručí doručení a pořadí za cenu zpoždění, UDP je rychlé a nic nezaručuje.</p>
+<p>Na snímku 13 nastav ztrátovost asi na 30 % a pošli pakety oběma protokoly. Pak zkus 0 % a 60 %. Studenti mají předem tipnout, který protokol skončí dřív a který doručí víc.</p>
+<p>Na snímku 14 proklikej podání ruky. Studenti můžou hrát klienta a server a říkat SYN, SYN-ACK, ACK nahlas.</p>
+<p>Na snímku 15 nech třídu hlasovat u každé karty, než ji otevřeš.</p>
+<blockquote class="say">„Když ve hře na chvíli zamrzne soupeř a pak se přeteleportuje, to je UDP. Hra radši vynechá staré pozice, než aby na ně čekala.“</blockquote>
+</section>
+
+<section class="phase" id="h2-porty">
+<div class="ph-head"><h2>Porty</h2><span class="slides-ref">snímek 16 · 2 min</span></div>
+<p class="goal">IP adresa určí počítač, port určí program.</p>
+<p>Stačí přirovnání k domu a bytům a tři porty na tabuli: 80, 443, 53. Pokud zbude čas, studenti si můžou spustit <code>netstat -an</code> a podívat se, na kterých portech mají otevřená spojení.</p>
+</section>
+
+<section class="phase" id="h2-http">
+<div class="ph-head"><h2>HTTP</h2><span class="slides-ref">snímky 17–18 · 5 min</span><span class="key">interaktivní</span></div>
+<p class="goal">HTTP je požadavek a odpověď. Studenti rozliší skupiny stavových kódů.</p>
+<p>Proklikej pět požadavků na snímku 17. U kódů se ptej, na čí straně je chyba: 404 (klient, špatná adresa) proti 500 (server). Kód 418 je vtip ze standardu a vždycky pobaví.</p>
+<p>Pokud mají studenti otevřený prohlížeč: <kbd>F12</kbd> → záložka Síť (Network) → obnovit stránku. Uvidí každý požadavek, jeho stavový kód a verzi protokolu (sloupec Protocol: h2, h3).</p>
+<p>Snímek 18 jen ukaž, podrobnosti jsou ve studijním textu.</p>
+</section>
+
+<section class="phase" id="h2-cesta">
+<div class="ph-head"><h2>Všechno dohromady</h2><span class="slides-ref">snímek 19 · 4 min</span><span class="key">syntéza</span></div>
+<p class="goal">Propojit všechny vrstvy do jednoho příběhu.</p>
+<p>Než klikneš na další krok, nech vždy studenta říct, co se stane dál. Tohle je přesně otázka, která přijde u maturity: „Co se stane, když napíšu adresu do prohlížeče?“</p>
+</section>
+
+<section class="phase" id="h2-vpn">
+<div class="ph-head"><h2>VPN</h2><span class="slides-ref">snímky 20–21 · 4 min</span></div>
+<p class="goal">Co skryje HTTPS, co VPN a co neskryje nic.</p>
+<p>Na snímku 20 přepínej čtyři kombinace (s VPN a bez, HTTPS a HTTP) a ptej se, kdo co vidí. Na snímku 21 zdůrazni kartu <b>Co VPN neumí</b>, protože reklamy na VPN slibují anonymitu.</p>
+<blockquote class="say">„VPN nezmizí, jen přesune důvěru. Místo poskytovatele internetu teď všechno vidí provozovatel VPN.“</blockquote>
+</section>
+
+<section class="phase" id="h2-zaver">
+<div class="ph-head"><h2>Kvíz, shrnutí a návrat k videu</h2><span class="slides-ref">snímky 23–24 · 4 min</span></div>
+<p class="goal">Ověřit pochopení a uzavřít oblouk z úvodu.</p>
+<p>Kvíz na snímku 23 hraj s celou třídou, hlasování rukou. Na konci se vrať k otázkám z videa, které jsou na kraji tabule:</p>
+<blockquote class="say">„Teď to zkusíme znovu. Proč se internet nevejde do krabičky, kde je a dá se vypnout?“</blockquote>
+<p>Porovnej odpovědi s tím, co třída říkala na začátku 1. hodiny.</p>
+</section>
+
+<p class="part">Po hodině</p>
+
+<section id="ukol">
+<h2>Domácí úkol</h2>
+<p>Studenti si doma na svém počítači spustí <code>tracert www.google.com</code> (Windows) nebo <code>traceroute www.google.com</code> (Linux, macOS) a odpoví:</p>
+<ul>
+  <li>Kolik směrovačů paket prošel?</li>
+  <li>Která adresa je první? (Domácí router, soukromá adresa.)</li>
+  <li>Najdou v názvech směrovačů jméno svého poskytovatele nebo města?</li>
+  <li>Projde jejich cesta přes NIX.CZ jako v příkladu na snímku 11?</li>
+</ul>
+<p>Plus přečíst ve <a href="01_internet_studijni_text.html">studijním textu</a> kapitoly o historii a o HTTPS a zodpovědět Otázky k opakování.</p>
+</section>
+
+<section id="chyby">
+<h2>Časté omyly studentů</h2>
+<details class="q"><summary>„Internet a web jsou totéž.“</summary><div class="a"><p>Web je jen jedna služba. E-mail, DNS, hry nebo videohovory jdou po internetu, ale nejsou web.</p></div></details>
+<details class="q"><summary>„Wi-Fi je internet.“</summary><div class="a"><p>Wi-Fi je jen bezdrátové připojení k místní síti. Když router ztratí spojení s poskytovatelem, Wi-Fi funguje dál, ale internet ne.</p></div></details>
+<details class="q"><summary>„Data jdou přes satelity.“</summary><div class="a"><p>Mezi kontinenty jde přes 99 % provozu podmořskými kabely. Satelitní internet existuje, ale je to zlomek.</p></div></details>
+<details class="q"><summary>„Moje IP adresa je jen moje a jednoznačně mě identifikuje.“</summary><div class="a"><p>Soukromou adresu má v jiných sítích kdokoli. Navenek je celá domácnost nebo škola schovaná za jednou veřejnou adresou routeru.</p></div></details>
+<details class="q"><summary>„UDP je horší než TCP.“</summary><div class="a"><p>Není horší, hodí se na jiné věci. Pro hovory a hry je čekání horší než ztráta. HTTP/3 běží nad UDP.</p></div></details>
+<details class="q"><summary>„S VPN jsem anonymní.“</summary><div class="a"><p>Provozovatel VPN vidí všechno, co dřív viděl poskytovatel. Po přihlášení tě web pozná podle účtu.</p></div></details>
+</section>
+
+<section id="zkraceni">
+<h2>Když nestíháš</h2>
+<p>Pokud máš na téma jen jednu hodinu, nech: video (snímky 2–3), pakety (5), vrstvy (6), DNS (12), TCP × UDP (13), cestu stránky (19) a návrat k otázkám z videa. IP adresy, NAT, porty, HTTP a VPN zadej ze studijního textu.</p>
+<p>V 2. hodině se nejsnáz krátí porty (3 min) a verze HTTP (snímek 18). Nezkracuj snímek 19: shrnuje celé téma a je to typická maturitní otázka.</p>
+</section>
+
+<p class="foot">Metodický list k bloku Sítě a internet, materiál 01. Prezentace: <a href="01_internet.html">01_internet.html</a> · Studijní text: <a href="01_internet_studijni_text.html">01_internet_studijni_text.html</a></p>
+</main>
+</div>
+<script>
+(function () {
+  if (window.matchMedia('(max-width: 900px)').matches) { var d = document.querySelector('.toc details'); if (d) d.open = false; }
+})();
+</script>
+</body>
+</html>

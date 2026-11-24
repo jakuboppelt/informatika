@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Jak funguje internet</title>
 <link rel="stylesheet" href="../styl.css">
-<script src="../nav.js" defer></script>
 </head>
 <body class="deck">
 <div class="app">
@@ -21,20 +20,19 @@
 
     <!-- úvodní video -->
     <section class="slide"><div class="slide-inner wide">
+      <div class="vid vid-solo" data-yt="iDbyYGrswtg" data-title="IT Crowd: Tohle je internet" data-sub="The IT Crowd · anglicky"></div>
+    </div></section>
+
+    <!-- otázky k videu -->
+    <section class="slide"><div class="slide-inner">
       <div class="eyebrow">Na úvod</div>
       <h2 class="slide-title">Tohle, Jen, je internet</h2>
       <p class="lede">V seriálu IT Crowd (3. řada, díl „The Speech“, 2008) půjčí Moss a Roy své šéfové Jen malou černou krabičku s blikající diodou. Tvrdí jí, že drží v ruce celý internet.</p>
-      <div class="split">
-        <div class="vid" data-yt="iDbyYGrswtg" data-title="IT Crowd: Tohle je internet" data-sub="The IT Crowd · anglicky"></div>
-        <div class="stack">
-          <div class="panel">
-            <p><b>Po zhlédnutí zkus odpovědět:</b></p>
-            <p>1. Proč se internet nevejde do jedné krabičky? Z čeho se ve skutečnosti skládá?</p>
-            <p>2. Kde internet fyzicky je a komu patří?</p>
-            <p>3. Dá se internet rozbít nebo vypnout, když někdo krabičku upustí?</p>
-          </div>
-          <p class="note">Jen vtip nepoznala a akcionáři na její prezentaci také ne. Na konci hodiny už bys na všechny tři otázky měl umět odpovědět.</p>
-        </div>
+      <div class="panel">
+        <p><b>Po zhlédnutí zkus odpovědět:</b></p>
+        <p>1. Proč se internet nevejde do jedné krabičky? Z čeho se ve skutečnosti skládá?</p>
+        <p>2. Kde internet fyzicky je a komu patří?</p>
+        <p>3. Dá se internet rozbít nebo vypnout?</p>
       </div>
     </div></section>
 
@@ -91,6 +89,16 @@
       <div class="bignum" id="ipOut"></div>
     </div></section>
 
+    <!-- 4b otázky k IP adrese -->
+    <section class="slide"><div class="slide-inner wide">
+      <div class="eyebrow">IP adresa</div>
+      <h2 class="slide-title">Co si o své IP adrese myslíš?</h2>
+      <p class="lede">Nejdřív odpověz sám nebo se sousedem, teprve pak odhal odpověď.</p>
+      <div class="seg" id="ipqSeg"></div>
+      <div class="panel p-tall" id="ipqPanel"></div>
+      <div class="in-row"><button class="calc-btn" id="ipqShow">Ukázat odpověď</button></div>
+    </div></section>
+
     <!-- 5 IPv4 vs IPv6 -->
     <section class="slide"><div class="slide-inner">
       <div class="eyebrow">Došly adresy</div>
@@ -123,6 +131,33 @@
         <div class="nat-net">Server v internetu<br><span class="tiny">198.51.100.20, port 443</span><br><span class="tiny" id="natSees">vidí jen 203.0.113.5</span></div>
       </div>
       <div class="table-wrap"><table class="datatable"><thead><tr><th>Uvnitř (zařízení : port)</th><th>Venku (router : port)</th><th>Cíl</th></tr></thead><tbody id="natTbl"><tr><td colspan="3">Tabulka je zatím prázdná.</td></tr></tbody></table></div>
+    </div></section>
+
+    <!-- 6b tracert -->
+    <section class="slide"><div class="slide-inner wide">
+      <div class="eyebrow">Směrování v praxi</div>
+      <h2 class="slide-title">Cesta z domova na Seznam</h2>
+      <p class="lede">Příkaz <b>tracert</b> posílá pakety s TTL 1, 2, 3… Každý směrovač sníží TTL o jedna, a když dojde na nulu, paket zahodí a pošle zpět zprávu ICMP „Time Exceeded“. Tím se prozradí. Tři čísla na řádku jsou tři pokusy, čas tam a zpět v ms. Skutečný výpis z domácí sítě, zkus si <b>tracert seznam.cz</b> sám.</p>
+      <div class="split">
+        <pre class="raw tr-out" id="trOut">C:\&gt; tracert seznam.cz
+Tracing route to seznam.cz [77.75.79.222]
+over a maximum of 30 hops:
+
+<span class="tr-ln" data-g="0">  1    &lt;1 ms    &lt;1 ms    &lt;1 ms  192.168.0.1</span>
+<span class="tr-ln" data-g="1">  2     8 ms     5 ms     8 ms  10.10.0.1</span>
+<span class="tr-ln" data-g="1">  3     8 ms     8 ms     6 ms  100.64.7.221</span>
+<span class="tr-ln" data-g="1">  4     7 ms     6 ms     6 ms  100.64.5.18</span>
+<span class="tr-ln" data-g="1">  5     9 ms     8 ms     9 ms  100.64.5.25</span>
+<span class="tr-ln" data-g="2">  6     7 ms    10 ms     8 ms  vl821.j2r.cec.net.uvtnet.cz [31.170.178.11]</span>
+<span class="tr-ln" data-g="3">  7     7 ms     7 ms     9 ms  nix4.seznam.cz [91.210.16.195]</span>
+<span class="tr-ln" data-g="4">  8     *        *        *     Request timed out.</span>
+<span class="tr-ln" data-g="4">  9     *        *        *     Request timed out.</span>
+<span class="tr-ln" data-g="5"> 10     8 ms     7 ms     7 ms  www.seznam.cz [77.75.79.222]</span></pre>
+        <div class="stack">
+          <div class="seg" id="trSeg"></div>
+          <div class="panel" id="trPanel"></div>
+        </div>
+      </div>
     </div></section>
 
     <!-- 7 DNS -->
@@ -541,6 +576,28 @@
   $("ipIn").addEventListener("input",function(){ipBtns.forEach(function(y){y.classList.remove("is-active");});ipCalc();});
   ipCalc();
 
+  /* ---------- 4b: otázky k IP adrese ---------- */
+  var IPQ=[
+    {n:"Pořád stejná?",q:"Máš na svém počítači pořád stejnou IP adresu?",a:"Většinou ne. Adresu ti při připojení přidělí router službou <b>DHCP</b>, a to jen na určitou dobu (zapůjčení, anglicky lease). Ve škole máš jinou adresu než doma, a i doma se může po čase změnit. Stálou adresu lze nastavit ručně nebo rezervovat v routeru, to se dělá hlavně u tiskáren a serverů."},
+    {n:"Doma a venku",q:"Má tvůj mobil stejnou IP adresu doma na Wi-Fi a venku na mobilních datech?",a:"Ne. Adresu přiděluje vždy síť, ve které právě jsi. Doma ji dá domácí router, na mobilních datech operátor. IP adresa neříká, <b>kdo</b> jsi, ale <b>kde</b> jsi v síti připojený."},
+    {n:"Dva stejné",q:"Můžou mít dva počítače stejnou IP adresu?",a:"V jedné síti ne, nastal by konflikt adres a jeden z nich by přestal fungovat. V různých sítích ano: soukromou adresu 192.168.1.37 má nejspíš i spolužák doma a nevadí to, protože soukromé adresy v internetu neplatí. Veřejná adresa je v celém internetu jedinečná."},
+    {n:"ipconfig vs. web",q:"Proč ti ipconfig ukáže jinou adresu než stránka typu „Jaká je moje IP“?",a:"<b>ipconfig</b> ukazuje soukromou adresu počítače v místní síti. Web vidí <b>veřejnou</b> adresu routeru, která se mu ukáže po překladu adres. Všechna zařízení v domácnosti nebo ve škole mají navenek stejnou veřejnou adresu. Jak to funguje, ukáže snímek NAT."},
+    {n:"Kolik adres",q:"Kolik IP adres má tvůj počítač?",a:"Obvykle víc než jednu. Každé síťové rozhraní (Wi-Fi, kabel) má svou adresu, k tomu často IPv4 i IPv6 najednou. Každý počítač má navíc adresu <b>127.0.0.1</b>, přes kterou mluví sám se sebou. Všechny je vidíš v ipconfig."},
+    {n:"Kde bydlíš?",q:"Pozná web z tvé IP adresy, kde bydlíš?",a:"Jen přibližně. Podle databází se dá odhadnout země, často město a poskytovatel, přesnou adresu ne. Kdo adresu v daný okamžik používal, ví jen poskytovatel internetu a vydá to jen ze zákona, například policii."},
+    {n:"IP a MAC",q:"Je IP adresa napevno daná počítači, stejně jako MAC adresa síťové karty?",a:"Ne. <b>MAC</b> adresu dostane síťová karta od výrobce a platí jen v místní síti. <b>IP</b> adresu přiděluje síť podle toho, kde se připojíš. Ani MAC ale není úplně napevno: mobily ji kvůli soukromí v každé Wi-Fi síti náhodně mění."}
+  ];
+  var ipqOpen=false;
+  picker($("ipqSeg"),IPQ,function(q,i){return el("button","calc-btn",(i+1)+" · "+q.n);},$("ipqPanel"),function(q,i,measure){
+    if(!measure)ipqOpen=false;
+    var show=measure||ipqOpen;
+    $("ipqPanel").innerHTML="<h3>"+q.q+"</h3>"+(show?"<p>"+q.a+"</p>":"");
+    if(!measure)$("ipqShow").disabled=false;
+  });
+  $("ipqShow").addEventListener("click",function(){
+    var on=$("ipqSeg").querySelector(".is-active"),i=Array.prototype.indexOf.call($("ipqSeg").children,on);
+    ipqOpen=true;$("ipqPanel").innerHTML="<h3>"+IPQ[i].q+"</h3><p>"+IPQ[i].a+"</p>";this.disabled=true;
+  });
+
   /* ---------- 6: NAT ---------- */
   var DEV=[["Notebook","192.168.1.37"],["Mobil","192.168.1.52"],["Tablet","192.168.1.60"]],natRows=[],natPort=50000+Math.floor(Math.random()*9000);
   DEV.forEach(function(d){
@@ -553,6 +610,20 @@
       $("natSees").textContent="přišlo od 203.0.113.5 : "+natPort;
     });
     $("natDevs").appendChild(b);
+  });
+
+  /* ---------- 6b: tracert ---------- */
+  var TR=[
+    {n:"1 · domácí router",d:"První krok je vždy tvůj router, odpovídá za méně než milisekundu. Adresa 192.168.0.1 je <b>soukromá</b>, platí jen uvnitř domácí sítě."},
+    {n:"2–5 · poskytovatel",d:"Směrovače poskytovatele internetu. Adresa 10.10.0.1 je soukromá a 100.64.x.x patří do rozsahu 100.64.0.0/10, který je vyhrazený pro <b>NAT u poskytovatele</b> (RFC 6598). Domácnost tedy nemá vlastní veřejnou adresu, překlad adres proběhne dvakrát: doma a u poskytovatele. Největší skok v čase je mezi kroky 1 a 2: přípojka k poskytovateli."},
+    {n:"6 · výstup do internetu",d:"První <b>veřejná</b> adresa na cestě. Jméno vl821.j2r.cec.net.uvtnet.cz zjistil tracert zpětným dotazem DNS (z adresy na jméno). Doména uvtnet.cz patří poskytovateli internetu."},
+    {n:"7 · NIX.CZ",d:"Adresa 91.210.16.195 leží v síti propojovacího uzlu <b>NIX.CZ</b> v Praze, prozrazuje to i jméno nix4. V NIX.CZ si sítě poskytovatelů a velkých služeb předávají data přímo. Paket tu přešel ze sítě poskytovatele do sítě Seznamu."},
+    {n:"8–9 · hvězdičky",d:"Tyto směrovače uvnitř sítě Seznamu na zprávy ICMP neodpovídají, často je to nastavení firewallu. Pakety jimi ale procházejí dál, důkazem je, že krok 10 odpověděl. Hvězdička tedy neznamená, že je spojení přerušené."},
+    {n:"10 · cíl",d:"Cílový server. IP adresu 77.75.79.222 zjistil tracert hned na začátku z DNS. Mezi počítačem a Seznamem je 9 směrovačů a celá cesta tam a zpět trvá asi 7 ms. Data vůbec neopustila Česko."}
+  ];
+  picker($("trSeg"),TR,function(t){return el("button","calc-btn",t.n);},$("trPanel"),function(t,i,measure){
+    $("trPanel").innerHTML="<h3>"+t.n+"</h3><p>"+t.d+"</p>";
+    if(!measure)Array.prototype.forEach.call($("trOut").querySelectorAll(".tr-ln"),function(r){r.classList.toggle("is-on",+r.dataset.g===i);});
   });
 
   /* ---------- 7: DNS ---------- */
