@@ -38,11 +38,6 @@
       "Studijní text"
     ],
     [
-      "02_sudoku_metodicky_list.html",
-      "Sudoku a návrat",
-      "Metodický list"
-    ],
-    [
       "02_sudoku_prakticky.html",
       "Sudoku krok za krokem",
       "Praktická ukázka"
@@ -128,11 +123,6 @@
       "07_historie_sifrovani_studijni_text.html",
       "Historie šifrování",
       "Studijní text"
-    ],
-    [
-      "07_historie_sifrovani_metodicky_list.html",
-      "Historie šifrování",
-      "Metodický list"
     ],
     [
       "07_historie_sifrovani_aplikace.html",
@@ -268,11 +258,6 @@
       "Digitální zvuk",
       "Studijní text"
     ],
-    [
-      "10_vzorek_po_vzorku_metodicky_list.html",
-      "Digitální zvuk",
-      "Metodický list"
-    ]
   ],
   "python": [
     [
@@ -318,11 +303,6 @@
       "Studijní text"
     ],
     [
-      "01_python_metodicky_list.html",
-      "Programování v Pythonu",
-      "Metodický list"
-    ],
-    [
       "02_oop_datove_struktury.html",
       "Objektově orientované programování a datové struktury",
       "Prezentace"
@@ -331,11 +311,6 @@
       "02_oop_datove_struktury_studijni_text.html",
       "Objektově orientované programování a datové struktury",
       "Studijní text"
-    ],
-    [
-      "02_oop_datove_struktury_metodicky_list.html",
-      "Objektově orientované programování a datové struktury",
-      "Metodický list"
     ],
     [
       "03_HTML_a_CSS.html",
@@ -368,11 +343,6 @@
       "Studijní text"
     ],
     [
-      "04_algoritmizace_metodicky_list.html",
-      "Algoritmizace",
-      "Metodický list"
-    ],
-    [
       "05_operacni_systemy_prezentace.html",
       "Operační systémy",
       "Prezentace"
@@ -381,11 +351,6 @@
       "05_operacni_systemy.html",
       "Operační systémy",
       "Studijní text"
-    ],
-    [
-      "05_operacni_systemy_metodicky_list.html",
-      "Operační systémy",
-      "Metodický list"
     ],
     [
       "06_hardware_pc.html",
@@ -398,11 +363,6 @@
       "Studijní text"
     ],
     [
-      "06_hardware_pc_metodicky_list.html",
-      "Hardware: komponenty PC",
-      "Metodický list"
-    ],
-    [
       "07_periferie_pc.html",
       "Periferie PC",
       "Prezentace"
@@ -413,11 +373,6 @@
       "Studijní text"
     ],
     [
-      "07_periferie_pc_metodicky_list.html",
-      "Periferie PC",
-      "Metodický list"
-    ],
-    [
       "08_iot.html",
       "Internet of Things",
       "Prezentace"
@@ -426,11 +381,6 @@
       "08_iot_studijni_text.html",
       "Internet of Things",
       "Studijní text"
-    ],
-    [
-      "08_iot_metodicky_list.html",
-      "Internet of Things",
-      "Metodický list"
     ],
     [
       "09_pocitacova_grafika.html",
@@ -448,11 +398,6 @@
       "Cvičení"
     ],
     [
-      "09_pocitacova_grafika_metodicky_list.html",
-      "Počítačová grafika",
-      "Metodický list"
-    ],
-    [
       "10_pocitacove_site.html",
       "Počítačové sítě",
       "Prezentace"
@@ -463,11 +408,6 @@
       "Studijní text"
     ],
     [
-      "10_pocitacove_site_metodicky_list.html",
-      "Počítačové sítě",
-      "Metodický list"
-    ],
-    [
       "11_databaze.html",
       "Databáze a SQL",
       "Prezentace"
@@ -476,11 +416,6 @@
       "11_databaze_studijni_text.html",
       "Databáze a základy SQL",
       "Studijní text"
-    ],
-    [
-      "11_databaze_metodicky_list.html",
-      "Databáze a základy SQL",
-      "Metodický list"
     ],
     [
       "11_databaze_prakticky.html",
@@ -498,11 +433,6 @@
       "Studijní text"
     ],
     [
-      "12_umela_inteligence_1_metodicky_list.html",
-      "Umělá inteligence 1: jak funguje",
-      "Metodický list"
-    ],
-    [
       "13_bezpecnost_uzivatel.html",
       "Bezpečnost v IT 1: uživatel",
       "Prezentace"
@@ -511,11 +441,6 @@
       "13_bezpecnost_uzivatel_studijni_text.html",
       "Bezpečnost v IT 1: uživatel",
       "Studijní text"
-    ],
-    [
-      "13_bezpecnost_uzivatel_metodicky_list.html",
-      "Bezpečnost v IT 1: uživatel",
-      "Metodický list"
     ],
     [
       "14_historie_pocitacu.html",
@@ -528,11 +453,6 @@
       "Studijní text"
     ],
     [
-      "14_historie_pocitacu_metodicky_list.html",
-      "Historie počítačů",
-      "Metodický list"
-    ],
-    [
       "15_historie_webu.html",
       "Historie a funkce webu",
       "Prezentace"
@@ -541,11 +461,6 @@
       "15_historie_webu_studijni_text.html",
       "Historie a funkce webu",
       "Studijní text"
-    ],
-    [
-      "15_historie_webu_metodicky_list.html",
-      "Historie a funkce webu",
-      "Metodický list"
     ],
     [
       "16_internet_a_socialni_site.html",
@@ -558,11 +473,6 @@
       "Studijní text"
     ],
     [
-      "16_internet_a_socialni_site_metodicky_list.html",
-      "Internet a sociální sítě",
-      "Metodický list"
-    ],
-    [
       "17_umela_inteligence_2.html",
       "Umělá inteligence 2: využití",
       "Prezentace"
@@ -571,11 +481,6 @@
       "17_umela_inteligence_2_studijni_text.html",
       "Umělá inteligence 2: využití",
       "Studijní text"
-    ],
-    [
-      "17_umela_inteligence_2_metodicky_list.html",
-      "Umělá inteligence 2: využití",
-      "Metodický list"
     ],
     [
       "18_bezpecnost_utocnik.html",
@@ -588,11 +493,6 @@
       "Studijní text"
     ],
     [
-      "18_bezpecnost_utocnik_metodicky_list.html",
-      "Bezpečnost v IT 2: útočník",
-      "Metodický list"
-    ],
-    [
       "19_moderni_trendy.html",
       "Moderní trendy v IT",
       "Prezentace"
@@ -603,11 +503,6 @@
       "Studijní text"
     ],
     [
-      "19_moderni_trendy_metodicky_list.html",
-      "Moderní trendy v IT",
-      "Metodický list"
-    ],
-    [
       "20_hygiena_v_it.html",
       "Tělesná a mentální hygiena v IT",
       "Prezentace"
@@ -616,11 +511,6 @@
       "20_hygiena_v_it_studijni_text.html",
       "Tělesná a mentální hygiena v IT",
       "Studijní text"
-    ],
-    [
-      "20_hygiena_v_it_metodicky_list.html",
-      "Tělesná a mentální hygiena v IT",
-      "Metodický list"
     ],
     [
       "best_practices.html",
