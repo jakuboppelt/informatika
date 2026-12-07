@@ -7,7 +7,7 @@
 (function () {
   "use strict";
 
-  var SECTIONS = {"algoritmy": "Algoritmy", "bezpecnost": "Bezpečnost", "hardware": "Hardware", "informace": "Informace", "python": "Python", "seminar": "Seminář", "site": "Sítě"};
+  var SECTIONS = {"algoritmy": "Algoritmy", "bezpecnost": "Bezpečnost", "hardware": "Hardware", "informace": "Informace", "python": "Python", "seminar": "Seminář", "site": "Sítě", "ai": "Práce s AI", "kybersikana": "Kyberšikana"};
 
   /* [soubor, název, druh] — pořadí = pořadí v menu */
   var PAGES = {
@@ -533,6 +533,65 @@
       "01_internet_studijni_text.html",
       "Internet a počítačové sítě",
       "Studijní text"
+    ]
+  ],
+  "ai": [
+    [
+      "01_spravny_prompt.html",
+      "Správný prompt",
+      "Prezentace"
+    ],
+    [
+      "01_spravny_prompt_studijni_text.html",
+      "Správný prompt",
+      "Studijní text"
+    ],
+    [
+      "02_mcp_server.html",
+      "Vlastní MCP server",
+      "Prezentace"
+    ],
+    [
+      "02_mcp_server_studijni_text.html",
+      "Vlastní MCP server",
+      "Studijní text"
+    ]
+  ],
+  "kybersikana": [
+    [
+      "00_uvod.html",
+      "Smazat nejde: úvod",
+      "Prezentace"
+    ],
+    [
+      "01_sexting.html",
+      "Jedna fotka: sexting a sextortion",
+      "Prezentace"
+    ],
+    [
+      "02_bodyshaming_a_hate.html",
+      "Komentáře: bodyshaming a hate",
+      "Prezentace"
+    ],
+    [
+      "03_falesne_profily.html",
+      "Falešné profily a doxxing",
+      "Prezentace"
+    ],
+    [
+      "04_vyclenovani.html",
+      "Vyčleňování a bojkot",
+      "Prezentace"
+    ],
+    [
+      "05_ucastnici.html",
+      "Kdo všechno je v chatu",
+      "Prezentace"
+    ],
+    [
+      "06_dusevni_zdravi.html",
+      "Duševní zdraví a pomoc",
+      "Prezentace"
     ]
   ]
 };

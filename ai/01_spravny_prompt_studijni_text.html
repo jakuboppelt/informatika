@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Správný prompt – studijní text</title>
+<link rel="stylesheet" href="../styl.css">
+<script src="../nav.js" defer></script>
+</head>
+<body class="doc">
+<a class="home-fab" href="../index.html" aria-label="Všechny materiály" title="Všechny materiály"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a>
+<div class="wrap">
+<aside class="toc" aria-label="Obsah">
+  <details open>
+  <summary>Obsah</summary>
+  <h2>Obsah</h2>
+  <ol>
+    <li class="grp">Základ</li>
+    <li><a href="#prompt">Co je prompt</a></li>
+    <li><a href="#brigadnik">Test nového brigádníka</a></li>
+    <li><a href="#casti">Šest částí promptu</a></li>
+    <li><a href="#ukazka">Ukázka před a po</a></li>
+    <li class="grp">Techniky</li>
+    <li><a href="#techniky">Co funguje</a></li>
+    <li><a href="#iterace">Vylepšování v rozhovoru</a></li>
+    <li class="grp">Opatrně</li>
+    <li><a href="#overovani">Ověřování</a></li>
+    <li><a href="#bezpecnost">Bezpečnost a poctivost</a></li>
+    <li class="grp">Procvičení</li>
+    <li><a href="#otazky">Otázky k opakování</a></li>
+    <li><a href="#ukol">Úkol na vyzkoušení</a></li>
+    <li><a href="#zdroje">Zdroje</a></li>
+  </ol>
+  </details>
+</aside>
+
+<main>
+<header class="hero">
+  <p class="eyebrow">Informatika · Práce s AI · Studijní text</p>
+  <h1>Správný prompt <span class="t">zadání pro AI</span></h1>
+  <p class="lead">Jak zadat úkol jazykovému modelu tak, aby výsledek byl použitelný, jak odpověď postupně vylepšit a proč ji vždy musíš ověřit.</p>
+  <div class="must">
+    <h2>Po přečtení bys měl umět</h2>
+    <ul>
+      <li>vysvětlit, co je prompt a proč model domýšlí, co mu neřekneš</li>
+      <li>vyjmenovat šest částí dobrého promptu a poznat, která v promptu chybí</li>
+      <li>přepsat slabý prompt na použitelný</li>
+      <li>použít techniky: příklady, rozdělení úkolu, postup, doptání, vylepšování</li>
+      <li>říct, co v odpovědi ověřit a jak</li>
+      <li>uvést, co do promptu nepatří</li>
+    </ul>
+  </div>
+</header>
+
+<p class="part">Základ</p>
+
+<section id="prompt">
+<h2>Co je prompt</h2>
+<p><dfn>Prompt</dfn> je text, kterým zadáváš úkol jazykovému modelu (třeba ChatGPT, Claude nebo Gemini). Patří do něj otázka, pokyn, ale i podklady, které modelu vložíš, a ukázky toho, co chceš.</p>
+<p>Jazykový model se naučil z obrovského množství textu odhadovat, jaký text by měl věrohodně následovat. Prompt je tedy <strong>začátek, na který model navazuje</strong>. Model nečte tvoje myšlenky. Zná jen to, co mu napíšeš, a všechno ostatní si domyslí podle toho, co je nejobvyklejší.</p>
+<div class="note warn"><b class="lbl">Klíčová myšlenka</b><p>Co do promptu nenapíšeš, si model domyslí. A domyslí si to průměrně.</p></div>
+</section>
+
+<section id="brigadnik">
+<h2>Test nového brigádníka</h2>
+<p>Představ si model jako chytrého brigádníka, který dnes poprvé přišel do práce. Umí psát, počítat i vysvětlovat, ale o tobě, tvé třídě a tvém úkolu neví vůbec nic.</p>
+<p>Než prompt odešleš, zeptej se: <em>zvládl by to brigádník jen podle tohoto textu?</em> Pokud by se musel na něco doptat, chybí to i modelu. Rozdíl je v tom, že brigádník se zeptá, kdežto model většinou rovnou odpoví a chybějící informaci odhadne.</p>
+</section>
+
+<section id="casti">
+<h2>Šest částí dobrého promptu</h2>
+<p>Ne každý prompt potřebuje všech šest částí. Na rychlou otázku stačí jedna věta. Čím důležitější a delší výsledek chceš, tím víc částí se vyplatí doplnit.</p>
+<div class="tbl"><table>
+<thead><tr><th>Část</th><th>Co do ní patří</th><th>Příklad</th></tr></thead>
+<tbody>
+<tr><td><strong>Úkol</strong></td><td>co přesně má model udělat, začni slovesem</td><td>shrň, vysvětli, porovnej, navrhni, oprav</td></tr>
+<tr><td><strong>Kontext</strong></td><td>kdo jsi, k čemu výsledek potřebuješ, co už víš</td><td>„Jsem v 1. ročníku, referát budu 5 minut přednášet.“</td></tr>
+<tr><td><strong>Formát</strong></td><td>jak má výsledek vypadat</td><td>odrážky, tabulka, počet bodů, délka, jazyk</td></tr>
+<tr><td><strong>Omezení</strong></td><td>co model nesmí nebo musí</td><td>bez cizích slov, bez řešení, jen ověřitelná fakta</td></tr>
+<tr><td><strong>Příklad</strong></td><td>ukázka jednoho bodu, věty nebo úlohy</td><td>„Ukázka bodu: 1. Odkud se bere déšť…“</td></tr>
+<tr><td><strong>Role</strong></td><td>z jakého pohledu psát; mění tón, nedodá znalosti</td><td>„Chovej se jako učitel zeměpisu.“</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="ukazka">
+<h2>Ukázka před a po</h2>
+<div class="two">
+  <div class="card"><h3>Slabý prompt</h3><ul><li>„Napiš referát o vodě.“</li><li>Model neví, o jaké vodě, pro koho a jak dlouhý text má psát.</li><li>Výsledek bude obecný.</li></ul></div>
+  <div class="card"><h3>Dobrý prompt</h3><ul><li>Má roli, kontext, úkol, formát, omezení i příklad.</li><li>Nežádá celý referát, jen osnovu.</li><li>Text pak napíšeš sám nebo po částech.</li></ul></div>
+</div>
+<pre><code>Chovej se jako učitel zeměpisu, který vysvětluje srozumitelně.
+Jsem v 1. ročníku gymnázia. Referát budu 5 minut přednášet třídě.
+Napiš osnovu referátu o koloběhu vody v přírodě.
+Osnova v 5 bodech, u každého 2 věty, které můžu říct nahlas.
+Odborné pojmy vždy vysvětli. Uváděj jen fakta, která najdu v učebnici.
+Ukázka bodu: „1. Odkud se bere déšť: vodní pára stoupá, ochlazuje se a…“</code></pre>
+</section>
+
+<p class="part">Techniky</p>
+
+<section id="techniky">
+<h2>Co funguje</h2>
+<h3>Dej příklady</h3>
+<p>Když chceš určitý styl nebo podobu, ukaž ji. Výzkum z roku 2020 ukázal, že velké jazykové modely zvládnou novou úlohu už z několika ukázek přímo v promptu, bez dalšího trénování. Říká se tomu <dfn>few-shot</dfn>, učení z mála příkladů.<sup class="ref"><a href="#z3">3</a></sup></p>
+<h3>Rozděl úkol na kroky</h3>
+<p>Velký úkol zadávej po částech: nejdřív osnova, pak první kapitola, pak kontrola. Každý krok můžeš zkontrolovat a opravit dřív, než na něm postavíš další.</p>
+<h3>Chtěj postup</h3>
+<p>U výpočtů, logických úloh a úvah pomáhá pokyn „postupuj krok za krokem a postup vypiš“. Modely pak dělají méně chyb a ty vidíš, kde se případně spletly.<sup class="ref"><a href="#z4">4</a></sup></p>
+<h3>Nech se doptat</h3>
+<p>Když si nejsi jistý, co všechno modelu napsat, otoč to: „Než začneš, zeptej se mě na to, co potřebuješ vědět.“ Model položí otázky a ty doplníš kontext.</p>
+</section>
+
+<section id="iterace">
+<h2>Vylepšování v rozhovoru</h2>
+<p>První odpověď ber jako návrh. V rámci jedné konverzace model vidí, co už jste si napsali, takže stačí říct, co změnit:</p>
+<pre><code>TY:     Vysvětli mi, co je to IP adresa. Jsem v prvním ročníku, stačí pět vět.
+MODEL:  IP adresa je číselné označení zařízení v síti… (s pojmy maska a podsíť)
+TY:     Masku a podsíť jsme neprobírali. Vynech je a přidej přirovnání z běžného života.
+MODEL:  IP adresa funguje podobně jako adresa domu na obálce…</code></pre>
+<div class="note tip"><b class="lbl">Tip</b><p>Když se konverzace zamotá nebo model opakuje stejnou chybu, začni novou a napiš do prvního promptu všechno, co jsi mezitím zjistil.</p></div>
+</section>
+
+<p class="part">Opatrně</p>
+
+<section id="overovani">
+<h2>Ověřování</h2>
+<p>Model vybírá text, který je <strong>věrohodný</strong>, ne text, který je <strong>ověřený</strong>. Proto umí sebejistě a plynule napsat něco, co není pravda. Tomu se říká <dfn>halucinace</dfn>. Dobrý prompt halucinace omezí, ale neodstraní.</p>
+<div class="tbl"><table>
+<thead><tr><th>Kde se model mýlí nejčastěji</th><th>Jak to ověřit</th></tr></thead>
+<tbody>
+<tr><td>Citace a zdroje: vymyšlené knihy, články, odkazy</td><td>Zdroj vyhledej a otevři. Když neexistuje, odpověď nepoužívej.</td></tr>
+<tr><td>Čísla, data a výpočty</td><td>Přepočítej, porovnej s učebnicí nebo oficiálním zdrojem.</td></tr>
+<tr><td>Novinky a aktuální stav</td><td>Model nemusí vědět, co se stalo po jeho trénování. Ověř ve zpravodajství nebo na oficiálním webu.</td></tr>
+<tr><td>Méně známá témata, místní informace</td><td>Čím méně se o tématu píše, tím víc model hádá. Hledej odborný zdroj.</td></tr>
+</tbody></table></div>
+<div class="note warn"><b class="lbl">Pozor</b><p>Plynulý a sebejistý text není důkaz správnosti. Přesvědčivost neznamená porozumění.</p></div>
+</section>
+
+<section id="bezpecnost">
+<h2>Bezpečnost a poctivost</h2>
+<ul>
+  <li><strong>Hesla a přístupové údaje</strong> do promptu nikdy nepiš.</li>
+  <li><strong>Osobní údaje druhých lidí</strong> (jména se známkami, fotky, telefonní čísla, adresy) do promptu nepatří. Nemáš právo je takto sdílet.</li>
+  <li><strong>Citlivé informace o sobě</strong> zvaž stejně, jako bys je psal na veřejnou nástěnku. Konverzace se mohou ukládat a některé služby je mohou používat ke zlepšování modelů.</li>
+  <li><strong>Autorství</strong>: práce, kterou odevzdáváš, má být tvoje. AI můžeš použít jako pomocníka (vysvětlení, osnova, kontrola), ale řiď se pravidly školy a použití přiznej.</li>
+</ul>
+</section>
+
+<p class="part">Procvičení</p>
+
+<section id="otazky">
+<h2>Otázky k opakování</h2>
+<details class="q"><summary>Proč model dá na prompt „Napiš referát o vodě“ obecnou odpověď?</summary><div class="a"><p>Chybí mu kontext, formát i přesný úkol. Co nedostane, doplní tím nejobvyklejším, takže vznikne průměrný text bez ohledu na tvoje potřeby.</p></div></details>
+<details class="q"><summary>Jaký je rozdíl mezi kontextem a omezením?</summary><div class="a"><p>Kontext popisuje situaci (kdo jsem, k čemu to potřebuji). Omezení říká, co výsledek nesmí nebo musí obsahovat (bez cizích slov, bez řešení).</p></div></details>
+<details class="q"><summary>Dodá role „chovej se jako profesor fyziky“ modelu nové znalosti?</summary><div class="a"><p>Ne. Role ovlivní tón a úroveň výkladu, ale model ví pořád jen to, co se naučil při trénování.</p></div></details>
+<details class="q"><summary>Proč se vyplatí žádat „postupuj krok za krokem“?</summary><div class="a"><p>U výpočtů a úvah modely s vypsaným postupem chybují méně a ty můžeš každý krok zkontrolovat.</p></div></details>
+<details class="q"><summary>Model ti doporučil knihu s autorem a rokem vydání. Co uděláš?</summary><div class="a"><p>Knihu vyhledám v knihovním katalogu nebo na internetu. Model mohl citaci vymyslet. Dokud ji neověřím, nepoužiji ji.</p></div></details>
+<details class="q"><summary>Uveď dvě věci, které do promptu nepatří.</summary><div class="a"><p>Například hesla a osobní údaje spolužáků (jména se známkami, fotky, kontakty).</p></div></details>
+</section>
+
+<section id="ukol">
+<h2>Úkol na vyzkoušení</h2>
+<p>Vyber si látku, kterou se teď učíš v jiném předmětu. Napiš prompt, ve kterém model požádáš o pět kontrolních otázek k této látce. Prompt musí obsahovat úkol, kontext, formát a omezení. Výsledné otázky zkontroluj v sešitě nebo učebnici a poznač si, jestli byla některá otázka nebo odpověď chybná.</p>
+</section>
+
+<section id="zdroje">
+<h2>Zdroje</h2>
+<ol class="srcs">
+  <li id="z1"><a href="https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview">Anthropic: Prompt engineering overview</a></li>
+  <li id="z2"><a href="https://platform.openai.com/docs/guides/prompt-engineering">OpenAI: Prompt engineering</a></li>
+  <li id="z3"><a href="https://arxiv.org/abs/2005.14165">T. Brown a kol. (2020): Language Models are Few-Shot Learners</a></li>
+  <li id="z4"><a href="https://arxiv.org/abs/2201.11903">J. Wei a kol. (2022): Chain-of-Thought Prompting Elicits Reasoning in Large Language Models</a></li>
+</ol>
+</section>
+
+<p class="foot">Studijní text k bloku Práce s AI, materiál 01. Prezentace: <a href="01_spravny_prompt.html">01_spravny_prompt.html</a></p>
+</main>
+</div>
+<script>
+(function () {
+  if (window.matchMedia('(max-width: 900px)').matches) { var d = document.querySelector('.toc details'); if (d) d.open = false; }
+})();
+</script>
+</body>
+</html>

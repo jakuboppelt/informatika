@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Kyberšikana 4: Přečteno.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="../styl.css">
+<script src="../nav.js" defer></script>
+</head>
+<body class="deck">
+<div class="app">
+  <div class="stage" id="stage">
+
+    <section class="slide title-slide"><div class="slide-inner">
+      <div class="eyebrow">Kyberšikana · téma 4</div>
+      <h1>Přečteno.</h1>
+      <p class="lede">Vyčleňování a digitální bojkot. Šikana, při které nikdo nic neřekne: tajné skupiny, ignorování a vyhazování z chatu i ze hry.</p>
+    </div></section>
+
+    <section class="slide pause-slide"><div class="slide-inner">
+      <div class="eyebrow">Na začátek</div>
+      <div class="qmark">?</div>
+      <h2>Neviditelná šikana</h2>
+      <p class="lede">Nikdo nikoho neurazil. Nikdo nic nesdílel. Žádný screenshot, žádný důkaz.</p>
+      <p class="lede">Přesto může být tahle forma šikany jedna z nejbolestivějších. Proč?</p>
+    </div></section>
+
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Vyzkoušej</div>
+      <h2 class="slide-title">Hra na házení míče</h2>
+      <p class="lede">Hrajete tři a házíte si míč. Ty rozhoduješ, komu ho hodíš. Nic víc. Hraj, dokud hra běží.</p>
+      <div class="panel" id="cyberball"><span class="meta">Hra s míčem</span><h3>Ty, Anička a Petr</h3><p id="cbStatus"></p>
+        <div class="seg"><button class="calc-btn" id="cbStart">Start</button><button class="calc-btn" id="cbA">Hodit Aničce</button><button class="calc-btn" id="cbB">Hodit Petrovi</button></div>
+        <ul class="summary-list" id="cbLog"></ul>
+      </div>
+    </div></section>
+
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Věda</div>
+      <h2 class="slide-title">Cyberball: když ti přestanou házet</h2>
+      <p class="lede">Tuhle hru vymyslel psycholog Kipling Williams. Lidé hráli s „ostatními“ na obrazovce a po pár hodech jim míč přestal chodit.</p>
+      <ul class="summary-list">
+        <li>Lidem se zhoršila nálada a pocit, že někam patří, <b>už po pár minutách</b>.</li>
+        <li>Fungovalo to, i když hráli s <b>cizími lidmi</b>.</li>
+        <li>Fungovalo to dokonce, i když věděli, že hrají <b>proti počítači</b>.</li>
+        <li>Studie mozku naznačují, že odmítnutí aktivuje podobné oblasti jako fyzická bolest.</li>
+      </ul>
+      <p class="lede">Když to bolí od cizích lidí ve hře s míčem, jak to bolí od vlastní třídy?</p>
+    </div></section>
+
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Pojmy</div>
+      <h2 class="slide-title">Jak digitální vyčleňování vypadá</h2>
+      <div class="cards4" data-tabs="t04">
+        <button class="tcard" data-panel="t04-0"><b>Tajná skupina</b><span>„3.B bez Kláry“</span></button>
+        <button class="tcard" data-panel="t04-1"><b>Vyhození</b><span>„X odebral/a Kláru“</span></button>
+        <button class="tcard" data-panel="t04-2"><b>Ignorování</b><span>seen a nic</span></button>
+        <button class="tcard" data-panel="t04-3"><b>Fotky z akcí</b><span>na kterou nebyl pozvaný</span></button>
+        <button class="tcard" data-panel="t04-4"><b>Ve hře</b><span>kick, mute, party</span></button>
+        <button class="tcard" data-panel="t04-5"><b>Odříznutí od informací</b><span>tichá sabotáž</span></button>
+      </div>
+      <div class="panel" id="t04-0" hidden><span class="meta">„3.B bez Kláry“</span><h3>Tajná skupina</h3><p>Vznikne druhá skupina bez jednoho člověka. Tam se pak řeší všechno důležité: akce, úkoly, drby.</p></div>
+      <div class="panel" id="t04-1" hidden><span class="meta">„X odebral/a Kláru“</span><h3>Vyhození</h3><p>Veřejné odebrání ze skupiny. Všichni vidí systémovou zprávu.</p></div>
+      <div class="panel" id="t04-2" hidden><span class="meta">seen a nic</span><h3>Ignorování</h3><p>Zprávy jsou přečtené, ale nikdo neodpoví. Jen jemu nebo jí.</p></div>
+      <div class="panel" id="t04-3" hidden><span class="meta">na kterou nebyl pozvaný</span><h3>Fotky z akcí</h3><p>Nikdo neřekne nic, jen se objeví story z oslavy, kam pozvaná nebyla. Záměrně.</p></div>
+      <div class="panel" id="t04-4" hidden><span class="meta">kick, mute, party</span><h3>Ve hře</h3><p>Vyhazování ze serveru, ztlumení v hlasovém chatu, „s ním nehrajem“.</p></div>
+      <div class="panel" id="t04-5" hidden><span class="meta">tichá sabotáž</span><h3>Odříznutí od informací</h3><p>„Aha, my jsme ti neřekli, že se test přesunul?“</p></div>
+    </div></section>
+
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Hranice</div>
+      <h2 class="slide-title">Nemusím se kamarádit se všemi. Ale…</h2>
+      <div class="compare-grid">
+        <div class="compare-col"><div class="compare-head">To je v pořádku</div>
+          <div class="compare-row"><span>Výběr přátel</span><span>mám své lidi</span></div>
+          <div class="compare-row"><span>Malá skupina</span><span>„pokec nás čtyř“</span></div>
+          <div class="compare-row"><span>Odchod</span><span>odejdu ze skupiny, která mi nesedí</span></div>
+        </div>
+        <div class="compare-col"><div class="compare-head">To už je šikana</div>
+          <div class="compare-row"><span>Domluva</span><span>„nikdo s ní nemluví“</span></div>
+          <div class="compare-row"><span>Účel</span><span>skupina vznikla, aby v ní někdo nebyl</span></div>
+          <div class="compare-row"><span>Opakování</span><span>dělá se to cíleně a dlouhodobě</span></div>
+        </div>
+      </div>
+      <p class="lede">Rozdíl není v tom, kdo v chatu je, ale <b>proč</b> v něm někdo není.</p>
+    </div></section>
+
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Procvič si</div>
+      <h2 class="slide-title">Je to bojkot?</h2>
+      <div class="quiz" data-quiz="q04a"><p class="score"></p><div class="clue"></div><div class="seg"></div><div class="feedback"></div></div>
+      <script type="application/json" id="q04a">[{"t": "Pět kamarádů má vlastní skupinu na plánování víkendů.", "o": ["Bojkot", "V pohodě"], "a": 1, "f": "Mít menší skupinu s nejbližšími přáteli je normální."}, {"t": "Třídní skupina se přesune do nové, kam „zapomenou“ přidat jednoho spolužáka. Už třetí měsíc.", "o": ["Bojkot", "V pohodě"], "a": 0, "f": "Cílené a dlouhodobé. Třídní skupina má smysl pro všechny ve třídě."}, {"t": "Na Discordu ztlumíš hráče, který ti hodinu nadává.", "o": ["Bojkot", "V pohodě"], "a": 1, "f": "Chráníš se. Ztlumit nebo zablokovat útočníka je správně."}, {"t": "Domluvíte se, že na Martinovy zprávy nikdo nebude odpovídat, „ať pozná, jaký je otrava“.", "o": ["Bojkot", "V pohodě"], "a": 0, "f": "Kolektivní domluva na ignorování je přesně digitální bojkot."}]</script>
+    </div></section>
+
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Příběh</div>
+      <h2 class="slide-title">Kdo dneska jde?</h2>
+      <div class="ai-chat" id="c04">
+        <p class="ai-bubble t"><span class="who">3.B (oficiální)</span>Zítra je normálně škola, nezapomeňte na úkol z matiky.</p>
+        <p class="ai-bubble t"><span class="who">3.B 🔒 (bez Martina)</span>zítra po škole kino, sraz ve 3</p>
+        <p class="ai-bubble t"><span class="who">3.B 🔒 (bez Martina)</span>hlavně nic neříkejte Martinovi 🙄</p>
+        <p class="ai-bubble t"><span class="who">Sobota, Instagram</span>📷 story: 22 lidí z 3.B v kině</p>
+        <p class="ai-bubble s"><span class="who">Martin</span>(zobrazil story)</p>
+        <p class="ai-bubble t"><span class="who">Pondělí</span>Martin: „Byla to sranda?“ · nikdo neodpoví</p>
+      </div>
+      <div class="seg"><button class="calc-btn" data-next="c04">Další zpráva →</button></div>
+      <p class="lede">Nikdo Martinovi nic zlého nenapsal. Co si myslíte, že teď cítí?</p>
+    </div></section>
+
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Proč je to zrádné</div>
+      <h2 class="slide-title">Šikana bez důkazů</h2>
+      <ul class="summary-list">
+        <li><b>Není co ukázat</b>: nikdo nic neřekl. Screenshot tajné skupiny oběť nemá.</li>
+        <li><b>„Přeháníš“</b>: okolí i dospělí to snadno zlehčí.</li>
+        <li><b>Oběť pochybuje o sobě</b>: „asi jsem fakt otravný“.</li>
+        <li><b>Je to tiché</b>: dospělí si toho nevšimnou.</li>
+        <li><b>Snadno se přidá</b>: stačí nic nedělat.</li>
+      </ul>
+    </div></section>
+
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Informatika</div>
+      <h2 class="slide-title">Kdo má ve skupině moc</h2>
+      <div class="compare-grid">
+        <div class="compare-col"><div class="compare-head">Správce skupiny</div>
+          <div class="compare-row"><span>Přidává a odebírá</span><span>rozhoduje, kdo uvidí co</span></div>
+          <div class="compare-row"><span>Nastavení</span><span>kdo smí psát, měnit název, přidávat</span></div>
+          <div class="compare-row"><span>Odpovědnost</span><span>co se ve skupině děje</span></div>
+        </div>
+        <div class="compare-col"><div class="compare-head">Ty sám/sama</div>
+          <div class="compare-row"><span>WhatsApp</span><span>Soukromí → Skupiny: kdo tě smí přidat</span></div>
+          <div class="compare-row"><span>Odchod</span><span>ze skupiny můžeš kdykoli odejít</span></div>
+          <div class="compare-row"><span>Ztlumit</span><span>nemusíš číst všechno hned</span></div>
+        </div>
+      </div>
+      <div class="panel"><span class="meta">Úkol na 5 minut</span><h3>Pravidla třídní skupiny</h3><p>Ve skupinkách navrhněte pět pravidel pro vaši třídní skupinu. Kdo v ní je, co sem nepatří, co dělá správce, co se stane, když pravidla někdo poruší.</p></div>
+    </div></section>
+
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Co dělat</div>
+      <h2 class="slide-title">Když se to děje tobě nebo vedle tebe</h2>
+      <div class="compare-grid">
+        <div class="compare-col"><div class="compare-head">Jsi venku</div>
+          <div class="compare-row"><span>Nehledej chybu jen v sobě</span><span>bojkot je rozhodnutí ostatních</span></div>
+          <div class="compare-row"><span>Najdi spojence</span><span>jeden člověk stačí</span></div>
+          <div class="compare-row"><span>Mluv o tom</span><span>doma, s třídním, s metodikem prevence</span></div>
+          <div class="compare-row"><span>Jiná parta</span><span>kroužek, hra, sport</span></div>
+        </div>
+        <div class="compare-col"><div class="compare-head">Jsi uvnitř</div>
+          <div class="compare-row"><span>Nepřidávej se</span><span>„já ho tam nedám“ je taky rozhodnutí</span></div>
+          <div class="compare-row"><span>Napiš mu</span><span>soukromě, obyčejně</span></div>
+          <div class="compare-row"><span>Přidej ho zpátky</span><span>do třídní skupiny patří všichni</span></div>
+          <div class="compare-row"><span>Řekni to</span><span>třídnímu, když to sám nezměníš</span></div>
+        </div>
+      </div>
+    </div></section>
+
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Dilema</div>
+      <h2 class="slide-title">Jsi ve skupině „3.B bez Kláry“</h2>
+      <div class="quiz" data-quiz="q04b"><p class="score"></p><div class="clue"></div><div class="seg"></div><div class="feedback"></div></div>
+      <script type="application/json" id="q04b">[{"t": "Jsi ve skupině „3.B bez Kláry“. Nikdo tam o Kláře nic zlého nepíše, jen se tam domlouvají akce.", "o": ["Nic, nic zlého se tam neděje", "Potichu odejdu", "Napíšu do skupiny, proč tam Klára není", "Řeknu to Kláře nebo třídnímu"], "a": null, "fo": ["Neděje se tam nic zlého, ale skupina sama je ta zlá věc. Existuje, aby v ní Klára nebyla.", "Ty se nepodílíš, ale pro Kláru se nic nemění.", "Odvážné. Často stačí jedna otázka nahlas a ostatní si uvědomí, co dělají.", "Klára má právo vědět, co se děje, a dospělý může pomoct. Napiš jí taktně, ať to neodnese ještě víc."]}]</script>
+    </div></section>
+
+    <section class="slide summary-slide"><div class="slide-inner">
+      <div class="eyebrow">Shrnutí</div>
+      <h2 class="slide-title">Co si odneseš</h2>
+      <ul class="summary-list">
+        <li>Vyčleňování je šikana, i když nikdo nic zlého neřekne.</li>
+        <li>Pokus Cyberball: odmítnutí bolí i od cizích a i ve hře.</li>
+        <li>Mít své přátele je v pořádku. Šikana je domluva, že s někým nikdo nebude.</li>
+        <li>Je těžké to dokázat a oběť snadno uslyší „přeháníš“.</li>
+        <li>Pomoc: nepřidat se, napsat, přidat zpátky, říct dospělému. Třídní skupina potřebuje pravidla.</li>
+      </ul>
+    </div></section>
+
+    <section class="slide summary-slide"><div class="slide-inner wide">
+      <div class="eyebrow">Zdroje</div>
+      <h2 class="slide-title">Odkud informace jsou</h2>
+      <div class="src-cols">
+        <div class="src-group"><h3>Výzkum</h3><ul class="src-list"><li>K. D. Williams, C. K. T. Cheung, W. Choi (2000): Cyberostracism, Journal of Personality and Social Psychology</li><li>N. I. Eisenberger a kol. (2003): Does Rejection Hurt? An fMRI Study of Social Exclusion, Science</li></ul></div>
+        <div class="src-group"><h3>Prevence</h3><ul class="src-list"><li>Linka bezpečí: linkabezpeci.cz</li><li>E-Bezpečí: e-bezpeci.cz</li></ul></div>
+      </div>
+    </div></section>
+
+  </div>
+
+  <div class="navbar">
+    <a class="nav-btn home-btn" href="../index.html" aria-label="Všechny materiály" title="Všechny materiály"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a>
+    <button class="nav-btn" id="prevBtn" aria-label="Předchozí">← Zpět</button>
+    <div class="dots" id="dots"></div>
+    <span class="counter" id="counter">1 / 1</span>
+    <button class="nav-btn" id="nextBtn" aria-label="Další">Další →</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function each(sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
+
+  /* ---------- navigace ---------- */
+  var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+  var total = slides.length, current = 0;
+  var dotsEl = $("dots"), counterEl = $("counter"), prevBtn = $("prevBtn"), nextBtn = $("nextBtn");
+  slides.forEach(function (s, i) {
+    s.hidden = i !== 0;
+    var d = el("button", "dot"); d.setAttribute("aria-label", "Snímek " + (i + 1));
+    d.addEventListener("click", function () { goTo(i); });
+    dotsEl.appendChild(d);
+  });
+  var dotEls = Array.prototype.slice.call(dotsEl.children);
+  function goTo(i) {
+    if (i < 0 || i >= total) return;
+    slides[current].hidden = true; current = i; slides[current].hidden = false;
+    dotEls.forEach(function (d, idx) { d.classList.toggle("is-active", idx === current); });
+    counterEl.textContent = (current + 1) + " / " + total;
+    prevBtn.disabled = current === 0; nextBtn.disabled = current === total - 1;
+  }
+  prevBtn.addEventListener("click", function () { goTo(current - 1); });
+  nextBtn.addEventListener("click", function () { goTo(current + 1); });
+  document.addEventListener("keydown", function (e) {
+    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+    if (e.key === "ArrowRight") goTo(current + 1);
+    if (e.key === "ArrowLeft") goTo(current - 1);
+  });
+
+  /* ---------- odhalení skrytého panelu ---------- */
+  each("[data-show]", function (b) {
+    b.addEventListener("click", function () { $(b.dataset.show).hidden = false; b.disabled = true; });
+  });
+
+  /* ---------- postupné zprávy v chatu ---------- */
+  each("[data-next]", function (b) {
+    var items = Array.prototype.slice.call($(b.dataset.next).children), shown = 1;
+    items.forEach(function (x, i) { x.hidden = i > 0; });
+    b.addEventListener("click", function () {
+      if (shown < items.length) { items[shown].hidden = false; shown++; }
+      if (shown >= items.length) b.disabled = true;
+    });
+  });
+
+  /* ---------- karty s detailem ---------- */
+  each("[data-tabs]", function (g) {
+    var btns = Array.prototype.slice.call(g.querySelectorAll("[data-panel]"));
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        btns.forEach(function (x) { x.classList.remove("is-active"); $(x.dataset.panel).hidden = true; });
+        b.classList.add("is-active"); $(b.dataset.panel).hidden = false;
+      });
+    });
+    if (btns.length) btns[0].click();
+  });
+
+  /* ---------- kvízy a dilemata ---------- */
+  each("[data-quiz]", function (box) {
+    var Q = JSON.parse($(box.dataset.quiz).textContent);
+    var scoreEl = box.querySelector(".score"), textEl = box.querySelector(".clue"),
+        seg = box.querySelector(".seg"), fb = box.querySelector(".feedback");
+    var graded = Q.filter(function (q) { return q.a !== null && q.a !== undefined; }).length;
+    var i = 0, ok = 0, answered = false;
+    function score() {
+      if (Q.length === 1) { scoreEl.textContent = ""; return; }
+      scoreEl.textContent = "Otázka " + (i + 1) + " z " + Q.length + (graded ? " · správně " + ok : "");
+    }
+    function render() {
+      answered = false; var q = Q[i];
+      score(); textEl.innerHTML = q.t; fb.innerHTML = ""; seg.innerHTML = "";
+      var opts = q.o || ["Pravda", "Není pravda"];
+      var btns = opts.map(function (o, k) {
+        var b = el("button", "calc-btn", o);
+        b.addEventListener("click", function () { answer(k, btns); });
+        seg.appendChild(b); return b;
+      });
+    }
+    function answer(k, btns) {
+      if (answered) return; answered = true;
+      var q = Q[i], isG = q.a !== null && q.a !== undefined, right = isG && k === q.a;
+      if (right) ok++;
+      btns.forEach(function (b, j) { b.disabled = true; if (isG && j === q.a) b.classList.add("is-right"); });
+      if (isG && !right) btns[k].classList.add("is-wrong");
+      if (!isG) btns[k].classList.add("is-active");
+      var head = isG ? (right ? "Správně." : "Tentokrát ne.") : "";
+      var extra = q.fo ? q.fo[k] : "";
+      fb.innerHTML = (head ? "<b>" + head + "</b> " : "") + (extra ? extra + " " : "") + (q.f || "");
+      score();
+      var label = Q.length === 1 ? "Zkusit jinou možnost" : (i === Q.length - 1 ? "Výsledek" : "Další →");
+      var nx = el("button", "calc-btn", label);
+      nx.addEventListener("click", next); seg.appendChild(nx);
+    }
+    function next() {
+      if (Q.length === 1) { render(); return; }
+      if (i === Q.length - 1) {
+        textEl.innerHTML = graded ? "<b>Výsledek: " + ok + " z " + graded + ".</b>" : "<b>Hotovo.</b>";
+        fb.innerHTML = ""; seg.innerHTML = ""; scoreEl.textContent = "";
+        var again = el("button", "calc-btn", "Znovu");
+        again.addEventListener("click", function () { i = 0; ok = 0; render(); });
+        seg.appendChild(again); return;
+      }
+      i++; render();
+    }
+    render();
+  });
+
+  /* ---------- šíření: každý pošle dál ---------- */
+  each("[data-spread]", function (b) {
+    var out = $(b.dataset.spread), k = +b.dataset.k, step = 0, total = 1, fresh = 1;
+    var big = out.querySelector(".ks-big"), txt = out.querySelector("p");
+    function show() {
+      big.textContent = total.toLocaleString("cs-CZ");
+      txt.innerHTML = step === 0 ? "Fotku má zatím jen autor." :
+        "Krok " + step + ": nově ji dostalo <b>" + fresh.toLocaleString("cs-CZ") + "</b> lidí. Celkem ji vidělo <b>" + total.toLocaleString("cs-CZ") + "</b>.";
+    }
+    b.addEventListener("click", function () { step++; fresh = fresh * k; total += fresh; show(); });
+    var r = $(b.dataset.reset);
+    if (r) r.addEventListener("click", function () { step = 0; total = 1; fresh = 1; show(); });
+    show();
+  });
+
+  /* ---------- otisk (hash) ---------- */
+  function fnv1a(s) {
+    var h = 0x811c9dc5;
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+    return ("00000000" + h.toString(16)).slice(-8);
+  }
+  each("[data-hash]", function (b) {
+    b.addEventListener("click", function () {
+      var out = $(b.dataset.out), row = el("div", "compare-row");
+      row.appendChild(el("span", null, "„" + b.dataset.hash + "“"));
+      row.appendChild(el("span", null, "<code>" + fnv1a(b.dataset.hash) + "</code>"));
+      out.appendChild(row);
+    });
+  });
+
+  /* ---------- Cyberball ---------- */
+  var cb = $("cyberball");
+  if (cb) {
+    var status = $("cbStatus"), log = $("cbLog"), tA = $("cbA"), tB = $("cbB"), cbStart = $("cbStart");
+    var names = { A: "Anička", B: "Petr", T: "ty" }, dat = { A: "Aničce", B: "Petrovi" }, phase = 0, throwsToYou = 0;
+    function line(t) { log.insertBefore(el("li", null, t), log.firstChild); while (log.children.length > 6) log.removeChild(log.lastChild); }
+    function setHolder(h) {
+      var you = h === "T"; tA.disabled = !you; tB.disabled = !you;
+      status.innerHTML = you ? "<b>Míč máš ty.</b> Komu ho hodíš?" : "Míč má <b>" + names[h] + "</b>.";
+    }
+    function others(from, n) {
+      if (n === 0) { setHolder(from); return; }
+      setHolder(from);
+      setTimeout(function () {
+        var to;
+        if (phase < 3) { to = "T"; }
+        else { to = from === "A" ? "B" : "A"; }
+        line(names[from] + " hází " + (to === "T" ? "tobě" : dat[to]) + ".");
+        if (to === "T") { phase++; throwsToYou++; setHolder("T"); return; }
+        others(to, n - 1);
+      }, 900);
+    }
+    function youThrow(to) {
+      line("Házíš " + (to === "A" ? "Aničce" : "Petrovi") + ".");
+      others(to, phase < 3 ? 1 : 12);
+      if (phase >= 3) setTimeout(function () { status.innerHTML = "Míč už k tobě nepřiletí. <b>Jak se teď cítíš?</b>"; tA.disabled = tB.disabled = true; cbStart.disabled = false; cbStart.textContent = "Znovu"; }, 900 * 13);
+    }
+    tA.addEventListener("click", function () { youThrow("A"); });
+    tB.addEventListener("click", function () { youThrow("B"); });
+    cbStart.addEventListener("click", function () { cbStart.disabled = true; log.innerHTML = ""; phase = 0; others("A", 1); });
+    tA.disabled = tB.disabled = true;
+    status.textContent = "Zmáčkni Start. Hrajete tři a házíte si míč.";
+  }
+
+  goTo(0);
+})();
+</script>
+</body>
+</html>

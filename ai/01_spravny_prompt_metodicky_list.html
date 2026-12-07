@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Správný prompt – metodický list</title>
+<link rel="stylesheet" href="../styl.css">
+</head>
+<body class="doc">
+<a class="home-fab" href="../index.html" aria-label="Všechny materiály" title="Všechny materiály"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a>
+<div class="wrap">
+<aside class="toc" aria-label="Obsah">
+  <details open>
+  <summary>Obsah</summary>
+  <h2>Obsah</h2>
+  <ol>
+    <li class="grp">Před hodinou</li>
+    <li><a href="#prehled">Přehled a cíle</a></li>
+    <li><a href="#priprava">Příprava</a></li>
+    <li class="grp">Hodina</li>
+    <li><a href="#f-motivace">Motivace</a></li>
+    <li><a href="#f-prompt">Co je prompt</a></li>
+    <li><a href="#f-casti">Šest částí</a></li>
+    <li><a href="#f-hra">Techniky a hra</a></li>
+    <li><a href="#f-aktivita">Aktivita</a></li>
+    <li><a href="#f-overovani">Ověřování</a></li>
+    <li><a href="#f-zaver">Shrnutí</a></li>
+    <li class="grp">Po hodině</li>
+    <li><a href="#otazky">Časté otázky</a></li>
+    <li><a href="#diferenciace">Diferenciace</a></li>
+  </ol>
+  </details>
+</aside>
+
+<main>
+<header class="hero">
+  <p class="eyebrow">Informatika · Práce s AI · Metodický list</p>
+  <h1>Správný prompt <span class="t">45 minut</span></h1>
+  <p class="lead">Průvodce k <a href="01_spravny_prompt.html">prezentaci</a> a <a href="01_spravny_prompt_studijni_text.html">studijnímu textu</a>. Studenti se naučí skládat zadání pro jazykový model ze šesti částí, vylepšovat odpověď v rozhovoru a ověřovat výstup. Čísla snímků odpovídají prezentaci.</p>
+  <div class="must">
+    <h2>Po hodině student umí</h2>
+    <ul>
+      <li>vysvětlit, proč model doplňuje chybějící informace „průměrně“</li>
+      <li>vyjmenovat a v cizím promptu poznat úkol, kontext, formát, omezení, příklad, roli</li>
+      <li>přepsat slabý prompt na použitelný a výsledek vylepšit doplňujícími pokyny</li>
+      <li>uvést, co v odpovědi ověřit (citace, čísla, aktuální informace) a jak</li>
+      <li>říct, co do promptu nepatří, a že použití AI ve školní práci přiznává</li>
+    </ul>
+  </div>
+</header>
+
+<p class="part">Před hodinou</p>
+
+<section id="prehled">
+<h2>Přehled hodiny</h2>
+<div class="tl-bar">
+  <a class="f5" href="#f-motivace">Motivace 5</a>
+  <a class="f5" href="#f-prompt">Prompt 5</a>
+  <a class="f8" href="#f-casti">Šest částí 8</a>
+  <a class="f6" href="#f-hra">Hra 6</a>
+  <a class="f10" href="#f-aktivita">Aktivita 12</a>
+  <a class="f6" href="#f-overovani">Ověřování 6</a>
+  <a class="f3" href="#f-zaver">3</a>
+</div>
+<p>Hodina připravuje půdu pro materiál 02 (vlastní MCP server): tam studenti zjistí, že popis nástroje je taky prompt.</p>
+</section>
+
+<section id="priprava">
+<h2>Příprava</h2>
+<ul class="check">
+  <li>Prezentace <code>ai/01_spravny_prompt.html</code> na projektoru.</li>
+  <li>Počítače nebo telefony s přístupem k nástroji generativní AI, který škola povoluje. Ověř předem, zda nástroj vyžaduje účet a jaké má věkové podmínky. U studentů mladších 18 let mohou služby vyžadovat souhlas rodičů.</li>
+  <li>Pokud studenti nástroj použít nemohou, stačí jeden účet učitele na projektoru: dvojice nadiktují prompty a výsledky se promítnou.</li>
+  <li>Předem si spusť „Napiš referát o vodě“ a dobrou verzi ze snímku 6, ať máš výstupy jako zálohu.</li>
+  <li>Zkontroluj aktuální pravidla školy pro používání AI ve výuce a při odevzdávání prací. Studentům je v hodině řekni konkrétně.</li>
+</ul>
+</section>
+
+<p class="part">Hodina</p>
+
+<section class="phase" id="f-motivace">
+<div class="ph-head"><h2>Motivace</h2><span class="slides-ref">snímky 1–2 · 5 min</span><span class="key">motivace</span></div>
+<p class="goal">Ukázat, že vágní zadání vede k obecnému výsledku.</p>
+<p>Napiš živě do nástroje „Napiš referát o vodě.“ a promítni výsledek. Zeptej se: „Použil by to někdo z vás na zítřejší referát? Proč ne?“ Sbírej odpovědi: dlouhé, obecné, nevíme pro koho, o které vodě.</p>
+<blockquote class="say">„Model nečte myšlenky. Co mu neřeknete, domyslí si podle toho, co je nejobvyklejší. Dnes se naučíme říct mu to.“</blockquote>
+</section>
+
+<section class="phase" id="f-prompt">
+<div class="ph-head"><h2>Co je prompt</h2><span class="slides-ref">snímky 3–4 · 5 min</span></div>
+<p class="goal">Prompt jako začátek textu, na který model navazuje.</p>
+<p>Snímek 4: test nového brigádníka. Nech jednoho studenta zahrát „brigádníka“, který dostane zadání „napiš referát o vodě“ a nahlas se doptává. Ostatní počítají otázky. Každá otázka je informace, která v promptu chyběla.</p>
+</section>
+
+<section class="phase" id="f-casti">
+<div class="ph-head"><h2>Šest částí a stavebnice</h2><span class="slides-ref">snímky 5–6 · 8 min</span><span class="key">klíčové</span></div>
+<p class="goal">Studenti znají šest částí a vidí, jak každá zpřesní zadání.</p>
+<p>Snímek 5: zdůrazni, že role mění tón, ne znalosti. Snímek 6: přidávej části v pořadí, které navrhnou studenti. U každé se zeptej: „Co si teď model už nemusí domýšlet?“ Na závěr spusť dobrý prompt v nástroji a porovnej s výsledkem z motivace.</p>
+<div class="note tip"><b class="lbl">Tip</b><p>Upozorni, že nežádáme celý referát, ale osnovu. To je přirozený přechod k pravidlu „rozděl úkol“ i k otázce poctivosti.</p></div>
+</section>
+
+<section class="phase" id="f-hra">
+<div class="ph-head"><h2>Techniky a hra „Co chybí?“</h2><span class="slides-ref">snímky 7–9 · 6 min</span><span class="key">interaktivní</span></div>
+<p class="goal">Rozpoznat chybějící část v cizím promptu.</p>
+<p>Snímky 7 a 8 krátce, studenti techniky použijí v aktivitě. Snímek 9: třída hlasuje prsty 1–4, pak klikni na odpověď.</p>
+<div class="tbl"><table>
+<thead><tr><th>Prompt</th><th>Chybí</th></tr></thead>
+<tbody>
+<tr><td>Test z biologie, pět odrážek, 80 slov</td><td>úkol (o čem psát)</td></tr>
+<tr><td>TCP a UDP v tabulce</td><td>kontext (kdo se ptá a proč)</td></tr>
+<tr><td>Třicetiletá válka, roky u událostí</td><td>formát (délka, podoba)</td></tr>
+<tr><td>Python, cvičné úlohy na seznamy</td><td>omezení (bez funkcí, bez řešení)</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="phase" id="f-aktivita">
+<div class="ph-head"><h2>Aktivita: dva prompty, jeden úkol</h2><span class="slides-ref">snímek 12 · 12 min</span><span class="key">praxe</span></div>
+<p class="goal">Zažít rozdíl mezi slabým a dobrým promptem a vyzkoušet iteraci.</p>
+<ol class="plan">
+  <li>Dvojice si vybere jeden úkol (níže).</li>
+  <li>Student A napíše prompt jednou větou, student B prompt se všemi šesti částmi. 4 minuty.</li>
+  <li>Oba prompty spustí a porovnají podle kontrolního listu. 4 minuty.</li>
+  <li>Horší výsledek vylepší dvěma doplňujícími pokyny v téže konverzaci. 4 minuty.</li>
+</ol>
+<h3>Úkoly pro dvojice</h3>
+<ul>
+  <li><strong>Pozvánka</strong>: text pozvánky na třídní akci pro rodiče (údaje vymyšlené).</li>
+  <li><strong>Procvičování</strong>: pět otázek k látce z jiného předmětu.</li>
+  <li><strong>Vysvětlení</strong>: pojem z informatiky (IP adresa, algoritmus, bit) pro mladšího sourozence.</li>
+  <li><strong>Program</strong>: program v Pythonu, který spočítá průměr známek ze seznamu, jen s tím, co studenti umí.</li>
+  <li><strong>Plán</strong>: týdenní plán učení na test, který je za sedm dní.</li>
+</ul>
+<h3>Kontrolní list pro porovnání</h3>
+<ul class="check">
+  <li>Odpovídá výsledek tomu, co jsme opravdu potřebovali?</li>
+  <li>Má správnou délku a podobu?</li>
+  <li>Je napsaný pro správného čtenáře?</li>
+  <li>Obsahuje fakta, čísla nebo citace, které je potřeba ověřit? Které?</li>
+  <li>Kolik úprav by bylo potřeba, než ho použijeme?</li>
+</ul>
+<div class="note warn"><b class="lbl">Hlídej</b><p>Kontroluj, že studenti do promptů nepíšou skutečná jména spolužáků, známky ani kontakty.</p></div>
+</section>
+
+<section class="phase" id="f-overovani">
+<div class="ph-head"><h2>Ověřování a bezpečnost</h2><span class="slides-ref">snímky 10–11 · 6 min</span></div>
+<p class="goal">Ani dobrý prompt nezaručí správnou odpověď.</p>
+<p>Dvě tři dvojice řeknou, co musely ověřit. Pokud je čas, požádej model o „tři české knihy o koloběhu vody s autorem a rokem“ a jednu společně vyhledejte v katalogu knihovny. Často nebude existovat nebo nebudou sedět údaje. Snímek 11: řekni konkrétní pravidla školy pro použití AI.</p>
+</section>
+
+<section class="phase" id="f-zaver">
+<div class="ph-head"><h2>Shrnutí</h2><span class="slides-ref">snímek 13 · 3 min</span></div>
+<p>Každý student napíše na lísteček jednu část promptu, kterou dosud nepoužíval a příště použije. Domácí úkol: úkol na vyzkoušení ze studijního textu.</p>
+</section>
+
+<p class="part">Po hodině</p>
+
+<section id="otazky">
+<h2>Časté otázky studentů</h2>
+<details class="q"><summary>Musím psát zdvořile, „prosím“ a „děkuji“?</summary><div class="a"><p>Na správnost odpovědi to zásadní vliv nemá. Důležitější je jasné zadání. Zdvořilost ale neškodí.</p></div></details>
+<details class="q"><summary>Je lepší psát anglicky?</summary><div class="a"><p>Velké modely zvládají češtinu dobře. U odborných a méně známých témat bývá angličtina někdy přesnější. Pro školní úkoly stačí čeština.</p></div></details>
+<details class="q"><summary>Proč na stejný prompt dostanu pokaždé jinou odpověď?</summary><div class="a"><p>Model při výběru dalšího slova přidává náhodu, aby text nebyl strojový.</p></div></details>
+<details class="q"><summary>Pamatuje si model, co jsem mu psal včera?</summary><div class="a"><p>V rámci jedné konverzace vidí, co jste si napsali. Mezi konverzacemi záleží na nástroji: některé mají paměť, kterou lze vypnout. Bezpečnější je počítat s tím, že se konverzace ukládá.</p></div></details>
+<details class="q"><summary>Pozná učitel, že jsem práci psal s AI?</summary><div class="a"><p>Nástroje na odhalování textu z AI jsou nespolehlivé. Rozhodují pravidla školy a to, co se sám naučíš.</p></div></details>
+</section>
+
+<section id="diferenciace">
+<h2>Diferenciace</h2>
+<ul>
+  <li><strong>Rychlejší studenti</strong>: prompt, který model nejdřív donutí položit tři doplňující otázky; nebo požádat model o kritiku vlastního výsledku a porovnat ji se svou.</li>
+  <li><strong>Pomalejší studenti</strong>: kostra se šesti řádky (Úkol: … Kontext: … Formát: …), kterou jen doplní.</li>
+</ul>
+</section>
+
+<p class="foot">Metodický list k bloku Práce s AI, materiál 01. Prezentace: <a href="01_spravny_prompt.html">01_spravny_prompt.html</a> · Studijní text: <a href="01_spravny_prompt_studijni_text.html">01_spravny_prompt_studijni_text.html</a></p>
+</main>
+</div>
+<script>
+(function () {
+  if (window.matchMedia('(max-width: 900px)').matches) { var d = document.querySelector('.toc details'); if (d) d.open = false; }
+})();
+</script>
+</body>
+</html>

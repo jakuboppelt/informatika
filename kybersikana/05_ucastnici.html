@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Kyberšikana 5: Kdo všechno je v chatu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="../styl.css">
+<script src="../nav.js" defer></script>
+</head>
+<body class="deck">
+<div class="app">
+  <div class="stage" id="stage">
+
+    <section class="slide title-slide"><div class="slide-inner">
+      <div class="eyebrow">Kyberšikana · téma 5</div>
+      <h1>Kdo všechno je v chatu</h1>
+      <p class="lede">Agresor, oběť, pomocníci, diváci a obránci. Proč většina lidí mlčí, jak zasáhnout bez hrdinství a co dělat, když jsem to přehnal já.</p>
+    </div></section>
+
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Na začátek</div>
+      <h2 class="slide-title">Jedno video, dvacet reakcí</h2>
+      <div class="ai-chat" id="c05">
+        <p class="ai-bubble t"><span class="who">Filip</span>📹 video: Adam zpívá na školním koncertě, falešně · „X Factor 💀“</p>
+        <p class="ai-bubble t"><span class="who">Jirka</span>pošli mi to, dám to do skupiny fotbalu 😂</p>
+        <p class="ai-bubble t"><span class="who">Nela</span>😂😂😂</p>
+        <p class="ai-bubble t"><span class="who">Ota</span>přidal/a reakci 😂</p>
+        <p class="ai-bubble t"><span class="who">Systém</span>Zobrazeno: 31 · bez reakce: 26</p>
+        <p class="ai-bubble s"><span class="who">Bára → Adam (soukromě)</span>Hele, vím o tom videu. Nahlásila jsem ho. Zpíval jsi dobře, oni jsou jen trapní.</p>
+      </div>
+      <div class="seg"><button class="calc-btn" data-next="c05">Další zpráva →</button></div>
+      <p class="lede">Každý z nich má v příběhu nějakou roli. Kterou?</p>
+    </div></section>
+
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Role</div>
+      <h2 class="slide-title">Šest rolí v každé šikaně</h2>
+      <p class="lede">Finská psycholožka Christina Salmivalli zjistila, že se šikany účastní skoro celá třída, jen každý jinak.</p>
+      <div class="cards4" data-tabs="t05">
+        <button class="tcard" data-panel="t05-0"><b>Agresor</b><span>začíná</span></button>
+        <button class="tcard" data-panel="t05-1"><b>Pomocník</b><span>přidává se</span></button>
+        <button class="tcard" data-panel="t05-2"><b>Povzbuzovač</b><span>tleská</span></button>
+        <button class="tcard" data-panel="t05-3"><b>Oběť</b><span>nese to</span></button>
+        <button class="tcard" data-panel="t05-4"><b>Divák</b><span>mlčí</span></button>
+        <button class="tcard" data-panel="t05-5"><b>Obránce</b><span>zastaví to</span></button>
+      </div>
+      <div class="panel" id="t05-0" hidden><span class="meta">začíná</span><h3>Agresor</h3><p>Vymyslí a spustí útok. Ve videu výše Filip.</p></div>
+      <div class="panel" id="t05-1" hidden><span class="meta">přidává se</span><h3>Pomocník</h3><p>Aktivně pomáhá: sdílí, přeposílá, natáčí. Jirka.</p></div>
+      <div class="panel" id="t05-2" hidden><span class="meta">tleská</span><h3>Povzbuzovač</h3><p>Sám nic nevymyslí, ale smajlík a lajk jsou pro agresora odměna. Nela a Ota.</p></div>
+      <div class="panel" id="t05-3" hidden><span class="meta">nese to</span><h3>Oběť</h3><p>Adam. Často ani neví, kolik lidí video vidělo.</p></div>
+      <div class="panel" id="t05-4" hidden><span class="meta">mlčí</span><h3>Divák</h3><p>Těch 26 bez reakce. Myslí si, že se nic neděje. Agresor ticho bere jako souhlas.</p></div>
+      <div class="panel" id="t05-5" hidden><span class="meta">zastaví to</span><h3>Obránce</h3><p>Bára. Ozve se, podpoří oběť, nahlásí. Často stačí jeden.</p></div>
+    </div></section>
+
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Agresor</div>
+      <h2 class="slide-title">Kdo šikanuje a proč</h2>
+      <ul class="summary-list">
+        <li><b>Moc a pozice</b>: být ten vtipný, ten, koho se bojí.</li>
+        <li><b>Skupina</b>: „všichni se smáli, tak jsem přidal“.</li>
+        <li><b>Nuda</b> a hledání zábavy.</li>
+        <li><b>Pomsta</b>: hodně agresorů bylo někdy samo obětí. Online se může oběť snadno stát útočníkem.</li>
+        <li><b>Nevidí dopad</b>: za displejem nejsou slzy (online disinhibice).</li>
+      </ul>
+      <p class="lede">Agresor není monstrum. Většinou je to obyčejný člověk, který udělal špatné rozhodnutí, a okolí ho za to odměnilo.</p>
+    </div></section>
+
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Oběť</div>
+      <h2 class="slide-title">Proč nikomu nic neřekne</h2>
+      <ul class="summary-list">
+        <li><b>Stud</b>: „je to trapný, nechci, aby to někdo viděl“.</li>
+        <li><b>Strach</b>, že to bude horší: „žalobníček“.</li>
+        <li><b>Strach z dospělých</b>: že mu vezmou mobil nebo to začnou řešit veřejně.</li>
+        <li><b>Pocit viny</b>: „asi jsem si za to mohl sám“.</li>
+        <li><b>Nevěří</b>, že by to někdo dokázal zastavit.</li>
+      </ul>
+      <p class="lede">Proto je tak důležité, aby se ozvali ti ostatní.</p>
+    </div></section>
+
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Psychologie</div>
+      <h2 class="slide-title">Efekt přihlížejícího</h2>
+      <p class="lede">V roce 1968 psychologové Darley a Latané zjistili, že <b>čím víc lidí</b> je u nehody nebo problému, <b>tím menší</b> je šance, že někdo pomůže.</p>
+      <ul class="summary-list">
+        <li><b>Rozptýlení odpovědnosti</b>: „určitě to řeší někdo jiný“.</li>
+        <li><b>Sociální důkaz</b>: „ostatní nic nedělají, tak to asi není vážné“.</li>
+        <li><b>Strach ze ztrapnění</b>: „co když se budou smát i mně?“</li>
+      </ul>
+      <p class="lede">Online je přihlížejících desítky a stovky. „Zobrazeno: 31“ je efekt přihlížejícího v čísle.</p>
+    </div></section>
+
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Procvič si</div>
+      <h2 class="slide-title">Jaká je to role?</h2>
+      <div class="quiz" data-quiz="q05a"><p class="score"></p><div class="clue"></div><div class="seg"></div><div class="feedback"></div></div>
+      <script type="application/json" id="q05a">[{"t": "Dáš 😂 pod meme, které někdo udělal z fotky spolužačky.", "o": ["Divák", "Povzbuzovač", "Obránce"], "a": 1, "f": "Smajlík je pro autora odměna a pro algoritmus signál, že má obsah ukázat dalším."}, {"t": "Video vidíš, nic nenapíšeš, nic nesdílíš, jedeš dál.", "o": ["Divák", "Povzbuzovač", "Obránce"], "a": 0, "f": "Nejčastější role. Nic špatného jsi neudělal/a, ale ani nic dobrého."}, {"t": "Video nahlásíš a oběti napíšeš, že jsi na její straně.", "o": ["Pomocník", "Divák", "Obránce"], "a": 2, "f": "Přesně tak. Ani to nemusí nikdo jiný vědět."}, {"t": "Kamarád natočil, jak se někdo ztrapnil. Ty video přepošleš do další skupiny.", "o": ["Pomocník", "Povzbuzovač", "Divák"], "a": 0, "f": "Aktivně šíříš, takže pomáháš útoku."}]</script>
+    </div></section>
+
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Záchranná brzda</div>
+      <h2 class="slide-title">Pomoct se dá i bez hrdinství</h2>
+      <ol class="summary-list">
+        <li><b>Nepřidávej se</b>: žádný like, smajlík, sdílení. To je to nejmenší.</li>
+        <li><b>Napiš oběti</b> soukromě: „Vidím to. Jsem na tvé straně.“</li>
+        <li><b>Nahlas</b> příspěvek nebo účet. Je to anonymní.</li>
+        <li><b>Řekni to dospělému</b>: třídnímu, metodikovi prevence, rodiči.</li>
+        <li><b>Ozvi se veřejně</b>, když na to máš: „Tohle už není vtipný.“</li>
+      </ol>
+      <p class="lede">Každý krok se počítá. Nemusíš dělat pátý, aby měl smysl první.</p>
+    </div></section>
+
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Jak to říct</div>
+      <h2 class="slide-title">Věty, které fungují</h2>
+      <div class="compare-grid">
+        <div class="compare-col"><div class="compare-head">Do skupiny</div>
+          <div class="compare-row"><span>Klidně</span><span>„Pojďme to nechat, je to trapný pro něj.“</span></div>
+          <div class="compare-row"><span>S humorem</span><span>„Dobrý, a teď něco vtipnýho doopravdy?“</span></div>
+          <div class="compare-row"><span>Změna tématu</span><span>„Kdo má úkol z fyziky?“</span></div>
+        </div>
+        <div class="compare-col"><div class="compare-head">Oběti</div>
+          <div class="compare-row"><span>Podpora</span><span>„Vím o tom. Nejsi v tom sám.“</span></div>
+          <div class="compare-row"><span>Nabídka</span><span>„Chceš, abych šel s tebou za třídní?“</span></div>
+          <div class="compare-row"><span>Obyčejně</span><span>„Jdeš zítra na oběd?“</span></div>
+        </div>
+      </div>
+      <p class="lede">Nemusíš útočníka porazit. Stačí, aby nebyl ten nejhlasitější.</p>
+    </div></section>
+
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Když jsem to byl já</div>
+      <h2 class="slide-title">Nepovedený vtip</h2>
+      <p class="lede">Rozhoduje <b>dopad</b>, ne úmysl. „Myslel jsem to jako vtip“ oběti nepomůže.</p>
+      <div class="panel"><span class="meta">Test</span><h3>Smál by se i ten, o kom to je?</h3><p>Když ne, není to vtip. Když nevíš, zeptej se ho, ne publika.</p></div>
+      <ol class="summary-list">
+        <li><b>Smaž to</b>, co nejdřív.</li>
+        <li><b>Omluv se</b> osobně nebo soukromou zprávou, bez „ale“.</li>
+        <li><b>Požádej ostatní</b>, ať kopie smažou a nesdílí dál.</li>
+        <li><b>Řekni to dospělému</b>, když se to už rozšířilo. Pomůže ti to zastavit.</li>
+      </ol>
+      <p class="lede">A „já to jen přeposlal“? Sdílení je šíření. Zodpovědnost nese i ten, kdo poslal dál.</p>
+    </div></section>
+
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Na gymnáziu</div>
+      <h2 class="slide-title">Kyberšikana učitelů</h2>
+      <ul class="summary-list">
+        <li><b>Natáčení při hodině</b> a sestřihy „nejlepších momentů“.</li>
+        <li><b>Memy a fotky</b> učitelů ve skupinách nebo na veřejných účtech.</li>
+        <li><b>Falešné profily</b> učitelů a vymyšlené citáty.</li>
+        <li><b>Deepfaky</b>: od 1. 1. 2026 i samostatný trestný čin (§ 191a).</li>
+      </ul>
+      <p class="lede">Učitel je taky člověk s právem na ochranu osobnosti. Pořizovat záznamy ve škole bez souhlasu zakazuje většina školních řádů. Zákon platí stejně jako u spolužáků.</p>
+    </div></section>
+
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Dilema</div>
+      <h2 class="slide-title">Co uděláš?</h2>
+      <div class="quiz" data-quiz="q05b"><p class="score"></p><div class="clue"></div><div class="seg"></div><div class="feedback"></div></div>
+      <script type="application/json" id="q05b">[{"t": "Tvůj nejlepší kamarád udělal meme z fotky spolužáka, kterého nikdo nemá rád. Ve skupině se tomu všichni smějí.", "o": ["Přidám 😂, je to kamarád", "Nic, nechci se s ním hádat", "Napíšu kamarádovi soukromě, ať to smaže", "Napíšu do skupiny, že to stačilo"], "a": null, "fo": ["Kamarádství neznamená podporovat všechno. Tvůj smajlík je pro kamaráda signál, že je to v pořádku.", "Pochopitelné, ale ticho je taky odpověď.", "Výborná cesta. Kamarád neztratí tvář před ostatními a nejspíš tě poslechne.", "Odvážné. Často se pak ozvou i další, kteří si mysleli totéž."]}]</script>
+    </div></section>
+
+    <section class="slide summary-slide"><div class="slide-inner">
+      <div class="eyebrow">Shrnutí</div>
+      <h2 class="slide-title">Co si odneseš</h2>
+      <ul class="summary-list">
+        <li>Šikany se účastní skoro celá třída: <b>agresor, pomocníci, povzbuzovači, oběť, diváci, obránci</b>.</li>
+        <li>Efekt přihlížejícího: čím víc lidí, tím méně pomoci. Online je přihlížejících nejvíc.</li>
+        <li>Oběť často mlčí ze studu a strachu. Proto se musí ozvat ostatní.</li>
+        <li>Záchranná brzda: nepřidat se, napsat oběti, nahlásit, říct dospělému, ozvat se.</li>
+        <li>Rozhoduje dopad, ne úmysl. Smazat, omluvit se, zastavit šíření.</li>
+      </ul>
+    </div></section>
+
+    <section class="slide summary-slide"><div class="slide-inner wide">
+      <div class="eyebrow">Zdroje</div>
+      <h2 class="slide-title">Odkud informace jsou</h2>
+      <div class="src-cols">
+        <div class="src-group"><h3>Výzkum</h3><ul class="src-list"><li>C. Salmivalli a kol. (1996): Bullying as a group process: Participant roles, Aggressive Behavior</li><li>J. M. Darley, B. Latané (1968): Bystander intervention in emergencies, Journal of Personality and Social Psychology</li></ul></div>
+        <div class="src-group"><h3>Prevence</h3><ul class="src-list"><li>Linka bezpečí: linkabezpeci.cz</li><li>E-Bezpečí: e-bezpeci.cz</li><li>Zákon č. 40/2009 Sb., trestní zákoník: § 191a</li></ul></div>
+      </div>
+    </div></section>
+
+  </div>
+
+  <div class="navbar">
+    <a class="nav-btn home-btn" href="../index.html" aria-label="Všechny materiály" title="Všechny materiály"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a>
+    <button class="nav-btn" id="prevBtn" aria-label="Předchozí">← Zpět</button>
+    <div class="dots" id="dots"></div>
+    <span class="counter" id="counter">1 / 1</span>
+    <button class="nav-btn" id="nextBtn" aria-label="Další">Další →</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function each(sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
+
+  /* ---------- navigace ---------- */
+  var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+  var total = slides.length, current = 0;
+  var dotsEl = $("dots"), counterEl = $("counter"), prevBtn = $("prevBtn"), nextBtn = $("nextBtn");
+  slides.forEach(function (s, i) {
+    s.hidden = i !== 0;
+    var d = el("button", "dot"); d.setAttribute("aria-label", "Snímek " + (i + 1));
+    d.addEventListener("click", function () { goTo(i); });
+    dotsEl.appendChild(d);
+  });
+  var dotEls = Array.prototype.slice.call(dotsEl.children);
+  function goTo(i) {
+    if (i < 0 || i >= total) return;
+    slides[current].hidden = true; current = i; slides[current].hidden = false;
+    dotEls.forEach(function (d, idx) { d.classList.toggle("is-active", idx === current); });
+    counterEl.textContent = (current + 1) + " / " + total;
+    prevBtn.disabled = current === 0; nextBtn.disabled = current === total - 1;
+  }
+  prevBtn.addEventListener("click", function () { goTo(current - 1); });
+  nextBtn.addEventListener("click", function () { goTo(current + 1); });
+  document.addEventListener("keydown", function (e) {
+    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+    if (e.key === "ArrowRight") goTo(current + 1);
+    if (e.key === "ArrowLeft") goTo(current - 1);
+  });
+
+  /* ---------- odhalení skrytého panelu ---------- */
+  each("[data-show]", function (b) {
+    b.addEventListener("click", function () { $(b.dataset.show).hidden = false; b.disabled = true; });
+  });
+
+  /* ---------- postupné zprávy v chatu ---------- */
+  each("[data-next]", function (b) {
+    var items = Array.prototype.slice.call($(b.dataset.next).children), shown = 1;
+    items.forEach(function (x, i) { x.hidden = i > 0; });
+    b.addEventListener("click", function () {
+      if (shown < items.length) { items[shown].hidden = false; shown++; }
+      if (shown >= items.length) b.disabled = true;
+    });
+  });
+
+  /* ---------- karty s detailem ---------- */
+  each("[data-tabs]", function (g) {
+    var btns = Array.prototype.slice.call(g.querySelectorAll("[data-panel]"));
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        btns.forEach(function (x) { x.classList.remove("is-active"); $(x.dataset.panel).hidden = true; });
+        b.classList.add("is-active"); $(b.dataset.panel).hidden = false;
+      });
+    });
+    if (btns.length) btns[0].click();
+  });
+
+  /* ---------- kvízy a dilemata ---------- */
+  each("[data-quiz]", function (box) {
+    var Q = JSON.parse($(box.dataset.quiz).textContent);
+    var scoreEl = box.querySelector(".score"), textEl = box.querySelector(".clue"),
+        seg = box.querySelector(".seg"), fb = box.querySelector(".feedback");
+    var graded = Q.filter(function (q) { return q.a !== null && q.a !== undefined; }).length;
+    var i = 0, ok = 0, answered = false;
+    function score() {
+      if (Q.length === 1) { scoreEl.textContent = ""; return; }
+      scoreEl.textContent = "Otázka " + (i + 1) + " z " + Q.length + (graded ? " · správně " + ok : "");
+    }
+    function render() {
+      answered = false; var q = Q[i];
+      score(); textEl.innerHTML = q.t; fb.innerHTML = ""; seg.innerHTML = "";
+      var opts = q.o || ["Pravda", "Není pravda"];
+      var btns = opts.map(function (o, k) {
+        var b = el("button", "calc-btn", o);
+        b.addEventListener("click", function () { answer(k, btns); });
+        seg.appendChild(b); return b;
+      });
+    }
+    function answer(k, btns) {
+      if (answered) return; answered = true;
+      var q = Q[i], isG = q.a !== null && q.a !== undefined, right = isG && k === q.a;
+      if (right) ok++;
+      btns.forEach(function (b, j) { b.disabled = true; if (isG && j === q.a) b.classList.add("is-right"); });
+      if (isG && !right) btns[k].classList.add("is-wrong");
+      if (!isG) btns[k].classList.add("is-active");
+      var head = isG ? (right ? "Správně." : "Tentokrát ne.") : "";
+      var extra = q.fo ? q.fo[k] : "";
+      fb.innerHTML = (head ? "<b>" + head + "</b> " : "") + (extra ? extra + " " : "") + (q.f || "");
+      score();
+      var label = Q.length === 1 ? "Zkusit jinou možnost" : (i === Q.length - 1 ? "Výsledek" : "Další →");
+      var nx = el("button", "calc-btn", label);
+      nx.addEventListener("click", next); seg.appendChild(nx);
+    }
+    function next() {
+      if (Q.length === 1) { render(); return; }
+      if (i === Q.length - 1) {
+        textEl.innerHTML = graded ? "<b>Výsledek: " + ok + " z " + graded + ".</b>" : "<b>Hotovo.</b>";
+        fb.innerHTML = ""; seg.innerHTML = ""; scoreEl.textContent = "";
+        var again = el("button", "calc-btn", "Znovu");
+        again.addEventListener("click", function () { i = 0; ok = 0; render(); });
+        seg.appendChild(again); return;
+      }
+      i++; render();
+    }
+    render();
+  });
+
+  /* ---------- šíření: každý pošle dál ---------- */
+  each("[data-spread]", function (b) {
+    var out = $(b.dataset.spread), k = +b.dataset.k, step = 0, total = 1, fresh = 1;
+    var big = out.querySelector(".ks-big"), txt = out.querySelector("p");
+    function show() {
+      big.textContent = total.toLocaleString("cs-CZ");
+      txt.innerHTML = step === 0 ? "Fotku má zatím jen autor." :
+        "Krok " + step + ": nově ji dostalo <b>" + fresh.toLocaleString("cs-CZ") + "</b> lidí. Celkem ji vidělo <b>" + total.toLocaleString("cs-CZ") + "</b>.";
+    }
+    b.addEventListener("click", function () { step++; fresh = fresh * k; total += fresh; show(); });
+    var r = $(b.dataset.reset);
+    if (r) r.addEventListener("click", function () { step = 0; total = 1; fresh = 1; show(); });
+    show();
+  });
+
+  /* ---------- otisk (hash) ---------- */
+  function fnv1a(s) {
+    var h = 0x811c9dc5;
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+    return ("00000000" + h.toString(16)).slice(-8);
+  }
+  each("[data-hash]", function (b) {
+    b.addEventListener("click", function () {
+      var out = $(b.dataset.out), row = el("div", "compare-row");
+      row.appendChild(el("span", null, "„" + b.dataset.hash + "“"));
+      row.appendChild(el("span", null, "<code>" + fnv1a(b.dataset.hash) + "</code>"));
+      out.appendChild(row);
+    });
+  });
+
+  /* ---------- Cyberball ---------- */
+  var cb = $("cyberball");
+  if (cb) {
+    var status = $("cbStatus"), log = $("cbLog"), tA = $("cbA"), tB = $("cbB"), cbStart = $("cbStart");
+    var names = { A: "Anička", B: "Petr", T: "ty" }, dat = { A: "Aničce", B: "Petrovi" }, phase = 0, throwsToYou = 0;
+    function line(t) { log.insertBefore(el("li", null, t), log.firstChild); while (log.children.length > 6) log.removeChild(log.lastChild); }
+    function setHolder(h) {
+      var you = h === "T"; tA.disabled = !you; tB.disabled = !you;
+      status.innerHTML = you ? "<b>Míč máš ty.</b> Komu ho hodíš?" : "Míč má <b>" + names[h] + "</b>.";
+    }
+    function others(from, n) {
+      if (n === 0) { setHolder(from); return; }
+      setHolder(from);
+      setTimeout(function () {
+        var to;
+        if (phase < 3) { to = "T"; }
+        else { to = from === "A" ? "B" : "A"; }
+        line(names[from] + " hází " + (to === "T" ? "tobě" : dat[to]) + ".");
+        if (to === "T") { phase++; throwsToYou++; setHolder("T"); return; }
+        others(to, n - 1);
+      }, 900);
+    }
+    function youThrow(to) {
+      line("Házíš " + (to === "A" ? "Aničce" : "Petrovi") + ".");
+      others(to, phase < 3 ? 1 : 12);
+      if (phase >= 3) setTimeout(function () { status.innerHTML = "Míč už k tobě nepřiletí. <b>Jak se teď cítíš?</b>"; tA.disabled = tB.disabled = true; cbStart.disabled = false; cbStart.textContent = "Znovu"; }, 900 * 13);
+    }
+    tA.addEventListener("click", function () { youThrow("A"); });
+    tB.addEventListener("click", function () { youThrow("B"); });
+    cbStart.addEventListener("click", function () { cbStart.disabled = true; log.innerHTML = ""; phase = 0; others("A", 1); });
+    tA.disabled = tB.disabled = true;
+    status.textContent = "Zmáčkni Start. Hrajete tři a házíte si míč.";
+  }
+
+  goTo(0);
+})();
+</script>
+</body>
+</html>

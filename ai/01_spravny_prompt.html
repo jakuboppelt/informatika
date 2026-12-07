@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Správný prompt</title>
+<link rel="stylesheet" href="../styl.css">
+<script src="../nav.js" defer></script>
+</head>
+<body class="deck">
+<div class="app">
+  <div class="stage" id="stage">
+
+    <!-- 0 titul -->
+    <section class="slide title-slide"><div class="slide-inner">
+      <div class="eyebrow">Práce s AI · 01</div>
+      <h1>Správný prompt</h1>
+      <p class="lede">Jak zadat úkol jazykovému modelu, aby výsledek byl použitelný, a jak poznat, kdy mu nevěřit.</p>
+      <p class="hint">Studijní text k hodině najdeš vedle prezentace.</p>
+    </div></section>
+
+    <!-- 1 otázka -->
+    <section class="slide pause-slide"><div class="slide-inner">
+      <div class="eyebrow">Na začátek</div>
+      <div class="qmark">?</div>
+      <h2>„Napiš referát o vodě.“</h2>
+      <p class="lede">Co asi dostaneš? Pro koho bude? Jak bude dlouhý? Bude o pitné vodě, o koloběhu vody, nebo o vodní energii?</p>
+      <p class="lede">Model to neví. Všechno, co mu neřekneš, si domyslí, a to co nejprůměrněji.</p>
+    </div></section>
+
+    <!-- 2 pojem -->
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Pojem</div>
+      <h2 class="slide-title">Co je prompt</h2>
+      <p class="lede"><b>Prompt</b> je text, kterým zadáváš úkol jazykovému modelu: otázka, pokyn, podklady i ukázky.</p>
+      <div class="panel">
+        <span class="meta">Jak model funguje</span>
+        <h3>Model pokračuje v textu</h3>
+        <p>Jazykový model se naučil z obrovského množství textu odhadovat, jaký text by měl věrohodně následovat po tom, co dostal. Prompt je tedy <b>začátek, na který model navazuje</b>. Čím přesnější začátek, tím méně musí hádat.</p>
+      </div>
+    </div></section>
+
+    <!-- 3 brigádník -->
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Užitečná představa</div>
+      <h2 class="slide-title">Test nového brigádníka</h2>
+      <p class="lede">Představ si chytrého člověka, který dnes nastoupil. Umí hodně, ale o tobě, tvé škole a tvém úkolu neví nic.</p>
+      <div class="panel">
+        <span class="meta">Otázka pro kontrolu</span>
+        <h3>Zvládl by to podle tvého zadání?</h3>
+        <p>Kdyby se musel na něco doptat, doptá se i model. Jenže model se většinou <b>nezeptá</b>, prostě odhadne odpověď.</p>
+      </div>
+    </div></section>
+
+    <!-- 4 šest částí -->
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Stavebnice</div>
+      <h2 class="slide-title">Šest částí dobrého promptu</h2>
+      <ul class="summary-list">
+        <li><b>Úkol</b>: co přesně má model udělat. Sloveso a předmět: shrň, vysvětli, navrhni, oprav.</li>
+        <li><b>Kontext</b>: kdo jsi, k čemu výsledek potřebuješ, co už víš.</li>
+        <li><b>Formát</b>: jak má výsledek vypadat. Odrážky, tabulka, délka, jazyk.</li>
+        <li><b>Omezení</b>: co nesmí nebo musí. Bez cizích slov, jen ověřitelná fakta, bez řešení.</li>
+        <li><b>Příklad</b>: ukázka, jak má výsledek vypadat.</li>
+        <li><b>Role</b>: z jakého pohledu má model psát. Pomáhá s tónem, nepřidává znalosti.</li>
+      </ul>
+    </div></section>
+
+    <!-- 5 poskládej prompt -->
+    <section class="slide"><div class="slide-inner wide">
+      <div class="eyebrow">Vyzkoušej</div>
+      <h2 class="slide-title">Poskládej prompt</h2>
+      <p class="lede">Klikáním přidávej části. Sleduj, co si model ještě musí domyslet.</p>
+      <div class="cards4" id="builder"></div>
+      <pre class="code" id="builderOut"></pre>
+      <div class="panel" id="builderPanel"></div>
+    </div></section>
+
+    <!-- 6 techniky -->
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Techniky</div>
+      <h2 class="slide-title">Pět triků, které fungují</h2>
+      <ul class="summary-list">
+        <li><b>Dej příklady.</b> Dvě tři ukázky řeknou víc než dlouhý popis.</li>
+        <li><b>Rozděl úkol.</b> Nejdřív osnova, pak jednotlivé části. Ne celý referát najednou.</li>
+        <li><b>Chtěj postup.</b> U výpočtů a úvah napiš „postupuj krok za krokem“. Chyby pak uvidíš.</li>
+        <li><b>Nech se doptat.</b> „Než začneš, zeptej se mě na to, co potřebuješ vědět.“</li>
+        <li><b>Vylepšuj.</b> První odpověď je návrh. Řekni, co změnit, a pokračuj.</li>
+      </ul>
+    </div></section>
+
+    <!-- 7 iterace -->
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Iterace</div>
+      <h2 class="slide-title">Prompt je rozhovor, ne jeden výstřel</h2>
+      <pre class="code">TY:     Vysvětli mi, co je to IP adresa. Jsem v prvním
+        ročníku, stačí pět vět.
+MODEL:  IP adresa je číselné označení zařízení v síti…
+        (pět vět, ale s pojmy maska a podsíť)
+TY:     Masku a podsíť jsme neprobírali. Vynech je
+        a přidej přirovnání z běžného života.
+MODEL:  IP adresa funguje podobně jako adresa domu
+        na obálce…</pre>
+      <p class="lede">Ve druhém kroku nezačínáš znovu. Model vidí celý dosavadní rozhovor.</p>
+    </div></section>
+
+    <!-- 8 hra co chybí -->
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Hra</div>
+      <h2 class="slide-title">Co v promptu chybí?</h2>
+      <p class="score" id="qzScore"></p>
+      <div class="clue" id="qzText"></div>
+      <div class="seg">
+        <button class="calc-btn" data-k="Úkol">Úkol</button>
+        <button class="calc-btn" data-k="Kontext">Kontext</button>
+        <button class="calc-btn" data-k="Formát">Formát</button>
+        <button class="calc-btn" data-k="Omezení">Omezení</button>
+        <button class="calc-btn" id="qzNext" hidden>Další →</button>
+      </div>
+      <div class="feedback" id="qzFb"></div>
+    </div></section>
+
+    <!-- 9 halucinace -->
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Pozor</div>
+      <h2 class="slide-title">I dobrý prompt může dostat špatnou odpověď</h2>
+      <p class="lede">Model vybírá <b>věrohodný</b> text, ne <b>ověřený</b>. Proto umí sebejistě napsat nesmysl. Říká se tomu <b>halucinace</b>.</p>
+      <div class="compare-grid">
+        <div class="compare-col"><div class="compare-head">Kde se mýlí nejčastěji</div>
+          <div class="compare-row"><span>Citace</span><span>knihy a články, které neexistují</span></div>
+          <div class="compare-row"><span>Čísla</span><span>data, statistiky, výpočty</span></div>
+          <div class="compare-row"><span>Novinky</span><span>co se stalo po trénování</span></div>
+        </div>
+        <div class="compare-col"><div class="compare-head">Jak ověřit</div>
+          <div class="compare-row"><span>Zdroj</span><span>najdi ho a otevři</span></div>
+          <div class="compare-row"><span>Čísla</span><span>přepočítej, porovnej s učebnicí</span></div>
+          <div class="compare-row"><span>Druhý názor</span><span>učitel, encyklopedie, odborný web</span></div>
+        </div>
+      </div>
+    </div></section>
+
+    <!-- 10 co nepatří -->
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Bezpečnost a poctivost</div>
+      <h2 class="slide-title">Co do promptu nepatří</h2>
+      <ul class="summary-list">
+        <li><b>Hesla a přístupové údaje.</b> Nikdy, ani „jen na vyzkoušení“.</li>
+        <li><b>Osobní údaje druhých</b>: jména spolužáků se známkami, fotky, telefonní čísla.</li>
+        <li><b>Citlivé věci o sobě</b>, které bys nenapsal na veřejnou nástěnku. Konverzace se mohou ukládat.</li>
+        <li><b>Celé zadání práce, kterou máš odevzdat jako svou.</b> AI je pomocník, ne autor. Když ji použiješ, přiznej to.</li>
+      </ul>
+    </div></section>
+
+    <!-- 11 aktivita -->
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Aktivita</div>
+      <h2 class="slide-title">Dva prompty, jeden úkol</h2>
+      <ol class="summary-list">
+        <li><b>Dvojice</b> si vybere jeden úkol od učitele.</li>
+        <li><b>Student A</b> napíše krátký prompt jednou větou. <b>Student B</b> napíše prompt se všemi šesti částmi.</li>
+        <li><b>Spusťte</b> oba prompty v nástroji, který škola povoluje.</li>
+        <li><b>Porovnejte</b>: který výsledek je použitelnější? Co bylo potřeba ověřit?</li>
+        <li><b>Vylepšete</b> horší výsledek dvěma doplňujícími pokyny.</li>
+      </ol>
+    </div></section>
+
+    <!-- 12 shrnutí -->
+    <section class="slide summary-slide"><div class="slide-inner">
+      <div class="eyebrow">Shrnutí</div>
+      <h2 class="slide-title">Co si odneseš</h2>
+      <ul class="summary-list">
+        <li><b>Prompt</b> je začátek textu, na který model navazuje. Co nenapíšeš, si domyslí.</li>
+        <li>Dobrý prompt má <b>úkol, kontext, formát, omezení</b>, případně příklad a roli.</li>
+        <li>Pomáhá rozdělit úkol, chtít postup, nechat se doptat a výsledek <b>postupně vylepšovat</b>.</li>
+        <li>Model píše věrohodně, ne ověřeně. <b>Citace, čísla a fakta vždy ověř.</b></li>
+        <li>Hesla a osobní údaje do promptu nepatří. Použití AI přiznej.</li>
+      </ul>
+    </div></section>
+
+    <!-- 13 zdroje -->
+    <section class="slide summary-slide"><div class="slide-inner wide">
+      <div class="eyebrow">Zdroje</div>
+      <h2 class="slide-title">Odkud informace jsou</h2>
+      <div class="src-cols">
+        <div class="src-group"><h3>Návody výrobců</h3><ul class="src-list">
+          <li>Anthropic: <i>Prompt engineering overview</i>, docs.claude.com</li>
+          <li>OpenAI: <i>Prompt engineering</i>, platform.openai.com/docs</li>
+        </ul></div>
+        <div class="src-group"><h3>Výzkum</h3><ul class="src-list">
+          <li>Brown a kol. (2020): <i>Language Models are Few-Shot Learners</i> (učení z příkladů v promptu)</li>
+          <li>Wei a kol. (2022): <i>Chain-of-Thought Prompting Elicits Reasoning in Large Language Models</i> (postup krok za krokem)</li>
+        </ul></div>
+      </div>
+    </div></section>
+
+  </div>
+
+  <div class="navbar">
+    <a class="nav-btn home-btn" href="../index.html" aria-label="Všechny materiály" title="Všechny materiály"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a>
+    <button class="nav-btn" id="prevBtn" aria-label="Předchozí">← Zpět</button>
+    <div class="dots" id="dots"></div>
+    <span class="counter" id="counter">1 / 1</span>
+    <button class="nav-btn" id="nextBtn" aria-label="Další">Další →</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+
+  /* ---------- navigace ---------- */
+  var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+  var total = slides.length, current = 0;
+  var dotsEl = $("dots"), counterEl = $("counter"), prevBtn = $("prevBtn"), nextBtn = $("nextBtn");
+  slides.forEach(function (s, i) {
+    s.hidden = i !== 0;
+    var d = el("button", "dot"); d.setAttribute("aria-label", "Snímek " + (i + 1));
+    d.addEventListener("click", function () { goTo(i); });
+    dotsEl.appendChild(d);
+  });
+  var dotEls = Array.prototype.slice.call(dotsEl.children);
+  function goTo(i) {
+    if (i < 0 || i >= total) return;
+    slides[current].hidden = true; current = i; slides[current].hidden = false;
+    dotEls.forEach(function (d, idx) { d.classList.toggle("is-active", idx === current); });
+    counterEl.textContent = (current + 1) + " / " + total;
+    prevBtn.disabled = current === 0; nextBtn.disabled = current === total - 1;
+  }
+  prevBtn.addEventListener("click", function () { goTo(current - 1); });
+  nextBtn.addEventListener("click", function () { goTo(current + 1); });
+  document.addEventListener("keydown", function (e) {
+    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+    if (e.key === "ArrowRight") goTo(current + 1);
+    if (e.key === "ArrowLeft") goTo(current - 1);
+  });
+
+  /* ---------- 5: poskládej prompt ---------- */
+  var PARTS = [
+    { k: "role",     n: "Role",     t: "Chovej se jako učitel zeměpisu, který vysvětluje srozumitelně.", g: "jakým tónem psát" },
+    { k: "kontext",  n: "Kontext",  t: "Jsem v 1. ročníku gymnázia. Referát budu 5 minut přednášet třídě.", g: "pro koho to je a jak dlouho se bude mluvit" },
+    { k: "ukol",     n: "Úkol",     t: "Napiš osnovu referátu o koloběhu vody v přírodě.", g: "o čem přesně psát (pitná voda? koloběh? vodní energie?)" },
+    { k: "format",   n: "Formát",   t: "Osnova v 5 bodech, u každého 2 věty, které můžu říct nahlas.", g: "jak dlouhý a v jaké podobě má výsledek být" },
+    { k: "omezeni",  n: "Omezení",  t: "Odborné pojmy vždy vysvětli. Uváděj jen fakta, která najdu v učebnici.", g: "čemu se vyhnout" },
+    { k: "priklad",  n: "Příklad",  t: "Ukázka bodu: „1. Odkud se bere déšť: vodní pára stoupá, ochlazuje se a…“", g: "jak má vypadat jeden bod" }
+  ];
+  var ORDER = ["role", "kontext", "ukol", "format", "omezeni", "priklad"];
+  var on = {};
+  var bWrap = $("builder");
+  PARTS.forEach(function (p) {
+    var b = el("button", "tcard", "<b>" + p.n + "</b><span>přidat</span>");
+    b.addEventListener("click", function () {
+      on[p.k] = !on[p.k];
+      b.classList.toggle("is-active", on[p.k]);
+      b.querySelector("span").textContent = on[p.k] ? "odebrat" : "přidat";
+      renderBuilder();
+    });
+    bWrap.appendChild(b);
+  });
+  function renderBuilder() {
+    var lines = [], missing = [], count = 0;
+    ORDER.forEach(function (k) {
+      var p = PARTS.filter(function (x) { return x.k === k; })[0];
+      if (on[k]) { lines.push(p.t); count++; }
+      else if (k === "ukol") { lines.push("Napiš referát o vodě."); missing.push(p.g); }
+      else { missing.push(p.g); }
+    });
+    $("builderOut").textContent = lines.join("\n");
+    var head = count === 6 ? "Model ví, co chceš" : count >= 4 ? "Skoro hotovo" : count >= 2 ? "Lepší, ale pořád hádá" : "Model hádá skoro všechno";
+    $("builderPanel").innerHTML = "<span class=\"meta\">Částí v promptu: " + count + " z 6</span><h3>" + head + "</h3>" +
+      (missing.length ? "<p>Model si musí domyslet: " + missing.join("; ") + ".</p>"
+                      : "<p>Výsledek bude bližší tomu, co potřebuješ. Fakta ale stejně ověř.</p>");
+  }
+  renderBuilder();
+
+  /* ---------- 8: co chybí ---------- */
+  var Q = [
+    { t: "„Jsem ve 2. ročníku gymnázia a zítra píšu test z biologie. Odpověz v pěti odrážkách, nejvýš 80 slov, bez cizích slov, která jsme neprobírali.“",
+      a: "Úkol", f: "Model ví, kdo jsi a jak má odpověď vypadat, ale ne, o čem má psát. Chybí samotný úkol: třeba „vysvětli rozdíl mezi mitózou a meiózou“." },
+    { t: "„Vysvětli rozdíl mezi TCP a UDP. Použij tabulku se třemi řádky a nepiš víc než 100 slov.“",
+      a: "Kontext", f: "Model neví, kdo se ptá a proč. Vysvětlení pro maturanta, programátora a žáka základní školy vypadá úplně jinak." },
+    { t: "„Připravuji se na ústní zkoušení z dějepisu o třicetileté válce. Shrň hlavní události. Uváděj jen to, čím si jsi jistý, a u každé události napiš rok.“",
+      a: "Formát", f: "Není jasné, jak dlouhé a v jaké podobě má shrnutí být. Může přijít jeden odstavec i dvě stránky. Pomůže třeba „časová osa v deseti bodech“." },
+    { t: "„Učím se Python, umím cykly a podmínky. Napiš mi tři cvičné úlohy na seznamy jako číslovaný seznam.“",
+      a: "Omezení", f: "Model může použít funkce, které ještě neumíš, a rovnou připsat řešení. Chybí třeba „nepoužívej funkce a řešení nepiš“." }
+  ];
+  var qI = 0, qOk = 0, qAns = false;
+  var ansBtns = Array.prototype.slice.call(document.querySelectorAll("[data-k]"));
+  function qRender() {
+    qAns = false;
+    $("qzScore").textContent = "Prompt " + (qI + 1) + " z " + Q.length + " · správně " + qOk;
+    $("qzText").textContent = Q[qI].t;
+    $("qzFb").innerHTML = "";
+    $("qzNext").hidden = true;
+    ansBtns.forEach(function (b) { b.hidden = false; b.disabled = false; b.classList.remove("is-right", "is-wrong"); });
+  }
+  ansBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      if (qAns) return;
+      qAns = true;
+      var q = Q[qI], ok = b.dataset.k === q.a;
+      if (ok) qOk++;
+      ansBtns.forEach(function (x) { if (x.dataset.k === q.a) x.classList.add("is-right"); x.disabled = true; });
+      if (!ok) b.classList.add("is-wrong");
+      $("qzScore").textContent = "Prompt " + (qI + 1) + " z " + Q.length + " · správně " + qOk;
+      $("qzFb").innerHTML = "<b>" + (ok ? "Správně." : "Chybí " + q.a.toLowerCase() + ".") + "</b> " + q.f;
+      $("qzNext").hidden = false;
+      $("qzNext").textContent = qI === Q.length - 1 ? "Výsledek" : "Další →";
+    });
+  });
+  $("qzNext").addEventListener("click", function () {
+    if (qI === Q.length - 1) {
+      $("qzText").innerHTML = "<b>Výsledek: " + qOk + " z " + Q.length + ".</b>";
+      $("qzFb").innerHTML = qOk === Q.length ? "Výborně, chybějící části poznáš." : "Vrať se ke snímku se šesti částmi promptu.";
+      ansBtns.forEach(function (b) { b.hidden = true; });
+      $("qzNext").textContent = "Znovu";
+      qI = -1; qOk = 0;
+      return;
+    }
+    qI++; qRender();
+  });
+  qRender();
+
+  goTo(0);
+})();
+</script>
+</body>
+</html>

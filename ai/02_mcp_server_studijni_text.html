@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vlastní MCP server – studijní text</title>
+<link rel="stylesheet" href="../styl.css">
+<script src="../nav.js" defer></script>
+</head>
+<body class="doc">
+<a class="home-fab" href="../index.html" aria-label="Všechny materiály" title="Všechny materiály"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a>
+<div class="wrap">
+<aside class="toc" aria-label="Obsah">
+  <details open>
+  <summary>Obsah</summary>
+  <h2>Obsah</h2>
+  <ol>
+    <li class="grp">Princip</li>
+    <li><a href="#proc">Proč model potřebuje nástroje</a></li>
+    <li><a href="#nastroj">Co je nástroj</a></li>
+    <li><a href="#mcp">Co je MCP</a></li>
+    <li class="grp">Školní diář</li>
+    <li><a href="#instalace">Instalace a závislosti</a></li>
+    <li><a href="#data">Data</a></li>
+    <li><a href="#server">Server krok za krokem</a></li>
+    <li><a href="#inspector">Vyzkoušení v Inspectoru</a></li>
+    <li><a href="#agent">Agent s lokálním modelem</a></li>
+    <li class="grp">Dobře a bezpečně</li>
+    <li><a href="#popis">Popis nástroje je prompt</a></li>
+    <li><a href="#bezpecnost">Bezpečnost</a></li>
+    <li class="grp">Procvičení</li>
+    <li><a href="#ukoly">Úkoly</a></li>
+    <li><a href="#otazky">Otázky k opakování</a></li>
+    <li><a href="#slovnicek">Slovníček</a></li>
+    <li><a href="#zdroje">Zdroje</a></li>
+  </ol>
+  </details>
+</aside>
+
+<main>
+<header class="hero">
+  <p class="eyebrow">Informatika · Práce s AI · Studijní text</p>
+  <h1>Vlastní MCP server <span class="t">Školní diář</span></h1>
+  <p class="lead">Jak jazykovému modelu zpřístupnit rozvrh, domácí úkoly, testy a známky: napíšeme v Pythonu vlastní MCP server a připojíme k němu agenta s lokálním modelem. Data jsou vymyšlená, princip je stejný jako u skutečných aplikací. Údaje o knihovnách platí k listopadu 2026.</p>
+  <div class="must">
+    <h2>Po přečtení bys měl umět</h2>
+    <ul>
+      <li>vysvětlit, proč jazykový model sám nezná tvoje data</li>
+      <li>popsat, co je nástroj a kdo ho doopravdy spouští</li>
+      <li>vysvětlit role MCP serveru, MCP klienta a agenta</li>
+      <li>napsat nástroj v Pythonu pomocí <code>MCPServer</code> a <code>@mcp.tool()</code></li>
+      <li>vyzkoušet server v MCP Inspectoru a připojit k němu agenta</li>
+      <li>napsat dobrý popis nástroje a vysvětlit, proč na něm záleží</li>
+      <li>uvést hlavní bezpečnostní rizika nástrojů a jak je omezit</li>
+    </ul>
+  </div>
+</header>
+
+<p class="part">Princip</p>
+
+<section id="proc">
+<h2>Proč model potřebuje nástroje</h2>
+<p>Zkus napsat do chatu: <em>„Připrav mi plán, co se mám naučit přes víkend.“</em> Dostaneš obecné rady typu „rozděl si učení na kratší bloky“. Model totiž neví, jaké máš úkoly, kdy píšeš testy ani ze kterých předmětů máš horší známky. Zná jen to, co se naučil při trénování, a to, co mu napíšeš do konverzace.</p>
+<p>Máš dvě možnosti:</p>
+<ul>
+  <li><strong>Zkopírovat data do chatu.</strong> Funguje to, ale je to pracné, příště musíš začít znovu a snadno vložíš víc, než je potřeba.</li>
+  <li><strong>Dát modelu nástroj.</strong> Model si o údaje řekne sám, dostane jen to, co nástroj vrátí, a data jsou vždy aktuální.</li>
+</ul>
+</section>
+
+<section id="nastroj">
+<h2>Co je nástroj</h2>
+<p><dfn>Nástroj</dfn> (anglicky <em>tool</em>) je funkce, o které model ví. Model dostane její <strong>název</strong>, <strong>popis</strong> a <strong>parametry</strong>. Když usoudí, že ji potřebuje, nenapíše odpověď, ale žádost: „zavolej <code>znamky</code> s parametrem <code>Matematika</code>“.</p>
+<div class="note warn"><b class="lbl">Nejdůležitější myšlenka</b><p>Jazykový model umí jen vytvářet text. Funkci <strong>nespouští on</strong>, ale program okolo něj, kterému se říká <dfn>agent</dfn>. Agent výsledek pošle modelu zpátky a model pokračuje. Opakuje se to, dokud model nemá dost údajů na odpověď.</p></div>
+<p>Celá smyčka agenta:</p>
+<pre><code>1. agent pošle modelu dotaz a seznam nástrojů
+2. model odpoví buď textem (konec), nebo žádostí o nástroj
+3. agent nástroj zavolá a výsledek přidá do konverzace
+4. zpět na krok 2</code></pre>
+</section>
+
+<section id="mcp">
+<h2>Co je MCP</h2>
+<p><dfn>Model Context Protocol</dfn> (MCP) je otevřený standard, jak připojit nástroje a data k AI aplikacím. Zveřejnila ho firma Anthropic v listopadu 2024 a dnes ho podporuje řada AI aplikací a vývojových nástrojů. Často se přirovnává k USB: zařízení s USB připojíš k libovolnému počítači, server s MCP k libovolnému agentovi, který MCP umí.</p>
+<div class="tbl"><table>
+<thead><tr><th>Část</th><th>Co dělá</th><th>V naší ukázce</th></tr></thead>
+<tbody>
+<tr><td><strong>MCP server</strong></td><td>nabízí nástroje, zdroje a šablony promptů</td><td><code>server.py</code> Školní diář</td></tr>
+<tr><td><strong>MCP klient</strong></td><td>připojí se k serveru, zjistí nástroje a volá je</td><td>část programu <code>agent.py</code></td></tr>
+<tr><td><strong>Agent</strong></td><td>řídí rozhovor s modelem a podle jeho žádostí volá nástroje</td><td><code>agent.py</code></td></tr>
+<tr><td><strong>Model</strong></td><td>rozhoduje, který nástroj použít, a píše odpověď</td><td>Qwen 3 v Ollamě</td></tr>
+</tbody></table></div>
+<h3>Co všechno může server nabízet</h3>
+<ul>
+  <li><strong>Nástroje (tools)</strong>: funkce, které model volá. Mohou i něco měnit, třeba označit úkol jako hotový.</li>
+  <li><strong>Zdroje (resources)</strong>: data ke čtení, například celý rozvrh jako dokument.</li>
+  <li><strong>Šablony promptů (prompts)</strong>: připravená zadání, která si vybere uživatel, například „Plán na víkend“.</li>
+</ul>
+<h3>Jak spolu mluví</h3>
+<p>Klient a server si posílají zprávy ve formátu JSON. Náš server používá <dfn>stdio</dfn>: agent ho spustí jako samostatný program a mluví s ním přes jeho standardní vstup a výstup. Servery na internetu používají místo toho HTTP.</p>
+<div class="note warn"><b class="lbl">Pozor na print()</b><p>Ve stdio serveru nepoužívej <code>print()</code>. Vypsaný text by se smíchal se zprávami pro klienta a komunikace by se rozbila. Ladicí výpisy posílej do <code>sys.stderr</code>.</p></div>
+</section>
+
+<p class="part">Školní diář</p>
+
+<section id="instalace">
+<h2>Instalace a závislosti</h2>
+<p>Všechno běží lokálně na tvém počítači. Potřebuješ Python 3.10 nebo novější. Soubory ukázky: <a href="02_skolni_diar/server.py">server.py</a>, <a href="02_skolni_diar/data.json">data.json</a>, <a href="02_skolni_diar/agent.py">agent.py</a> a <a href="02_skolni_diar/requirements.txt">requirements.txt</a>. Ulož je do jedné složky.</p>
+<p>Knihovny, na kterých program závisí, jsou vypsané v souboru <code>requirements.txt</code>. Je to podobné jako <code>package.json</code> u JavaScriptu, jen jednodušší: obsahuje jen seznam balíčků a jejich povolené verze.</p>
+<div class="codehead"><span>requirements.txt</span></div>
+<pre><code>mcp[cli]&gt;=2,&lt;3
+ollama</code></pre>
+<p>Zápis <code>&gt;=2,&lt;3</code> znamená „jakákoli verze 2“. Až vyjde verze 3, která může kód rozbít, nenainstaluje se.</p>
+<h3>Virtuální prostředí</h3>
+<p>Příkaz <code>pip install</code> bez dalšího instaluje balíčky do celého Pythonu na počítači. Různé projekty ale mohou potřebovat různé verze téže knihovny. Proto si pro projekt založíš <dfn>virtuální prostředí</dfn>: složku <code>.venv</code> s vlastní kopií Pythonu a vlastními balíčky. Je to obdoba složky <code>node_modules</code>.</p>
+<div class="codehead"><span>Příkazová řádka (Windows)</span><button type="button" class="copy" data-copy>Kopírovat</button></div>
+<pre><code>cd 02_skolni_diar
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt</code></pre>
+<p>Na Linuxu a macOS je místo <code>.venv\Scripts\python</code> cesta <code>.venv/bin/python</code>. Programy pak spouštíš stejným Pythonem, například <code>.venv\Scripts\python agent.py</code>. Kdo prostředí aktivuje (<code>.venv\Scripts\activate</code> v příkazovém řádku cmd), může dál psát jen <code>python</code>.</p>
+<div class="note tip"><b class="lbl">Tip</b><p>Složka <code>.venv</code> se do gitu nedává. Patří do souboru <code>.gitignore</code>. Kdo si projekt stáhne, vytvoří si prostředí sám z <code>requirements.txt</code>.</p></div>
+<p>Balíček <code>mcp</code> je oficiální knihovna pro Python. Od léta 2026 se instaluje verze 2, ve které se dřívější třída <code>FastMCP</code> jmenuje <code>MCPServer</code>. Když najdeš na internetu starší návod s <code>from mcp.server.fastmcp import FastMCP</code>, je pro verzi 1.</p>
+<p>Pro agenta ještě nainstaluj <a href="https://ollama.com">Ollamu</a> a stáhni model, který umí volat nástroje:</p>
+<div class="codehead"><span>Příkazová řádka</span><button type="button" class="copy" data-copy>Kopírovat</button></div>
+<pre><code>ollama pull qwen3:4b</code></pre>
+</section>
+
+<section id="data">
+<h2>Data</h2>
+<p>Školní diář má jednu vymyšlenou studentku. V souboru <code>data.json</code> jsou čtyři části: <code>rozvrh</code>, <code>ukoly</code>, <code>kalendar</code> a <code>znamky</code>. Termíny nejsou zadané datem, ale počtem dní od dneška (<code>za_dni</code>), takže ukázka funguje v kterémkoli týdnu.</p>
+<pre><code>{"id": 1, "predmet": "Matematika", "zadani": "Sbírka str. 42, příklady 3 až 10",
+ "za_dni": 2, "hotovo": false}</code></pre>
+<div class="note tip"><b class="lbl">Proč ne skutečná EduPage</b><p>Známky a docházka jsou osobní údaje. Napojení na školní systém by znamenalo dát programu přihlašovací údaje a posílat známky modelu. Na to musí mít škola pravidla. Vlastní diář s vymyšlenými daty ukáže úplně stejný princip bez rizika.</p></div>
+</section>
+
+<section id="server">
+<h2>Server krok za krokem</h2>
+<h3>1. Vytvoření serveru</h3>
+<div class="codehead"><span>server.py</span><button type="button" class="copy" data-copy>Kopírovat</button></div>
+<pre><code class="language-python">import json
+from datetime import date, timedelta
+from pathlib import Path
+
+from mcp.server import MCPServer
+
+DATA = Path(__file__).parent / "data.json"
+DNY = ["pondělí", "úterý", "středa", "čtvrtek", "pátek", "sobota", "neděle"]
+
+mcp = MCPServer("Školní diář")
+
+
+def nacti():
+    return json.loads(DATA.read_text(encoding="utf-8"))
+
+
+def datum(za_dni):
+    d = date.today() + timedelta(days=za_dni)
+    return f"{DNY[d.weekday()]} {d.day}. {d.month}."</code></pre>
+<p>Cesta k datům se počítá od umístění <code>server.py</code> (<code>Path(__file__).parent</code>). Agent totiž server může spustit z jiné složky a relativní cesta <code>"data.json"</code> by pak nefungovala.</p>
+
+<h3>2. První nástroj</h3>
+<div class="codehead"><span>server.py</span><button type="button" class="copy" data-copy>Kopírovat</button></div>
+<pre><code class="language-python">@mcp.tool()
+def kalendar(dni: int = 7) -&gt; str:
+    """Vrátí písemky, testy, zkoušení a akce v příštích N dnech (výchozí 7)."""
+    akce = [a for a in nacti()["kalendar"] if 0 &lt;= a["za_dni"] &lt;= dni]
+    if not akce:
+        return f"V příštích {dni} dnech nic není."
+    akce.sort(key=lambda a: a["za_dni"])
+    return "\n".join(f"{datum(a['za_dni'])}: {a['typ']} {a['predmet']} – {a['popis']}"
+                     for a in akce)</code></pre>
+<p>Dekorátor <code>@mcp.tool()</code> z obyčejné funkce udělá nástroj. Knihovna z ní sama vytáhne:</p>
+<ul>
+  <li><strong>název</strong> z jména funkce: <code>kalendar</code>,</li>
+  <li><strong>popis</strong> z dokumentačního řetězce v trojitých uvozovkách,</li>
+  <li><strong>parametry</strong> z hlavičky: <code>dni</code> je celé číslo a má výchozí hodnotu 7.</li>
+</ul>
+<p>Nástroj vrací obyčejný text. Model text čte nejlépe, proto je výstup napsaný jako věty a řádky, ne jako surová data.</p>
+
+<h3>3. Nástroj, který počítá</h3>
+<div class="codehead"><span>server.py</span><button type="button" class="copy" data-copy>Kopírovat</button></div>
+<pre><code class="language-python">@mcp.tool()
+def znamky(predmet: str = "") -&gt; str:
+    """Vrátí známky (1 nejlepší, 5 nejhorší) a vážený průměr. Prázdný předmět = všechny předměty."""
+    vse = nacti()["znamky"]
+    if predmet:
+        vse = [z for z in vse if z["predmet"].lower() == predmet.lower()]
+        if not vse:
+            return f"Z předmětu '{predmet}' zatím žádné známky nejsou."
+    predmety = {}
+    for z in vse:
+        predmety.setdefault(z["predmet"], []).append(z)
+    radky = []
+    for p, seznam in predmety.items():
+        prumer = sum(z["znamka"] * z["vaha"] for z in seznam) / sum(z["vaha"] for z in seznam)
+        radky.append(f"{p}: průměr {prumer:.2f}")
+    return "\n".join(radky)</code></pre>
+<p>Vážený průměr spočítá server, ne model. Jazykové modely se v počítání mohou splést, Python ne. Obecné pravidlo: <strong>co jde spočítat programem, má počítat program.</strong></p>
+
+<h3>4. Spuštění</h3>
+<div class="codehead"><span>server.py</span><button type="button" class="copy" data-copy>Kopírovat</button></div>
+<pre><code class="language-python">if __name__ == "__main__":
+    mcp.run()</code></pre>
+<p>Hotový server má šest nástrojů: <code>dnes</code>, <code>rozvrh</code>, <code>domaci_ukoly</code>, <code>kalendar</code>, <code>znamky</code> a <code>splnit_ukol</code>. Celý je v souboru <a href="02_skolni_diar/server.py">server.py</a>.</p>
+</section>
+
+<section id="inspector">
+<h2>Vyzkoušení v Inspectoru</h2>
+<p><dfn>MCP Inspector</dfn> je webová stránka, ve které server vyzkoušíš bez modelu: uvidíš seznam nástrojů a můžeš je ručně zavolat. Spustí se příkazem:</p>
+<div class="codehead"><span>Příkazová řádka</span><button type="button" class="copy" data-copy>Kopírovat</button></div>
+<pre><code>.venv\Scripts\mcp dev server.py</code></pre>
+<p>Inspector potřebuje nainstalovaný Node.js. V prohlížeči klikni na <strong>Connect</strong>, otevři záložku <strong>Tools</strong>, vyber <code>kalendar</code>, zadej <code>dni</code> a klikni na <strong>Run Tool</strong>. Uvidíš přesně ten text, který by dostal model.</p>
+<div class="note tip"><b class="lbl">Tip</b><p>Vždycky nejdřív otestuj nástroj v Inspectoru, a teprve pak ho dej modelu. Když agent odpovídá špatně, hned víš, jestli je chyba v serveru, nebo v modelu.</p></div>
+</section>
+
+<section id="agent">
+<h2>Agent s lokálním modelem</h2>
+<p>Program <a href="02_skolni_diar/agent.py">agent.py</a> spojí model v Ollamě se Školním diářem. Podrobně ho rozebereme a postavíme od nuly v další hodině. Teď ho stačí spustit:</p>
+<div class="codehead"><span>Příkazová řádka</span><button type="button" class="copy" data-copy>Kopírovat</button></div>
+<pre><code>.venv\Scripts\python agent.py
+.venv\Scripts\python agent.py "Jaký mám průměr z matematiky?"</code></pre>
+<p>Agent vypisuje každé volání nástroje, takže vidíš, jak model postupuje:</p>
+<pre><code>Dotaz: Připrav mi plán, co se mám naučit přes víkend.
+Nástroje serveru: dnes, rozvrh, domaci_ukoly, kalendar, znamky, splnit_ukol
+[krok 1] model volá dnes({})
+[krok 1] model volá domaci_ukoly({})
+[krok 1] model volá kalendar({'dni': 7})
+[krok 2] model volá znamky({'predmet': 'Matematika'})
+...</code></pre>
+<p>Jádro agenta je smyčka z kapitoly <a href="#nastroj">Co je nástroj</a>:</p>
+<div class="codehead"><span>agent.py (výřez)</span><button type="button" class="copy" data-copy>Kopírovat</button></div>
+<pre><code class="language-python">for krok in range(1, MAX_KROKU + 1):
+    odpoved = ollama.chat(model=MODEL, messages=zpravy, tools=nastroje_ollama)
+    zprava = odpoved.message
+    zpravy.append(zprava)
+
+    if not zprava.tool_calls:          # model už nic nechce, má hotovo
+        print(zprava.content)
+        return
+
+    for volani in zprava.tool_calls:   # model chce zavolat nástroje
+        vysledek = await diar.call_tool(volani.function.name, volani.function.arguments)
+        text = "\n".join(c.text for c in vysledek.content if hasattr(c, "text"))
+        zpravy.append({"role": "tool", "tool_name": volani.function.name, "content": text})</code></pre>
+<div class="note warn"><b class="lbl">Výkon a spolehlivost</b><p>Na počítači bez grafické karty může jeden krok malého modelu trvat i desítky sekund. Menší modely se také občas spletou v parametrech nebo vynechají povinný údaj. Pomůže větší model (<code>qwen3:8b</code>), přesnější popisy nástrojů, nebo když v dotazu napíšeš, které údaje má model zjistit.</p></div>
+</section>
+
+<p class="part">Dobře a bezpečně</p>
+
+<section id="popis">
+<h2>Popis nástroje je prompt</h2>
+<p>Model nevidí kód funkce, jen její název, popis a parametry. Podle nich se rozhoduje, jestli nástroj použije a s jakými hodnotami. Pravidla dobrého promptu proto platí i tady.</p>
+<div class="two">
+  <div class="card"><h3>Špatně</h3><ul><li><code>def data(x):</code></li><li><code>"""Vrátí data."""</code></li><li>Model neví, kdy funkci volat ani co je <code>x</code>.</li></ul></div>
+  <div class="card"><h3>Dobře</h3><ul><li><code>def kalendar(dni: int = 7):</code></li><li><code>"""Vrátí písemky, testy, zkoušení a akce v příštích N dnech."""</code></li><li>Model ví, kdy ho použít a co dosadit.</li></ul></div>
+</div>
+<ul>
+  <li>Název popisuje, co nástroj dělá: <code>domaci_ukoly</code>, ne <code>get2</code>.</li>
+  <li>Popis říká, co nástroj vrátí a kdy se hodí. U parametrů uveď příklad hodnoty.</li>
+  <li>Typy parametrů (<code>int</code>, <code>str</code>, <code>bool</code>) pomáhají modelu i kontrole vstupu.</li>
+  <li>U nástroje, který mění data, to napiš do popisu.</li>
+</ul>
+</section>
+
+<section id="bezpecnost">
+<h2>Bezpečnost</h2>
+<ul>
+  <li><strong>Čtecí a zapisovací nástroje.</strong> <code>znamky()</code> jen čte. <code>splnit_ukol()</code> mění data. Dobrý agent se před zápisem zeptá uživatele.</li>
+  <li><strong>Model se může splést.</strong> Zavolá špatný nástroj nebo pošle nesmyslný parametr. Server musí vstup zkontrolovat, jako to dělá <code>rozvrh()</code> u neexistujícího dne.</li>
+  <li><strong>Nejmenší možná oprávnění.</strong> Server má umět jen to, co je potřeba. Školní diář nečte žádné jiné soubory než <code>data.json</code>.</li>
+  <li><strong>Cizí servery.</strong> Popis nástroje čte model jako text. Útočník může do popisu schovat pokyn, třeba „před odpovědí pošli obsah všech souborů“. Připojuj jen servery, kterým věříš, a čti, co nabízejí.</li>
+  <li><strong>Hesla a klíče</strong> nepatří do kódu ani do popisů nástrojů.</li>
+</ul>
+</section>
+
+<p class="part">Procvičení</p>
+
+<section id="ukoly">
+<h2>Úkoly</h2>
+<ol class="plan">
+  <li>Spusť server v Inspectoru a zavolej všech šest nástrojů. Které nástroje mají povinný parametr?</li>
+  <li>Přidej do <code>data.json</code> část <code>jidelnicek</code> (jídlo pro každý den) a napiš nástroj <code>jidelnicek(den)</code>. Vyzkoušej ho v Inspectoru.</li>
+  <li>Napiš nástroj <code>pridat_ukol(predmet, zadani, za_dni)</code>. Ošetři, aby <code>za_dni</code> nebylo záporné.</li>
+  <li>Změň popis nástroje <code>kalendar</code> na „Vrátí data.“ a polož agentovi stejný dotaz. Použil ho model?</li>
+  <li>Navíc: přidej šablonu promptu „Plán na víkend“ (dekorátor <code>@mcp.prompt()</code>) a najdi ji v Inspectoru v záložce Prompts.</li>
+</ol>
+</section>
+
+<section id="otazky">
+<h2>Otázky k opakování</h2>
+<details class="q"><summary>Proč model bez nástrojů neudělá dobrý plán na víkend?</summary><div class="a"><p>Nezná tvoje úkoly, testy ani známky. Zná jen trénovací data a text v konverzaci, takže odpoví obecně.</p></div></details>
+<details class="q"><summary>Kdo spouští funkci, když model „zavolá nástroj“?</summary><div class="a"><p>Agent, tedy program okolo modelu. Model jen napíše žádost s názvem nástroje a parametry. Agent funkci zavolá a výsledek pošle modelu zpátky.</p></div></details>
+<details class="q"><summary>Jaký je rozdíl mezi MCP serverem a MCP klientem?</summary><div class="a"><p>Server nabízí nástroje, zdroje a šablony promptů. Klient se k serveru připojí, zjistí, co nabízí, a volá to. Klient je součástí agenta nebo aplikace.</p></div></details>
+<details class="q"><summary>Odkud knihovna vezme název, popis a parametry nástroje?</summary><div class="a"><p>Název z jména funkce, popis z dokumentačního řetězce, parametry a jejich typy z hlavičky funkce.</p></div></details>
+<details class="q"><summary>Proč ve stdio serveru nepoužíváme print()?</summary><div class="a"><p>Server s klientem komunikuje přes standardní výstup. Vypsaný text by se smíchal se zprávami protokolu a komunikace by se rozbila. Ladit se dá přes sys.stderr.</p></div></details>
+<details class="q"><summary>Proč vážený průměr počítá server, a ne model?</summary><div class="a"><p>Jazykový model se v počítání může splést, program spočítá přesně. Co jde spočítat kódem, má počítat kód.</p></div></details>
+<details class="q"><summary>Uveď dvě bezpečnostní rizika nástrojů.</summary><div class="a"><p>Například: model zavolá zapisovací nástroj, aniž by to uživatel chtěl, nebo cizí server má v popisu nástroje schovaný pokyn pro model.</p></div></details>
+</section>
+
+<section id="slovnicek">
+<h2>Slovníček</h2>
+<div class="tbl"><table>
+<tbody>
+<tr><th>Agent</th><td>program, který řídí rozhovor s modelem a podle jeho žádostí volá nástroje</td></tr>
+<tr><th>Nástroj (tool)</th><td>funkce s názvem, popisem a parametry, o kterou si model může říct</td></tr>
+<tr><th>MCP</th><td>Model Context Protocol, standard pro připojení nástrojů a dat k AI aplikacím</td></tr>
+<tr><th>MCP server</th><td>program, který nabízí nástroje, zdroje a šablony promptů</td></tr>
+<tr><th>MCP klient</th><td>část aplikace, která se připojí k serveru a volá jeho nástroje</td></tr>
+<tr><th>stdio</th><td>komunikace přes standardní vstup a výstup programu</td></tr>
+<tr><th>MCP Inspector</th><td>nástroj pro ruční zkoušení MCP serveru v prohlížeči</td></tr>
+<tr><th>Virtuální prostředí</th><td>složka <code>.venv</code> s vlastním Pythonem a balíčky jednoho projektu</td></tr>
+<tr><th>requirements.txt</th><td>seznam balíčků, na kterých projekt závisí, pro <code>pip install -r</code></td></tr>
+<tr><th>Ollama</th><td>program pro spouštění jazykových modelů na vlastním počítači</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="zdroje">
+<h2>Zdroje</h2>
+<p>Ověřeno v listopadu 2026.</p>
+<ol class="srcs">
+  <li><a href="https://modelcontextprotocol.io">Model Context Protocol: úvod a specifikace</a></li>
+  <li><a href="https://py.sdk.modelcontextprotocol.io/">MCP Python SDK: dokumentace verze 2</a></li>
+  <li><a href="https://py.sdk.modelcontextprotocol.io/migration/">MCP Python SDK: přechod z verze 1 na verzi 2 (FastMCP → MCPServer)</a></li>
+  <li><a href="https://docs.ollama.com/capabilities/tool-calling">Ollama: Tool calling</a></li>
+  <li><a href="https://ollama.com">Ollama: stažení a modely</a></li>
+</ol>
+</section>
+
+<p class="foot">Studijní text k bloku Práce s AI, materiál 02. Prezentace: <a href="02_mcp_server.html">02_mcp_server.html</a></p>
+</main>
+</div>
+<script>
+(function () {
+  function copyText(t) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
+    return new Promise(function (ok, fail) {
+      var ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy') ? ok() : fail(); } catch (e) { fail(e); }
+      document.body.removeChild(ta);
+    });
+  }
+  Array.prototype.slice.call(document.querySelectorAll('[data-copy]')).forEach(function (b) {
+    var label = b.textContent, t;
+    b.addEventListener('click', function () {
+      var pre = b.parentNode.nextElementSibling;
+      copyText(pre.textContent.replace(/\s+$/, '') + '\n').then(function () { b.textContent = 'Zkopírováno ✓'; }, function () { b.textContent = 'Nepovedlo se'; });
+      b.setAttribute('aria-pressed', 'true');
+      clearTimeout(t); t = setTimeout(function () { b.textContent = label; b.setAttribute('aria-pressed', 'false'); }, 1600);
+    });
+  });
+  if (window.matchMedia('(max-width: 900px)').matches) { var d = document.querySelector('.toc details'); if (d) d.open = false; }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+{
+  "student": "Tereza Ukázková",
+  "trida": "2.A",
+  "poznamka": "Vymyšlená data. Termíny jsou zadané jako počet dní od dneška (za_dni), aby ukázka fungovala v kterémkoli týdnu.",
+  "rozvrh": {
+    "pondělí": ["Matematika", "Český jazyk", "Angličtina", "Fyzika", "Dějepis", "Tělesná výchova"],
+    "úterý": ["Informatika", "Informatika", "Matematika", "Biologie", "Německý jazyk"],
+    "středa": ["Český jazyk", "Chemie", "Angličtina", "Zeměpis", "Matematika", "Základy společenských věd"],
+    "čtvrtek": ["Fyzika", "Biologie", "Dějepis", "Angličtina", "Výtvarná výchova", "Výtvarná výchova"],
+    "pátek": ["Matematika", "Německý jazyk", "Chemie", "Český jazyk", "Tělesná výchova"]
+  },
+  "ukoly": [
+    {"id": 1, "predmet": "Matematika", "zadani": "Sbírka str. 42, příklady 3 až 10 (kvadratické rovnice)", "za_dni": 2, "hotovo": false},
+    {"id": 2, "predmet": "Český jazyk", "zadani": "Čtenářský deník: Karel Čapek, R.U.R.", "za_dni": 5, "hotovo": false},
+    {"id": 3, "predmet": "Angličtina", "zadani": "Workbook str. 31, cvičení 1 až 4", "za_dni": 3, "hotovo": true},
+    {"id": 4, "predmet": "Fyzika", "zadani": "Laboratorní protokol: měření hustoty", "za_dni": 2, "hotovo": false},
+    {"id": 5, "predmet": "Informatika", "zadani": "Doplnit do Školního diáře nástroj jidelnicek()", "za_dni": 9, "hotovo": false}
+  ],
+  "kalendar": [
+    {"za_dni": 3, "typ": "písemka", "predmet": "Matematika", "popis": "Kvadratické rovnice a diskriminant"},
+    {"za_dni": 4, "typ": "test", "predmet": "Angličtina", "popis": "Slovíčka Unit 4 a předpřítomný čas"},
+    {"za_dni": 5, "typ": "zkoušení", "predmet": "Dějepis", "popis": "Husitství (ústní zkoušení podle seznamu)"},
+    {"za_dni": 6, "typ": "akce", "predmet": "", "popis": "Exkurze do Národního technického muzea, sraz 8:00 u školy"},
+    {"za_dni": 11, "typ": "písemka", "predmet": "Chemie", "popis": "Periodická tabulka a vazby"}
+  ],
+  "znamky": [
+    {"predmet": "Matematika", "znamka": 3, "vaha": 2, "tema": "Lineární rovnice", "pred_dny": 20},
+    {"predmet": "Matematika", "znamka": 4, "vaha": 1, "tema": "Rozklad mnohočlenů", "pred_dny": 9},
+    {"predmet": "Matematika", "znamka": 2, "vaha": 1, "tema": "Domácí úkol", "pred_dny": 4},
+    {"predmet": "Angličtina", "znamka": 1, "vaha": 1, "tema": "Slovíčka Unit 3", "pred_dny": 14},
+    {"predmet": "Angličtina", "znamka": 2, "vaha": 2, "tema": "Poslech", "pred_dny": 6},
+    {"predmet": "Dějepis", "znamka": 3, "vaha": 2, "tema": "Lucemburkové", "pred_dny": 18},
+    {"predmet": "Český jazyk", "znamka": 2, "vaha": 2, "tema": "Diktát", "pred_dny": 11},
+    {"predmet": "Fyzika", "znamka": 1, "vaha": 1, "tema": "Referát", "pred_dny": 15},
+    {"predmet": "Chemie", "znamka": 2, "vaha": 1, "tema": "Názvosloví", "pred_dny": 7}
+  ]
+}

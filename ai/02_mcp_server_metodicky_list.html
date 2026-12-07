@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vlastní MCP server – metodický list</title>
+<link rel="stylesheet" href="../styl.css">
+</head>
+<body class="doc">
+<a class="home-fab" href="../index.html" aria-label="Všechny materiály" title="Všechny materiály"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a>
+<div class="wrap">
+<aside class="toc" aria-label="Obsah">
+  <details open>
+  <summary>Obsah</summary>
+  <h2>Obsah</h2>
+  <ol>
+    <li class="grp">Před hodinou</li>
+    <li><a href="#prehled">Přehled a cíle</a></li>
+    <li><a href="#priprava">Příprava</a></li>
+    <li><a href="#zaloha">Záložní varianty</a></li>
+    <li class="grp">Hodina</li>
+    <li><a href="#f-motivace">Motivace</a></li>
+    <li><a href="#f-princip">Nástroj a MCP</a></li>
+    <li><a href="#f-kod">Kód živě</a></li>
+    <li><a href="#f-agent">Agent v akci</a></li>
+    <li><a href="#f-bezpecnost">Popis a bezpečnost</a></li>
+    <li><a href="#f-aktivita">Aktivita</a></li>
+    <li><a href="#f-zaver">Kvíz a závěr</a></li>
+    <li class="grp">Po hodině</li>
+    <li><a href="#otazky">Časté otázky</a></li>
+    <li><a href="#chyby">Časté chyby</a></li>
+    <li><a href="#diferenciace">Diferenciace</a></li>
+  </ol>
+  </details>
+</aside>
+
+<main>
+<header class="hero">
+  <p class="eyebrow">Informatika · Práce s AI · Metodický list</p>
+  <h1>Vlastní MCP server <span class="t">45 minut</span></h1>
+  <p class="lead">Průvodce k <a href="02_mcp_server.html">prezentaci</a> a <a href="02_mcp_server_studijni_text.html">studijnímu textu</a>. Hodina začíná dotazem „Připrav mi plán, co se mám naučit přes víkend“, na který obyčejný chat odpoví obecně. Na konci studenti vidí agenta, který si údaje zjistí sám přes jejich vlastní server. Čísla snímků odpovídají prezentaci.</p>
+  <div class="must">
+    <h2>Po hodině student umí</h2>
+    <ul>
+      <li>vysvětlit, že model nástroj jen žádá a spouští ho agent</li>
+      <li>popsat role MCP serveru, klienta, agenta a modelu</li>
+      <li>napsat jednoduchý nástroj s <code>@mcp.tool()</code> a vyzkoušet ho v Inspectoru</li>
+      <li>napsat srozumitelný popis nástroje</li>
+      <li>uvést aspoň dvě bezpečnostní rizika nástrojů</li>
+    </ul>
+  </div>
+</header>
+
+<p class="part">Před hodinou</p>
+
+<section id="prehled">
+<h2>Přehled hodiny</h2>
+<p>Pruh ukazuje rozložení času v minutách. Kliknutím skočíš na fázi.</p>
+<div class="tl-bar">
+  <a class="f5" href="#f-motivace">Motivace 5</a>
+  <a class="f8" href="#f-princip">MCP 8</a>
+  <a class="f10" href="#f-kod">Kód 10</a>
+  <a class="f7" href="#f-agent">Agent 7</a>
+  <a class="f5" href="#f-bezpecnost">Bezp. 5</a>
+  <a class="f8" href="#f-aktivita">Aktivita 8</a>
+  <a class="f2" href="#f-zaver">2</a>
+</div>
+<p>Na tuto hodinu navazuje stavba agenta od nuly. Program <code>agent.py</code> dnes používáš jako hotový nástroj a do detailu ho studenti rozeberou příště.</p>
+</section>
+
+<section id="priprava">
+<h2>Příprava</h2>
+<ul class="check">
+  <li>Na počítačích studentů Python 3.10 nebo novější. Každý si ve složce <code>02_skolni_diar</code> vytvoří virtuální prostředí a nainstaluje závislosti: <code>python -m venv .venv</code> a <code>.venv\Scripts\python -m pip install -r requirements.txt</code>. Prostředí neaktivuj přes PowerShell, školní pravidla spouštění skriptů to často zablokují. Volání <code>.venv\Scripts\python</code> funguje vždy. Instaluje se MCP SDK verze 2 (<code>from mcp.server import MCPServer</code>). Starší návody s <code>FastMCP</code> jsou pro verzi 1.</li>
+  <li>Pro MCP Inspector (<code>mcp dev server.py</code>) je potřeba Node.js. Ověř, že ve škole funguje <code>npx</code> a že ho nezablokuje proxy.</li>
+  <li>Ollama a model <code>qwen3:4b</code> (asi 2,5 GB) stáhni předem, ideálně na všech strojích. Stahování ve třídě by zahltilo síť.</li>
+  <li>Změř, jak dlouho trvá jeden dotaz agenta na školním počítači. Pokud déle než minutu, použij <code>qwen3:1.7b</code> nebo pusť agenta jen na učitelském počítači.</li>
+  <li>Soubory <code>02_skolni_diar/server.py</code>, <code>data.json</code>, <code>agent.py</code> a <code>requirements.txt</code> dej studentům do jedné složky (EduPage nebo odkaz ze studijního textu).</li>
+  <li>Před hodinou spusť <code>python agent.py</code> a ulož si výstup jako zálohu na projektor.</li>
+</ul>
+<div class="note warn"><b class="lbl">Ověřeno</b><p>Server je otestovaný proti MCP SDK 2.3.0 skutečným MCP klientem. Smyčka agenta je otestovaná s náhradou modelu, ne se skutečnou Ollamou. Před první hodinou ji spusť naostro.</p></div>
+</section>
+
+<section id="zaloha">
+<h2>Záložní varianty</h2>
+<div class="two">
+  <div class="card"><h3>Ollama je pomalá nebo nejde</h3><ul><li>Studenti pracují jen s Inspectorem, nástroje volají ručně.</li><li>Agenta pustíš jen ty na projektoru.</li><li>Simulace na snímku 9 ukáže celý průběh i bez modelu.</li></ul></div>
+  <div class="card"><h3>Ukázka v Claude Desktop</h3><ul><li><code>mcp install server.py</code> zapíše server do konfigurace Claude Desktop.</li><li>Po restartu aplikace jsou nástroje v chatu.</li><li>Jen na učitelském účtu, studenti účet nepotřebují.</li></ul></div>
+</div>
+</section>
+
+<p class="part">Hodina</p>
+
+<section class="phase" id="f-motivace">
+<div class="ph-head"><h2>Motivace</h2><span class="slides-ref">snímky 1–2 · 5 min</span><span class="key">motivace</span></div>
+<p class="goal">Studenti zažijí, že chat bez přístupu k jejich datům odpoví obecně.</p>
+<p>Napiš živě do libovolného chatu „Připrav mi plán, co se mám naučit přes víkend.“ a promítni odpověď. Zeptej se, co by AI potřebovala vědět. Sbírej odpovědi na tabuli: úkoly, testy, známky, rozvrh, kolik mám času.</p>
+<blockquote class="say">„Říkali jste mi, že AI používáte hodně. Většinou ale jen píšete do chatu. Dnes uděláme to, co dělají skutečné aplikace: dáme modelu přístup k datům. A přes nástroj, který si napíšete sami.“</blockquote>
+<p>Snímek 3: dvě možnosti. Zeptej se, kdo už někdy kopíroval rozvrh nebo zadání do chatu. Zdůrazni, že u nástroje rozhoduje programátor, co model uvidí.</p>
+</section>
+
+<section class="phase" id="f-princip">
+<div class="ph-head"><h2>Nástroj a MCP</h2><span class="slides-ref">snímky 4–7 · 8 min</span><span class="key">klíčové</span></div>
+<p class="goal">Studenti vědí, že model nástroj jen žádá, a znají role serveru, klienta, agenta a modelu.</p>
+<p>Na snímku 4 se zastav u věty „Model jen žádá, spouští program“. Je to nejčastější mylná představa. Ověř otázkou:</p>
+<blockquote class="say">„Kdybych modelu dal nástroj ‚smaž soubor‘, kdo by soubor doopravdy smazal?“ (Agent, tedy náš program. Model by jen napsal žádost.)</blockquote>
+<p>Snímek 5: přirovnání k USB. Snímek 6: schéma nakresli i na tabuli, budeš se k němu vracet. Snímek 7 projdi rychle, dnes se pracuje jen s nástroji.</p>
+<h3>Odpovědi pro učitele</h3>
+<details class="q"><summary>Proč nestačí modelu prostě říct „podívej se do EduPage“?</summary><div class="a"><p>Model nemá přístup k internetu ani k souborům. Umí jen vytvářet text. Přístup mu musí dát program, který za něj žádost provede.</p></div></details>
+<details class="q"><summary>Jaký je rozdíl mezi MCP a „function calling“ u konkrétního modelu?</summary><div class="a"><p>Function calling je schopnost modelu napsat žádost o funkci. MCP je standard, jak nástroje nabídnout a připojit, aby fungovaly s různými agenty a modely. V našem agentovi se obojí potká: nástroje přijdou přes MCP a modelu se předají jako function calling Ollamy.</p></div></details>
+</section>
+
+<section class="phase" id="f-kod">
+<div class="ph-head"><h2>Kód živě</h2><span class="slides-ref">snímek 8 · 10 min</span><span class="key">praxe</span></div>
+<p class="goal">Studenti spustí server a vidí, jak z funkce vznikne nástroj.</p>
+<ol class="plan">
+  <li>Ukaž snímek 8, pak otevři <code>server.py</code> v editoru. Projdi <code>nacti()</code>, <code>datum()</code> a nástroj <code>kalendar</code>.</li>
+  <li>Studenti spustí <code>mcp dev server.py</code>, v prohlížeči kliknou na Connect a otevřou Tools.</li>
+  <li>Ať zavolají <code>kalendar</code> s <code>dni</code> = 3 a pak 14. Zeptej se, odkud se vzal popis nástroje v Inspectoru (z dokumentačního řetězce).</li>
+  <li>Ukaž, že vážený průměr v <code>znamky</code> počítá Python, ne model.</li>
+</ol>
+<blockquote class="say">„Popis v trojitých uvozovkách jste dosud psali pro lidi. Tady ho čte model a podle něj se rozhoduje. Je to prompt.“</blockquote>
+</section>
+
+<section class="phase" id="f-agent">
+<div class="ph-head"><h2>Agent v akci</h2><span class="slides-ref">snímek 9 · 7 min</span><span class="key">interaktivní</span></div>
+<p class="goal">Studenti vidí smyčku agenta: žádost, volání, výsledek, další žádost, odpověď.</p>
+<p>Nejdřív proklikej simulaci na snímku 9. U kroku 2 se zeptej, které nástroje by model zavolal ony. Pak pusť <code>python agent.py</code> naostro. Výpisy <code>[krok 1] model volá …</code> nech studenty porovnat se simulací.</p>
+<p>Když model odpoví špatně nebo vymyslí údaj, je to dobrá příležitost: odpověď porovnej s výstupem nástrojů v Inspectoru. Navazuje to na ověřování z hodiny o správném promptu.</p>
+<p>Ať si každý vyzkouší vlastní dotaz, třeba „Z čeho mám nejhorší průměr?“ nebo „Co mám zítra za hodiny?“.</p>
+</section>
+
+<section class="phase" id="f-bezpecnost">
+<div class="ph-head"><h2>Popis nástroje a bezpečnost</h2><span class="slides-ref">snímky 10–12 · 5 min</span></div>
+<p class="goal">Popis nástroje je prompt. Nástroje mají rizika.</p>
+<p>Snímek 11: zeptej se, který z šesti nástrojů je nebezpečnější a proč (<code>splnit_ukol</code>, mění data). U cizích serverů stačí jedna věta o schovaném pokynu v popisu nástroje, podrobněji v bloku Bezpečnost.</p>
+<p>Snímek 12 řekni otevřeně: skutečnou EduPage nepřipojujeme kvůli osobním údajům a přihlašovacím údajům. Studenti se na to často zeptají sami.</p>
+</section>
+
+<section class="phase" id="f-aktivita">
+<div class="ph-head"><h2>Aktivita: rozšiř Školní diář</h2><span class="slides-ref">snímek 13 · 8 min</span><span class="key">praxe</span></div>
+<p class="goal">Každý student napíše vlastní nástroj a vyzkouší ho v Inspectoru.</p>
+<p>Úkol: přidat do <code>data.json</code> jídelníček a napsat <code>jidelnicek(den)</code>. Vzorové řešení:</p>
+<pre><code>"jidelnicek": {"pondělí": "Kuřecí řízek, bramborová kaše", "úterý": "Svíčková, knedlík", ...}
+
+@mcp.tool()
+def jidelnicek(den: str) -&gt; str:
+    """Vrátí oběd ve školní jídelně pro zadaný den, například 'úterý'."""
+    jidla = nacti().get("jidelnicek", {})
+    return jidla.get(den.lower(), f"Pro den '{den}' jídelníček není.")</code></pre>
+<p>Po změně serveru je potřeba v Inspectoru znovu kliknout na Connect (nebo Inspector restartovat), jinak nový nástroj neuvidí.</p>
+<p>Rychlejší studenti pokračují nástrojem <code>pridat_ukol</code> nebo dotazem pro agenta, který potřebuje dva nástroje najednou.</p>
+</section>
+
+<section class="phase" id="f-zaver">
+<div class="ph-head"><h2>Kvíz a závěr</h2><span class="slides-ref">snímky 14–15 · 2 min</span></div>
+<p>Kvíz hlasováním rukou. Na závěr ukaž na schéma na tabuli a řekni, že příště napíšou agenta, tedy levou část schématu, sami.</p>
+<p>Domácí úkol: úlohy 3 a 4 ze studijního textu.</p>
+</section>
+
+<p class="part">Po hodině</p>
+
+<section id="otazky">
+<h2>Časté otázky studentů</h2>
+<details class="q"><summary>Dá se tohle napojit na skutečnou EduPage?</summary><div class="a"><p>Technicky by šlo napsat server, který se přihlásí a data stáhne. Znamenalo by to ale uložit přihlašovací údaje do programu a posílat známky modelu. Před něčím takovým je potřeba souhlas školy a pravidla zpracování osobních údajů. V hodině proto zůstáváme u vymyšlených dat.</p></div></details>
+<details class="q"><summary>Proč model někdy nástroj nezavolá a odpoví z hlavy?</summary><div class="a"><p>Malé modely nástroje používají méně spolehlivě. Pomůže přesnější popis nástroje, pokyn v systémové zprávě, větší model, nebo dotaz, který řekne, co má model zjistit.</p></div></details>
+<details class="q"><summary>Ví model, jak je funkce naprogramovaná?</summary><div class="a"><p>Ne. Vidí jen název, popis a parametry. Proto na popisu tolik záleží.</p></div></details>
+<details class="q"><summary>Může server běžet na internetu?</summary><div class="a"><p>Ano, místo stdio se použije HTTP (<code>mcp.run(transport="streamable-http")</code>). Pak ale musí řešit přihlašování a zabezpečení, což je mimo rozsah hodiny.</p></div></details>
+</section>
+
+<section id="chyby">
+<h2>Časté chyby</h2>
+<div class="tbl"><table>
+<thead><tr><th>Příznak</th><th>Příčina a řešení</th></tr></thead>
+<tbody>
+<tr><td><code>No module named 'mcp'</code> nebo <code>'ollama'</code></td><td>Program běží jiným Pythonem než ve <code>.venv</code>. Spouštět přes <code>.venv\Scripts\python</code>.</td></tr>
+<tr><td><code>No module named 'mcp.server.fastmcp'</code></td><td>Kód z návodu pro verzi 1. Použít <code>from mcp.server import MCPServer</code>.</td></tr>
+<tr><td>Inspector se nespustí, chybí <code>npx</code></td><td>Není nainstalovaný Node.js nebo není v PATH.</td></tr>
+<tr><td>Agent se zasekne nebo spadne s chybou JSON</td><td>V serveru je <code>print()</code>. Smazat nebo přesměrovat do <code>sys.stderr</code>.</td></tr>
+<tr><td><code>FileNotFoundError: data.json</code></td><td>Relativní cesta. Použít <code>Path(__file__).parent / "data.json"</code>.</td></tr>
+<tr><td>Nový nástroj se v Inspectoru neobjeví</td><td>Server se po změně musí znovu připojit (Connect).</td></tr>
+<tr><td>Ollama: model nepodporuje nástroje</td><td>Použít model s podporou nástrojů, například <code>qwen3</code>.</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="diferenciace">
+<h2>Diferenciace</h2>
+<ul>
+  <li><strong>Rychlejší studenti</strong>: šablona promptu <code>@mcp.prompt()</code> „Plán na víkend“; nástroj, který z rozvrhu a kalendáře spočítá, kolik hodin zbývá do testu; agent, který se před <code>splnit_ukol</code> zeptá uživatele.</li>
+  <li><strong>Pomalejší studenti</strong>: jen upravují data v <code>data.json</code> (přidají vlastní test a úkol) a ověřují v Inspectoru, že se změna projevila.</li>
+</ul>
+</section>
+
+<p class="foot">Metodický list k bloku Práce s AI, materiál 02. Prezentace: <a href="02_mcp_server.html">02_mcp_server.html</a> · Studijní text: <a href="02_mcp_server_studijni_text.html">02_mcp_server_studijni_text.html</a></p>
+</main>
+</div>
+<script>
+(function () {
+  if (window.matchMedia('(max-width: 900px)').matches) { var d = document.querySelector('.toc details'); if (d) d.open = false; }
+})();
+</script>
+</body>
+</html>

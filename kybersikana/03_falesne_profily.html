@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Kyberšikana 3: Kdo je na druhé straně?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="../styl.css">
+<script src="../nav.js" defer></script>
+</head>
+<body class="deck">
+<div class="app">
+  <div class="stage" id="stage">
+
+    <section class="slide title-slide"><div class="slide-inner">
+      <div class="eyebrow">Kyberšikana · téma 3</div>
+      <h1>Kdo je na druhé straně?</h1>
+      <p class="lede">Falešné profily, catfishing, převzetí účtu a doxxing. Jak poznat, že někdo není tím, za koho se vydává, a jak si ověřit, co vidíš.</p>
+    </div></section>
+
+    <section class="slide pause-slide"><div class="slide-inner">
+      <div class="eyebrow">Na začátek</div>
+      <div class="qmark">?</div>
+      <h2>Jak poznáš, že profil je falešný?</h2>
+      <p class="lede">Dvě minuty ve dvojicích: napište co nejvíc znaků, podle kterých falešný profil poznáte.</p>
+      <p class="lede">Na konci hodiny si seznam porovnáme s tím, co víme.</p>
+    </div></section>
+
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Pojmy</div>
+      <h2 class="slide-title">Slovník</h2>
+      <div class="cards4" data-tabs="t03">
+        <button class="tcard" data-panel="t03-0"><b>Catfishing</b><span>falešná identita</span></button>
+        <button class="tcard" data-panel="t03-1"><b>Impersonace</b><span>„já jsem ty“</span></button>
+        <button class="tcard" data-panel="t03-2"><b>Převzetí účtu</b><span>hack</span></button>
+        <button class="tcard" data-panel="t03-3"><b>Doxxing</b><span>zveřejnění údajů</span></button>
+        <button class="tcard" data-panel="t03-4"><b>Kyberstalking</b><span>pronásledování</span></button>
+        <button class="tcard" data-panel="t03-5"><b>Manipulace okolím</b><span>proč to celé</span></button>
+      </div>
+      <div class="panel" id="t03-0" hidden><span class="meta">falešná identita</span><h3>Catfishing</h3><p>Někdo si vymyslí identitu, aby s tebou navázal vztah. Název má z amerického dokumentu Catfish (2010).</p></div>
+      <div class="panel" id="t03-1" hidden><span class="meta">„já jsem ty“</span><h3>Impersonace</h3><p>Falešný profil se jménem a fotkami skutečného člověka, který pak píše a zveřejňuje věci jeho jménem.</p></div>
+      <div class="panel" id="t03-2" hidden><span class="meta">hack</span><h3>Převzetí účtu</h3><p>Někdo se dostane do tvého skutečného účtu: uhodnuté heslo, phishing, odemčený telefon.</p></div>
+      <div class="panel" id="t03-3" hidden><span class="meta">zveřejnění údajů</span><h3>Doxxing</h3><p>Zveřejnění adresy, telefonu, školy nebo rodiny, aby tě lidé mohli najít.</p></div>
+      <div class="panel" id="t03-4" hidden><span class="meta">pronásledování</span><h3>Kyberstalking</h3><p>Dlouhodobé sledování a obtěžování: zprávy z nových účtů, sledování polohy, komentáře všude.</p></div>
+      <div class="panel" id="t03-5" hidden><span class="meta">proč to celé</span><h3>Manipulace okolím</h3><p>Falešný účet „za Kláru“ napíše něco hnusného a celá třída se pak obrátí proti skutečné Kláře.</p></div>
+    </div></section>
+
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Proč</div>
+      <h2 class="slide-title">Proč někdo vytváří falešný profil</h2>
+      <div class="compare-grid">
+        <div class="compare-col"><div class="compare-head">Cizí lidé</div>
+          <div class="compare-row"><span>Peníze</span><span>podvody, sextortion</span></div>
+          <div class="compare-row"><span>Fotky</span><span>vydírání, groomingový kontakt</span></div>
+          <div class="compare-row"><span>Data</span><span>sběr údajů, převzetí účtů</span></div>
+        </div>
+        <div class="compare-col"><div class="compare-head">Lidé, které znáš</div>
+          <div class="compare-row"><span>Pomsta</span><span>po rozchodu nebo hádce</span></div>
+          <div class="compare-row"><span>Zábava</span><span>„jen vtip“ na spolužáka</span></div>
+          <div class="compare-row"><span>Moc</span><span>manipulovat třídou, poštvat lidi</span></div>
+        </div>
+      </div>
+    </div></section>
+
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Příběh</div>
+      <h2 class="slide-title">Klára, která to nebyla</h2>
+      <div class="ai-chat" id="c03">
+        <p class="ai-bubble t"><span class="who">@klara.novakova_2</span>Nový účet, ten starej mi někdo hacknul 🙄</p>
+        <p class="ai-bubble t"><span class="who">@klara.novakova_2</span>📷 story: „Upřímně, celá 2.B jsou ubožáci a Ema je nejhorší“</p>
+        <p class="ai-bubble t"><span class="who">Ema</span>wtf Kláro?? co jsem ti udělala</p>
+        <p class="ai-bubble t"><span class="who">Třídní skupina</span>Klára je fakt hnusná, ať si sedí sama</p>
+        <p class="ai-bubble s"><span class="who">Klára (skutečná)</span>Ten účet nejsem já!! Já mám pořád svůj starý!</p>
+        <p class="ai-bubble t"><span class="who">Třídní skupina</span>jasně, no 🙄</p>
+      </div>
+      <div class="seg"><button class="calc-btn" data-next="c03">Další zpráva →</button></div>
+      <div class="seg"><button class="calc-btn" data-show="r03">Co se tady stalo?</button></div>
+      <div class="panel" id="r03" hidden><span class="meta">Rozbor</span><h3>Dvojitý útok</h3><p>Útočník poškodil Kláru dvakrát: jejím jménem ublížil Emě a pak obrátil celou třídu proti Kláře. Skutečná Klára nemá jak dokázat, že to nebyla ona. Pomohlo by, kdyby se někdo zeptal: kdy vznikl ten účet? Proč by Klára zakládala nový?</p></div>
+    </div></section>
+
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Procvič si</div>
+      <h2 class="slide-title">Červená vlajka?</h2>
+      <div class="quiz" data-quiz="q03a"><p class="score"></p><div class="clue"></div><div class="seg"></div><div class="feedback"></div></div>
+      <script type="application/json" id="q03a">[{"t": "Účet je starý dva týdny, ale má 900 sledujících.", "o": ["Podezřelé", "Normální"], "a": 0, "f": "Sledující se dají koupit. Podívej se, kdy účet vznikl a jestli sledující vypadají jako skuteční lidé."}, {"t": "Na fotkách je vždy jen obličej, nikdy kamarádi, okolí ani běžné situace.", "o": ["Podezřelé", "Normální"], "a": 0, "f": "Fotky stažené odjinud bývají „modelové“ a chybí jim běžný život."}, {"t": "Kamarád ze třídy má účet od sedmé třídy a fotky z vašeho výletu.", "o": ["Podezřelé", "Normální"], "a": 1, "f": "Historie a společné zážitky jsou dobrý znak pravosti."}, {"t": "Píše ti, že se bude moct sejít „až příští měsíc, teď je v zahraničí“, a tak pořád dokola.", "o": ["Podezřelé", "Normální"], "a": 0, "f": "Věčné odkládání setkání i videohovoru je typické pro catfishing."}, {"t": "Ozve se ti „kamarádka“ z nového účtu a hned chce půjčit peníze nebo kód z SMS.", "o": ["Podezřelé", "Normální"], "a": 0, "f": "Klasika převzatých a falešných účtů. Ověř si to jinou cestou, třeba zavolej."}]</script>
+    </div></section>
+
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Informatika</div>
+      <h2 class="slide-title">Ověř si to sám</h2>
+      <ul class="summary-list">
+        <li><b>Zpětné vyhledávání obrázku</b>: Google Lens, Bing Visual Search nebo TinEye ukážou, kde jinde se fotka objevuje.</li>
+        <li><b>Stáří účtu</b>: na Instagramu „Informace o tomto účtu“ ukazuje datum založení a změny jména.</li>
+        <li><b>AI obličeje</b>: hledej divné uši a náušnice, rozmazané pozadí, nesouměrné brýle, zuby, prsty. Pozor, dnes už je to čím dál těžší.</li>
+        <li><b>Videohovor</b>: nejjednodušší test. Kdo se vymlouvá, má proč.</li>
+        <li><b>Jiný kanál</b>: když ti „kamarád“ píše z nového účtu, zavolej mu nebo se zeptej osobně.</li>
+      </ul>
+      <div class="panel"><span class="meta">Úkol na 5 minut</span><h3>Vyzkoušejte si to</h3><p>Vezměte libovolnou profilovou fotku nějaké firmy nebo influencera a najděte zpětným vyhledáváním, kde všude se objevuje.</p></div>
+    </div></section>
+
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Převzetí účtu</div>
+      <h2 class="slide-title">Jak se někdo dostane do tvého účtu</h2>
+      <div class="compare-grid">
+        <div class="compare-col"><div class="compare-head">Jak se to stane</div>
+          <div class="compare-row"><span>Stejné heslo</span><span>uniklo jinde a zkusí ho všude</span></div>
+          <div class="compare-row"><span>Phishing</span><span>falešná přihlašovací stránka</span></div>
+          <div class="compare-row"><span>Odemčený mobil</span><span>„jen jsem ti tam něco napsal“</span></div>
+          <div class="compare-row"><span>Kód z SMS</span><span>„pošli mi omylem poslaný kód“</span></div>
+        </div>
+        <div class="compare-col"><div class="compare-head">Jak se bránit</div>
+          <div class="compare-row"><span>Správce hesel</span><span>jiné heslo pro každý účet</span></div>
+          <div class="compare-row"><span>2FA</span><span>druhý krok: aplikace nebo klíč</span></div>
+          <div class="compare-row"><span>Zámek obrazovky</span><span>i mezi kamarády</span></div>
+          <div class="compare-row"><span>Kontrola zařízení</span><span>kde jsi přihlášený/á</span></div>
+        </div>
+      </div>
+      <p class="lede">Přihlásit se do cizího účtu bez svolení je trestný čin (§ 230), i když heslo „jen odkoukáš“.</p>
+    </div></section>
+
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Skutečný případ</div>
+      <h2 class="slide-title">Heslo znala. Stejně to byl trestný čin.</h2>
+      <p class="lede">Okresní soud v Liberci, prosinec 2020. Manželka dřív s manželovým souhlasem používala jeho Facebook a znala heslo. Souhlas ale skončil.</p>
+      <ul class="summary-list">
+        <li>Přes rok a půl se mu pak bez jeho vědomí přihlašovala do Messengeru a kopírovala jeho soukromé konverzace.</li>
+        <li>Kopie použila u soudu ve sporu o péči o syna, aby manželovi uškodila.</li>
+        <li><b>Odsouzena</b> za neoprávněný přístup k počítačovému systému (§ 230) a porušení tajemství soukromých dokumentů (§ 183).</li>
+        <li><b>Trest:</b> rok odnětí svobody, podmíněně odložený na zkušební dobu jednoho roku.</li>
+      </ul>
+      <div class="panel"><span class="meta">Pointa</span><h3>Znát heslo neznamená mít povolení</h3><p>Rozhoduje, jestli ti majitel přístup <b>teď</b> dovoluje. Bývalý kluk, holka, kamarád nebo sourozenec, kterým jsi kdysi heslo řekl/a, se k tvému účtu přihlašovat nesmí.</p></div>
+      <p class="lede">Rozsudek si můžeš přečíst: <a href="https://msp.gov.cz/documents/36409/2542477/3+T+113-2020.pdf/cbd5b484-78a7-4162-8969-0e81e38c3c19" target="_blank" rel="noopener">Okresní soud v Liberci, sp. zn. 3 T 113/2020 (PDF)</a></p>
+    </div></section>
+
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Doxxing</div>
+      <h2 class="slide-title">Co prozradí jedna fotka</h2>
+      <p class="lede">Představ si fotku: holka v mikině s logem školy, za ní okno, ve kterém je vidět zastávka a číslo domu naproti. Na stole leží obálka se jménem.</p>
+      <div class="seg"><button class="calc-btn" data-show="r03b">Co všechno z toho zjistíš?</button></div>
+      <div class="panel" id="r03b" hidden><span class="meta">Rozbor</span><h3>Skoro adresu</h3><p>Škola z loga, ulice podle zastávky (stačí mapa), číslo domu naproti, příjmení z obálky. A v originální fotce z mobilu mohou být v metadatech (EXIF) přímo GPS souřadnice. Většina sítí je při nahrání odstraní, ale při posílání souboru přes e-mail nebo cloud zůstat mohou.</p></div>
+      <p class="lede">Zveřejnit cizí adresu nebo telefon, aby ho lidé „navštívili“, může být neoprávněné nakládání s osobními údaji (§ 180) i nebezpečné pronásledování (§ 354).</p>
+    </div></section>
+
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Právo</div>
+      <h2 class="slide-title">Co na to zákon</h2>
+      <div class="compare-grid">
+        <div class="compare-col"><div class="compare-head">Účty a data</div>
+          <div class="compare-row"><span>§ 230</span><span>neoprávněný přístup do účtu nebo počítače</span></div>
+          <div class="compare-row"><span>§ 180</span><span>neoprávněné nakládání s osobními údaji</span></div>
+          <div class="compare-row"><span>GDPR</span><span>právo na výmaz a ochranu údajů</span></div>
+        </div>
+        <div class="compare-col"><div class="compare-head">Poškození člověka</div>
+          <div class="compare-row"><span>§ 184</span><span>pomluva: nepravdivé informace, které poškodí pověst</span></div>
+          <div class="compare-row"><span>§ 181</span><span>poškození cizích práv uvedením v omyl</span></div>
+          <div class="compare-row"><span>§ 354</span><span>nebezpečné pronásledování</span></div>
+        </div>
+      </div>
+    </div></section>
+
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Když se to stane tobě</div>
+      <h2 class="slide-title">Někdo si udělal profil za mě</h2>
+      <ol class="summary-list">
+        <li><b>Ulož důkazy</b>: odkaz na profil, jeho ID, screenshoty příspěvků a datum.</li>
+        <li><b>Nahlas profil jako „vydává se za mě“</b>. Sítě na to mají zvláštní formulář, vyřizují ho rychleji.</li>
+        <li><b>Požádej kamarády</b>, ať ho nahlásí taky.</li>
+        <li><b>Dej vědět okolí</b> ze svého skutečného účtu: „Tohle nejsem já.“</li>
+        <li><b>Změň hesla a zapni 2FA</b>, pokud jde o převzatý účet.</li>
+        <li><b>Řekni dospělému</b>. Když se to opakuje nebo jde o výhrůžky, policie.</li>
+      </ol>
+    </div></section>
+
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Zkouška</div>
+      <h2 class="slide-title">Pravda, nebo ne?</h2>
+      <div class="quiz" data-quiz="q03b"><p class="score"></p><div class="clue"></div><div class="seg"></div><div class="feedback"></div></div>
+      <script type="application/json" id="q03b">[{"t": "Když má profil modrou fajfku, je určitě pravý.", "o": ["Pravda", "Není pravda"], "a": 1, "f": "Ověření se dnes dá i koupit a falešné profily umí fajfku napodobit ve jméně nebo na fotce."}, {"t": "Napsat zprávu z kamarádova odemčeného mobilu jeho jménem je jen vtip.", "o": ["Pravda", "Není pravda"], "a": 1, "f": "Pro adresáta je to zpráva od něj. Následky nese on. Je to vydávání se za někoho."}, {"t": "2FA zastaví útočníka, který zná moje heslo.", "o": ["Pravda", "Není pravda"], "a": 0, "f": "Většinou ano, chybí mu druhý krok. Proto nikomu neposílej kódy z SMS."}, {"t": "Zpětné vyhledávání obrázku najde i fotku vytvořenou AI.", "o": ["Pravda", "Není pravda"], "a": 1, "f": "AI obličej je nový, nikde jinde není. Proto pomáhá i videohovor nebo ověření jinou cestou."}]</script>
+    </div></section>
+
+    <section class="slide summary-slide"><div class="slide-inner">
+      <div class="eyebrow">Shrnutí</div>
+      <h2 class="slide-title">Co si odneseš</h2>
+      <ul class="summary-list">
+        <li>Falešný profil může zneužít cizí člověk (peníze, fotky) i spolužák (pomsta, „vtip“, manipulace třídou).</li>
+        <li>Varovné znaky: nový účet, dokonalé fotky, žádný videohovor, tlak na tajnost a přesun jinam.</li>
+        <li>Ověřuj: zpětné vyhledávání obrázku, stáří účtu, videohovor, jiný kanál.</li>
+        <li>Účet chrání jiné heslo všude, správce hesel, 2FA a zámek obrazovky.</li>
+        <li>Doxxing začíná u maličkostí na fotce. Profil za tebe nahlas jako „vydává se za mě“.</li>
+      </ul>
+    </div></section>
+
+    <section class="slide summary-slide"><div class="slide-inner wide">
+      <div class="eyebrow">Zdroje</div>
+      <h2 class="slide-title">Odkud informace jsou</h2>
+      <div class="src-cols">
+        <div class="src-group"><h3>Právo</h3><ul class="src-list"><li>Zákon č. 40/2009 Sb., trestní zákoník: § 180, § 181, § 183, § 184, § 230, § 354</li><li>Rozsudek Okresního soudu v Liberci, sp. zn. 3 T 113/2020</li><li>Nařízení (EU) 2016/679 (GDPR)</li></ul></div>
+        <div class="src-group"><h3>Nástroje</h3><ul class="src-list"><li>Google Lens, Bing Visual Search, TinEye</li><li>Nápověda Instagramu a Facebooku: nahlášení účtu, který se vydává za tebe</li></ul></div>
+        <div class="src-group"><h3>Prevence</h3><ul class="src-list"><li>E-Bezpečí: e-bezpeci.cz</li><li>Policie ČR: Děti a online rizika</li></ul></div>
+      </div>
+    </div></section>
+
+  </div>
+
+  <div class="navbar">
+    <a class="nav-btn home-btn" href="../index.html" aria-label="Všechny materiály" title="Všechny materiály"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a>
+    <button class="nav-btn" id="prevBtn" aria-label="Předchozí">← Zpět</button>
+    <div class="dots" id="dots"></div>
+    <span class="counter" id="counter">1 / 1</span>
+    <button class="nav-btn" id="nextBtn" aria-label="Další">Další →</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function each(sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
+
+  /* ---------- navigace ---------- */
+  var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+  var total = slides.length, current = 0;
+  var dotsEl = $("dots"), counterEl = $("counter"), prevBtn = $("prevBtn"), nextBtn = $("nextBtn");
+  slides.forEach(function (s, i) {
+    s.hidden = i !== 0;
+    var d = el("button", "dot"); d.setAttribute("aria-label", "Snímek " + (i + 1));
+    d.addEventListener("click", function () { goTo(i); });
+    dotsEl.appendChild(d);
+  });
+  var dotEls = Array.prototype.slice.call(dotsEl.children);
+  function goTo(i) {
+    if (i < 0 || i >= total) return;
+    slides[current].hidden = true; current = i; slides[current].hidden = false;
+    dotEls.forEach(function (d, idx) { d.classList.toggle("is-active", idx === current); });
+    counterEl.textContent = (current + 1) + " / " + total;
+    prevBtn.disabled = current === 0; nextBtn.disabled = current === total - 1;
+  }
+  prevBtn.addEventListener("click", function () { goTo(current - 1); });
+  nextBtn.addEventListener("click", function () { goTo(current + 1); });
+  document.addEventListener("keydown", function (e) {
+    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+    if (e.key === "ArrowRight") goTo(current + 1);
+    if (e.key === "ArrowLeft") goTo(current - 1);
+  });
+
+  /* ---------- odhalení skrytého panelu ---------- */
+  each("[data-show]", function (b) {
+    b.addEventListener("click", function () { $(b.dataset.show).hidden = false; b.disabled = true; });
+  });
+
+  /* ---------- postupné zprávy v chatu ---------- */
+  each("[data-next]", function (b) {
+    var items = Array.prototype.slice.call($(b.dataset.next).children), shown = 1;
+    items.forEach(function (x, i) { x.hidden = i > 0; });
+    b.addEventListener("click", function () {
+      if (shown < items.length) { items[shown].hidden = false; shown++; }
+      if (shown >= items.length) b.disabled = true;
+    });
+  });
+
+  /* ---------- karty s detailem ---------- */
+  each("[data-tabs]", function (g) {
+    var btns = Array.prototype.slice.call(g.querySelectorAll("[data-panel]"));
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        btns.forEach(function (x) { x.classList.remove("is-active"); $(x.dataset.panel).hidden = true; });
+        b.classList.add("is-active"); $(b.dataset.panel).hidden = false;
+      });
+    });
+    if (btns.length) btns[0].click();
+  });
+
+  /* ---------- kvízy a dilemata ---------- */
+  each("[data-quiz]", function (box) {
+    var Q = JSON.parse($(box.dataset.quiz).textContent);
+    var scoreEl = box.querySelector(".score"), textEl = box.querySelector(".clue"),
+        seg = box.querySelector(".seg"), fb = box.querySelector(".feedback");
+    var graded = Q.filter(function (q) { return q.a !== null && q.a !== undefined; }).length;
+    var i = 0, ok = 0, answered = false;
+    function score() {
+      if (Q.length === 1) { scoreEl.textContent = ""; return; }
+      scoreEl.textContent = "Otázka " + (i + 1) + " z " + Q.length + (graded ? " · správně " + ok : "");
+    }
+    function render() {
+      answered = false; var q = Q[i];
+      score(); textEl.innerHTML = q.t; fb.innerHTML = ""; seg.innerHTML = "";
+      var opts = q.o || ["Pravda", "Není pravda"];
+      var btns = opts.map(function (o, k) {
+        var b = el("button", "calc-btn", o);
+        b.addEventListener("click", function () { answer(k, btns); });
+        seg.appendChild(b); return b;
+      });
+    }
+    function answer(k, btns) {
+      if (answered) return; answered = true;
+      var q = Q[i], isG = q.a !== null && q.a !== undefined, right = isG && k === q.a;
+      if (right) ok++;
+      btns.forEach(function (b, j) { b.disabled = true; if (isG && j === q.a) b.classList.add("is-right"); });
+      if (isG && !right) btns[k].classList.add("is-wrong");
+      if (!isG) btns[k].classList.add("is-active");
+      var head = isG ? (right ? "Správně." : "Tentokrát ne.") : "";
+      var extra = q.fo ? q.fo[k] : "";
+      fb.innerHTML = (head ? "<b>" + head + "</b> " : "") + (extra ? extra + " " : "") + (q.f || "");
+      score();
+      var label = Q.length === 1 ? "Zkusit jinou možnost" : (i === Q.length - 1 ? "Výsledek" : "Další →");
+      var nx = el("button", "calc-btn", label);
+      nx.addEventListener("click", next); seg.appendChild(nx);
+    }
+    function next() {
+      if (Q.length === 1) { render(); return; }
+      if (i === Q.length - 1) {
+        textEl.innerHTML = graded ? "<b>Výsledek: " + ok + " z " + graded + ".</b>" : "<b>Hotovo.</b>";
+        fb.innerHTML = ""; seg.innerHTML = ""; scoreEl.textContent = "";
+        var again = el("button", "calc-btn", "Znovu");
+        again.addEventListener("click", function () { i = 0; ok = 0; render(); });
+        seg.appendChild(again); return;
+      }
+      i++; render();
+    }
+    render();
+  });
+
+  /* ---------- šíření: každý pošle dál ---------- */
+  each("[data-spread]", function (b) {
+    var out = $(b.dataset.spread), k = +b.dataset.k, step = 0, total = 1, fresh = 1;
+    var big = out.querySelector(".ks-big"), txt = out.querySelector("p");
+    function show() {
+      big.textContent = total.toLocaleString("cs-CZ");
+      txt.innerHTML = step === 0 ? "Fotku má zatím jen autor." :
+        "Krok " + step + ": nově ji dostalo <b>" + fresh.toLocaleString("cs-CZ") + "</b> lidí. Celkem ji vidělo <b>" + total.toLocaleString("cs-CZ") + "</b>.";
+    }
+    b.addEventListener("click", function () { step++; fresh = fresh * k; total += fresh; show(); });
+    var r = $(b.dataset.reset);
+    if (r) r.addEventListener("click", function () { step = 0; total = 1; fresh = 1; show(); });
+    show();
+  });
+
+  /* ---------- otisk (hash) ---------- */
+  function fnv1a(s) {
+    var h = 0x811c9dc5;
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+    return ("00000000" + h.toString(16)).slice(-8);
+  }
+  each("[data-hash]", function (b) {
+    b.addEventListener("click", function () {
+      var out = $(b.dataset.out), row = el("div", "compare-row");
+      row.appendChild(el("span", null, "„" + b.dataset.hash + "“"));
+      row.appendChild(el("span", null, "<code>" + fnv1a(b.dataset.hash) + "</code>"));
+      out.appendChild(row);
+    });
+  });
+
+  /* ---------- Cyberball ---------- */
+  var cb = $("cyberball");
+  if (cb) {
+    var status = $("cbStatus"), log = $("cbLog"), tA = $("cbA"), tB = $("cbB"), cbStart = $("cbStart");
+    var names = { A: "Anička", B: "Petr", T: "ty" }, dat = { A: "Aničce", B: "Petrovi" }, phase = 0, throwsToYou = 0;
+    function line(t) { log.insertBefore(el("li", null, t), log.firstChild); while (log.children.length > 6) log.removeChild(log.lastChild); }
+    function setHolder(h) {
+      var you = h === "T"; tA.disabled = !you; tB.disabled = !you;
+      status.innerHTML = you ? "<b>Míč máš ty.</b> Komu ho hodíš?" : "Míč má <b>" + names[h] + "</b>.";
+    }
+    function others(from, n) {
+      if (n === 0) { setHolder(from); return; }
+      setHolder(from);
+      setTimeout(function () {
+        var to;
+        if (phase < 3) { to = "T"; }
+        else { to = from === "A" ? "B" : "A"; }
+        line(names[from] + " hází " + (to === "T" ? "tobě" : dat[to]) + ".");
+        if (to === "T") { phase++; throwsToYou++; setHolder("T"); return; }
+        others(to, n - 1);
+      }, 900);
+    }
+    function youThrow(to) {
+      line("Házíš " + (to === "A" ? "Aničce" : "Petrovi") + ".");
+      others(to, phase < 3 ? 1 : 12);
+      if (phase >= 3) setTimeout(function () { status.innerHTML = "Míč už k tobě nepřiletí. <b>Jak se teď cítíš?</b>"; tA.disabled = tB.disabled = true; cbStart.disabled = false; cbStart.textContent = "Znovu"; }, 900 * 13);
+    }
+    tA.addEventListener("click", function () { youThrow("A"); });
+    tB.addEventListener("click", function () { youThrow("B"); });
+    cbStart.addEventListener("click", function () { cbStart.disabled = true; log.innerHTML = ""; phase = 0; others("A", 1); });
+    tA.disabled = tB.disabled = true;
+    status.textContent = "Zmáčkni Start. Hrajete tři a házíte si míč.";
+  }
+
+  goTo(0);
+})();
+</script>
+</body>
+</html>

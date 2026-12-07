@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Kyberšikana: Smazat nejde</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="../styl.css">
+<script src="../nav.js" defer></script>
+</head>
+<body class="deck">
+<div class="app">
+  <div class="stage" id="stage">
+
+    <section class="slide title-slide"><div class="slide-inner">
+      <div class="eyebrow">Kyberšikana · úvod</div>
+      <h1>Smazat nejde</h1>
+      <p class="lede">Co je kyberšikana, proč bolí víc než šikana na chodbě, kdy už jde o trestný čin a co dělat, když ji vidíš nebo zažíváš.</p>
+    </div></section>
+
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Na začátek</div>
+      <h2 class="slide-title">Skupina „3.B (bez Kláry)“</h2>
+      <div class="ai-chat" id="c00">
+        <p class="ai-bubble t"><span class="who">Tomáš</span>Založil jsem novou skupinu, ať tu nejsou ty její romány 🙄</p>
+        <p class="ai-bubble t"><span class="who">Eliška</span>😂😂😂</p>
+        <p class="ai-bubble t"><span class="who">Tomáš</span>📷 fotka · koukněte, jak dneska vypadala na tělocviku</p>
+        <p class="ai-bubble t"><span class="who">Marek</span>💀💀💀</p>
+        <p class="ai-bubble s"><span class="who">Anna</span>to je trochu moc, ne?</p>
+        <p class="ai-bubble t"><span class="who">Tomáš</span>dyť je to vtip, ona to stejně neuvidí</p>
+        <p class="ai-bubble t"><span class="who">Systém</span>Zobrazeno: 27 členů</p>
+      </div>
+      <div class="seg"><button class="calc-btn" data-next="c00">Další zpráva →</button></div>
+      <div class="seg"><button class="calc-btn" data-show="r00">Kolik lidí tu dělá něco špatně?</button></div>
+      <div class="panel" id="r00" hidden><span class="meta">Odpověď</span><h3>Skoro všichni</h3><p>Tomáš Kláru vyčlenil a sdílel její fotku bez souhlasu. Eliška a Marek ho smajlíky odměnili. Dalších 24 lidí si to přečetlo a mlčelo. Ozvala se jen Anna. A „ona to neuvidí“? Stačí jeden screenshot.</p></div>
+    </div></section>
+
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Pojem</div>
+      <h2 class="slide-title">Kdy je to kyberšikana</h2>
+      <p class="lede">Kyberšikana je záměrné a opakované ubližování někomu přes mobil, sítě, chaty nebo hry. Klasická šikana má tři znaky. Online se každý z nich trochu mění.</p>
+      <div class="compare-grid">
+        <div class="compare-col"><div class="compare-head">Klasická šikana</div>
+          <div class="compare-row"><span>Záměr</span><span>chci ublížit, ponížit, vyděsit</span></div>
+          <div class="compare-row"><span>Opakování</span><span>děje se to znovu a znovu</span></div>
+          <div class="compare-row"><span>Nepoměr sil</span><span>oběť se neumí bránit</span></div>
+        </div>
+        <div class="compare-col"><div class="compare-head">Online navíc</div>
+          <div class="compare-row"><span>Záměr</span><span>„byl to jen vtip“, ale dopad je stejný</span></div>
+          <div class="compare-row"><span>Opakování</span><span>jeden post sdílený 500× bolí 500×</span></div>
+          <div class="compare-row"><span>Nepoměr sil</span><span>anonymita, sledující, „mám na tebe fotku“</span></div>
+        </div>
+      </div>
+    </div></section>
+
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Srovnání</div>
+      <h2 class="slide-title">Chodba vs. chat</h2>
+      <div class="compare-grid">
+        <div class="compare-col"><div class="compare-head">Na chodbě</div>
+          <div class="compare-row"><span>Kdy</span><span>skončí zvoněním</span></div>
+          <div class="compare-row"><span>Kdo to vidí</span><span>pár lidí kolem</span></div>
+          <div class="compare-row"><span>Jak dlouho</span><span>časem se zapomene</span></div>
+          <div class="compare-row"><span>Kdo útočí</span><span>vidíš ho</span></div>
+          <div class="compare-row"><span>Co vidí útočník</span><span>tvoje slzy</span></div>
+        </div>
+        <div class="compare-col"><div class="compare-head">V mobilu</div>
+          <div class="compare-row"><span>Kdy</span><span>24/7, i doma v posteli</span></div>
+          <div class="compare-row"><span>Kdo to vidí</span><span>celá škola, klidně tisíce</span></div>
+          <div class="compare-row"><span>Jak dlouho</span><span>screenshot zůstane</span></div>
+          <div class="compare-row"><span>Kdo útočí</span><span>třeba falešný účet</span></div>
+          <div class="compare-row"><span>Co vidí útočník</span><span>jen displej</span></div>
+        </div>
+      </div>
+      <p class="lede">Otázka do třídy: který z těch rozdílů je podle vás nejhorší?</p>
+    </div></section>
+
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Psychologie</div>
+      <h2 class="slide-title">Proč lidi online píšou věci, které by do očí neřekli</h2>
+      <p class="lede">Psycholog John Suler to v roce 2004 nazval <b>online disinhibice</b>: na internetu padají brzdy, které nás jinak drží.</p>
+      <ul class="summary-list">
+        <li><b>Nevidím tě</b>: nevidím tvou reakci, takže necítím, co způsobuju.</li>
+        <li><b>Nikdo neví, že jsem to já</b>: anonymní nebo falešný účet.</li>
+        <li><b>Napíšu a odejdu</b>: odpověď přijde, až budu pryč.</li>
+        <li><b>Tohle není doopravdy</b>: „je to jen internet“.</li>
+      </ul>
+      <div class="panel"><span class="meta">Test pro každého</span><h3>Test babičky</h3><p>Řekl/a bys to tomu člověku do očí, před jeho mámou a před svou babičkou? Pokud ne, nepiš to.</p></div>
+    </div></section>
+
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Formy</div>
+      <h2 class="slide-title">Jak kyberšikana vypadá</h2>
+      <div class="cards4" data-tabs="f00">
+        <button class="tcard" data-panel="f00-0"><b>Flaming</b><span>hádka v plamenech</span></button>
+        <button class="tcard" data-panel="f00-1"><b>Trolling</b><span>provokace pro zábavu</span></button>
+        <button class="tcard" data-panel="f00-2"><b>Vyčleňování</b><span>téma 4</span></button>
+        <button class="tcard" data-panel="f00-3"><b>Outing</b><span>zveřejnění tajemství</span></button>
+        <button class="tcard" data-panel="f00-4"><b>Falešný profil</b><span>téma 3</span></button>
+        <button class="tcard" data-panel="f00-5"><b>Doxxing</b><span>téma 3</span></button>
+        <button class="tcard" data-panel="f00-6"><b>Happy slapping</b><span>téma 2</span></button>
+        <button class="tcard" data-panel="f00-7"><b>Deepfake</b><span>téma 1</span></button>
+      </div>
+      <div class="panel" id="f00-0" hidden><span class="meta">hádka v plamenech</span><h3>Flaming</h3><p>Prudká výměna urážek, většinou veřejně v komentářích. Rychle eskaluje a přidávají se další.</p></div>
+      <div class="panel" id="f00-1" hidden><span class="meta">provokace pro zábavu</span><h3>Trolling</h3><p>Záměrné provokování, aby se někdo naštval nebo ztrapnil. Troll si užívá reakce.</p></div>
+      <div class="panel" id="f00-2" hidden><span class="meta">téma 4</span><h3>Vyčleňování</h3><p>Vyhazování ze skupin, tajné skupiny „bez X“, systematické ignorování. Nic se neřekne, a přesto to bolí.</p></div>
+      <div class="panel" id="f00-3" hidden><span class="meta">zveřejnění tajemství</span><h3>Outing</h3><p>Zveřejnění něčeho, co se dotyčný svěřil v důvěře: screenshot soukromé konverzace, tajemství, orientace.</p></div>
+      <div class="panel" id="f00-4" hidden><span class="meta">téma 3</span><h3>Falešný profil</h3><p>Někdo založí účet tvým jménem a tvými fotkami a píše za tebe. Nebo se dostane do tvého účtu.</p></div>
+      <div class="panel" id="f00-5" hidden><span class="meta">téma 3</span><h3>Doxxing</h3><p>Zveřejnění adresy, telefonu, školy nebo jiných údajů, aby tě lidi mohli najít.</p></div>
+      <div class="panel" id="f00-6" hidden><span class="meta">téma 2</span><h3>Happy slapping</h3><p>Útok nebo ponížení se natočí a video se šíří. Kdo natáčí a sdílí, je součástí útoku.</p></div>
+      <div class="panel" id="f00-7" hidden><span class="meta">téma 1</span><h3>Deepfake</h3><p>AI z obyčejné fotky vyrobí falešnou nahou nebo ponižující fotku či video.</p></div>
+    </div></section>
+
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Procvič si</div>
+      <h2 class="slide-title">Co to je?</h2>
+      <div class="quiz" data-quiz="q00a"><p class="score"></p><div class="clue"></div><div class="seg"></div><div class="feedback"></div></div>
+      <script type="application/json" id="q00a">[{"t": "Někdo zveřejní ve třídní skupině screenshot tvé soukromé zprávy, ve které ses svěřil/a, že se ti líbí spolužák.", "o": ["Trolling", "Outing", "Doxxing"], "a": 1, "f": "Outing je zveřejnění něčeho, co bylo svěřeno v důvěře."}, {"t": "Pod videem z koncertu někdo zveřejní, ve kterém domě zpěvačka ze školní kapely bydlí, a přidá mapu.", "o": ["Doxxing", "Flaming", "Vyčleňování"], "a": 0, "f": "Zveřejnění adresy nebo jiných údajů, aby šlo člověka najít, je doxxing."}, {"t": "Spolužáci natočí, jak někomu stáhnou kalhoty v šatně, a video pošlou dál.", "o": ["Trolling", "Outing", "Happy slapping"], "a": 2, "f": "Natočený útok nebo ponížení, které se šíří dál."}, {"t": "Na Instagramu se objeví účet s tvým jménem a fotkami, který píše lidem urážky.", "o": ["Falešný profil", "Flaming", "Deepfake"], "a": 0, "f": "Vydávání se za někoho jiného, aby se mu uškodilo."}, {"t": "Na Discordu někdo pořád píše provokativní nesmysly, jen aby se ostatní naštvali.", "o": ["Doxxing", "Trolling", "Outing"], "a": 1, "f": "Troll provokuje kvůli reakcím."}]</script>
+    </div></section>
+
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Informatika</div>
+      <h2 class="slide-title">Proč se to šíří tak rychle</h2>
+      <p class="lede">Každý, kdo fotku dostane, ji pošle jen <b>třem</b> dalším. Klikej a sleduj, co se stane.</p>
+      <div class="panel" id="sp00"><span class="meta">Kolik lidí fotku vidělo</span><div class="ks-big">1</div><p></p></div>
+      <div class="seg"><button class="calc-btn" data-spread="sp00" data-k="3" data-reset="sp00r">Další krok →</button><button class="calc-btn" id="sp00r">Od začátku</button></div>
+      <p class="lede">Algoritmus sociální sítě neměří, jestli je obsah krutý. Měří, jestli na něj lidé reagují. Posměch, pobouření i lítost jsou pro něj stejně dobrý signál, a tak obsah ukáže dalším.</p>
+    </div></section>
+
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Mýtus</div>
+      <h2 class="slide-title">Smazáno neznamená zmizelo</h2>
+      <div class="quiz" data-quiz="q00b"><p class="score"></p><div class="clue"></div><div class="seg"></div><div class="feedback"></div></div>
+      <script type="application/json" id="q00b">[{"t": "Na Snapchatu fotka po zobrazení zmizí, takže se nikam nedostane.", "o": ["Pravda", "Není pravda"], "a": 1, "f": "Příjemce si ji může vyfotit druhým mobilem nebo nahrát obrazovku. Upozornění na screenshot nic nezastaví."}, {"t": "Když svůj příspěvek smažu do minuty, nikdo ho neuvidí.", "o": ["Pravda", "Není pravda"], "a": 1, "f": "Za minutu ho mohou vidět stovky lidí a kdokoli si ho mohl uložit."}, {"t": "Smazaná zpráva v chatu může zůstat v zálohách nebo v notifikacích příjemců.", "o": ["Pravda", "Není pravda"], "a": 0, "f": "Kopie zůstávají v zálohách, v náhledech notifikací i u lidí, kterým jsi to přeposlal/a."}]</script>
+      <p class="lede">Pravidlo: co jednou odešlo z tvého mobilu, už nemáš pod kontrolou.</p>
+    </div></section>
+
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Novinka 2026</div>
+      <h2 class="slide-title">Deepfake už není šedá zóna</h2>
+      <p class="lede">Aplikace s umělou inteligencí umí z obyčejné fotky z profilu vyrobit falešnou nahou fotku. Oběť nemusela udělat vůbec nic.</p>
+      <div class="panel"><span class="meta">Trestní zákoník od 1. 1. 2026</span><h3>§ 191a Zneužití identity k výrobě pornografie a její šíření</h3><p>Trestné je takový obsah bez souhlasu vyrobit i šířit. Hrozí až pět let vězení. Věta „vždyť je to fake“ není omluva, je to přiznání.</p></div>
+    </div></section>
+
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Právo</div>
+      <h2 class="slide-title">Kyberšikana není jeden paragraf. Ale…</h2>
+      <p class="lede">Slovo kyberšikana v trestním zákoníku nenajdeš. Jednotlivé činy, ze kterých se skládá, tam ale jsou.</p>
+      <div class="compare-grid">
+        <div class="compare-col"><div class="compare-head">Útoky na člověka</div>
+          <div class="compare-row"><span>§ 175</span><span>vydírání</span></div>
+          <div class="compare-row"><span>§ 184</span><span>pomluva</span></div>
+          <div class="compare-row"><span>§ 353</span><span>nebezpečné vyhrožování</span></div>
+          <div class="compare-row"><span>§ 354</span><span>nebezpečné pronásledování</span></div>
+        </div>
+        <div class="compare-col"><div class="compare-head">Data, účty, fotky</div>
+          <div class="compare-row"><span>§ 180</span><span>neoprávněné nakládání s osobními údaji</span></div>
+          <div class="compare-row"><span>§ 230</span><span>neoprávněný přístup do účtu nebo počítače</span></div>
+          <div class="compare-row"><span>§ 191a</span><span>deepfake a zneužití identity</span></div>
+          <div class="compare-row"><span>§ 192</span><span>intimní snímky osob mladších 18 let</span></div>
+        </div>
+      </div>
+      <p class="lede">Mírnější případy řeší <b>přestupkové</b> právo (například urážka) a škola. Oběť může také žalovat kvůli ochraně osobnosti a chtít odškodnění.</p>
+    </div></section>
+
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Věk</div>
+      <h2 class="slide-title">„Je mi čtrnáct, nic mi neudělají.“</h2>
+      <div class="compare-grid">
+        <div class="compare-col"><div class="compare-head">Kolik ti je</div>
+          <div class="compare-row"><span>Pod 15</span><span>dítě · není trestně odpovědné</span></div>
+          <div class="compare-row"><span>15 až 18</span><span>mladistvý · trestně odpovědný</span></div>
+          <div class="compare-row"><span>18+</span><span>dospělý</span></div>
+        </div>
+        <div class="compare-col"><div class="compare-head">Co hrozí</div>
+          <div class="compare-row"><span>Pod 15</span><span>soud pro mládež, výchovná opatření, OSPOD</span></div>
+          <div class="compare-row"><span>15 až 18</span><span>„provinění“, tresty podle zákona o mládeži</span></div>
+          <div class="compare-row"><span>Vždy</span><span>škola, náhrada škody, zápis, který se táhne</span></div>
+        </div>
+      </div>
+      <p class="lede">Pod 15 let tě nezavřou, ale ani to nezůstane bez následků. A tvoje oběť to bude mít stejně těžké, ať je ti kolik chce.</p>
+    </div></section>
+
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Procvič si</div>
+      <h2 class="slide-title">Trestný čin, nebo ne?</h2>
+      <div class="quiz" data-quiz="q00c"><p class="score"></p><div class="clue"></div><div class="seg"></div><div class="feedback"></div></div>
+      <script type="application/json" id="q00c">[{"t": "Jednou napíšeš pod fotku spolužáka „ty jsi ale debil“.", "o": ["Nic", "Přestupek nebo kázeňský problém", "Může být trestný čin"], "a": 1, "f": "Jedna urážka obvykle trestným činem není. Může jít o přestupek a škola ji řeší. Když se to opakuje a přidávají se další, je to šikana."}, {"t": "Týdny píšeš někomu z různých účtů, že víš, kde bydlí, a že si na něj počkáš.", "o": ["Nic", "Přestupek nebo kázeňský problém", "Může být trestný čin"], "a": 2, "f": "Nebezpečné vyhrožování a pronásledování (§ 353 a § 354)."}, {"t": "Odejdeš ze skupiny, kde jsou lidé, se kterými si nerozumíš.", "o": ["Nic", "Přestupek nebo kázeňský problém", "Může být trestný čin"], "a": 0, "f": "Je to tvoje svoboda. Jiné je, když se skupina domluví, že s někým přestane mluvit (téma 4)."}, {"t": "Odkoukáš kamarádovi heslo, přihlásíš se mu na Instagram a napíšeš za něj zprávu jeho holce.", "o": ["Nic", "Přestupek nebo kázeňský problém", "Může být trestný čin"], "a": 2, "f": "Neoprávněný přístup do cizího účtu (§ 230). „Vtip“ na tom nic nemění."}, {"t": "Necháš AI vyrobit „nahou“ fotku spolužačky z jejího profilu. Jen pro sebe, nikomu ji nepošleš.", "o": ["Nic", "Přestupek nebo kázeňský problém", "Může být trestný čin"], "a": 2, "f": "Nový § 191a postihuje už výrobu, nejen šíření. U osoby mladší 18 let navíc hrozí § 192."}]</script>
+    </div></section>
+
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Role</div>
+      <h2 class="slide-title">Kdo všechno je v chatu</h2>
+      <ul class="summary-list">
+        <li><b>Agresor</b> útok začne.</li>
+        <li><b>Pomocníci a povzbuzovači</b> přidají komentář, sdílí, dají 😂.</li>
+        <li><b>Oběť</b> to celé nese.</li>
+        <li><b>Mlčící diváci</b>: „Zobrazeno: 27“. Útočníkovi ticho připadá jako souhlas.</li>
+        <li><b>Obránce</b> se ozve, napíše oběti, nahlásí to.</li>
+      </ul>
+      <div class="panel"><span class="meta">Hlavní věta dneška</span><p>Nejsilnější člověk v chatu je ten, kdo napíše: <b>„Tohle už není vtipný.“</b></p></div>
+    </div></section>
+
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Postup</div>
+      <h2 class="slide-title">Co dělat, když se to děje</h2>
+      <ol class="summary-list">
+        <li><b>📸 Ulož důkazy.</b> Screenshot se jménem profilu, datem a odkazem. Lepší je nahrávka obrazovky s posouváním.</li>
+        <li><b>🚫 Neodpovídej a zablokuj.</b> Odpověď útočníka krmí.</li>
+        <li><b>🚩 Nahlas to platformě.</b> Nahlášení je anonymní, útočník se nedozví, kdo to byl.</li>
+        <li><b>🗣️ Řekni to někomu.</b> Rodiči, třídnímu, metodikovi prevence nebo na Linku bezpečí. Sám/sama to neřeš.</li>
+      </ol>
+      <p class="lede">Když to vidíš jako svědek: nesdílej, napiš oběti, nahlas, řekni dospělému.</p>
+    </div></section>
+
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Pomoc</div>
+      <h2 class="slide-title">Kam se obrátit</h2>
+      <div class="compare-grid">
+        <div class="compare-col"><div class="compare-head">Kdykoli, zdarma, anonymně</div>
+          <div class="compare-row"><span>Linka bezpečí</span><span><b>116 111</b> · telefon, chat i e-mail, nonstop</span></div>
+          <div class="compare-row"><span>Linka první psychické pomoci</span><span><b>116 123</b></span></div>
+          <div class="compare-row"><span>Rodičovská linka</span><span><b>606 021 021</b> · pro rodiče, kteří nevědí, jak dál</span></div>
+        </div>
+        <div class="compare-col"><div class="compare-head">Nahlásit a řešit</div>
+          <div class="compare-row"><span>E-Bezpečí</span><span>online poradna, e-bezpeci.cz</span></div>
+          <div class="compare-row"><span>STOPonline.cz</span><span>anonymní hlášení nelegálního obsahu s dětmi</span></div>
+          <div class="compare-row"><span>Ve škole</span><span>třídní, metodik prevence, školní psycholog</span></div>
+          <div class="compare-row"><span>Policie / záchranka</span><span><b>158</b> · <b>155</b> · <b>112</b></span></div>
+        </div>
+      </div>
+      <p class="lede">Požádat o pomoc není žalování. Je to postup, jak to zastavit.</p>
+    </div></section>
+
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Co nás čeká</div>
+      <h2 class="slide-title">Témata vašich prezentací</h2>
+      <ul class="summary-list">
+        <li><b>1</b> Sexting, nudes, sextortion a deepfake</li>
+        <li><b>2</b> Bodyshaming, hecování a hate speech</li>
+        <li><b>3</b> Falešné profily, krádež identity a doxxing</li>
+        <li><b>4</b> Vyčleňování a digitální bojkot</li>
+        <li><b>5</b> Účastníci kyberšikany a záchranná brzda</li>
+        <li><b>6</b> Dopady na duševní zdraví, prevence a pomoc</li>
+      </ul>
+    </div></section>
+
+    <section class="slide summary-slide"><div class="slide-inner">
+      <div class="eyebrow">Shrnutí</div>
+      <h2 class="slide-title">Co si odneseš</h2>
+      <ul class="summary-list">
+        <li><b>Kyberšikana</b> je záměrné a opakované ubližování přes technologie. Jeden sdílený post se opakuje s každým sdílením.</li>
+        <li>Online nekončí zvoněním, má obrovské publikum a nedá se smazat.</li>
+        <li>Online disinhibice: bez obličeje druhého padají brzdy. Pomáhá test babičky.</li>
+        <li>Není to jeden paragraf, ale řada trestných činů. Od 1. 1. 2026 i deepfake (§ 191a). Trestní odpovědnost začíná v 15 letech.</li>
+        <li>Postup: ulož důkazy, neodpovídej, nahlas, řekni to někomu. Linka bezpečí 116 111.</li>
+      </ul>
+    </div></section>
+
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Na odchod</div>
+      <h2 class="slide-title">Jedna věc</h2>
+      <p class="lede">Na lísteček napiš jednu věc, kterou od dneška uděláš jinak.</p>
+      <p class="lede">Jestli máš otázku, kterou nechceš říct nahlas, napiš ji na druhou stranu. Lístek nepodepisuj.</p>
+    </div></section>
+
+    <section class="slide summary-slide"><div class="slide-inner wide">
+      <div class="eyebrow">Zdroje</div>
+      <h2 class="slide-title">Odkud informace jsou</h2>
+      <div class="src-cols">
+        <div class="src-group"><h3>Právo</h3><ul class="src-list"><li>Zákon č. 40/2009 Sb., trestní zákoník, ve znění zákona č. 270/2025 Sb. (účinnost 1. 1. 2026)</li><li>Zákon č. 218/2003 Sb., o soudnictví ve věcech mládeže</li></ul></div>
+        <div class="src-group"><h3>Pomoc a prevence</h3><ul class="src-list"><li>Linka bezpečí: linkabezpeci.cz</li><li>Policie ČR: Děti a online rizika</li><li>E-Bezpečí: e-bezpeci.cz</li><li>bezpecnyinternet.cz (CZ.NIC)</li></ul></div>
+        <div class="src-group"><h3>Psychologie</h3><ul class="src-list"><li>J. Suler (2004): The Online Disinhibition Effect, CyberPsychology &amp; Behavior</li></ul></div>
+      </div>
+    </div></section>
+
+  </div>
+
+  <div class="navbar">
+    <a class="nav-btn home-btn" href="../index.html" aria-label="Všechny materiály" title="Všechny materiály"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a>
+    <button class="nav-btn" id="prevBtn" aria-label="Předchozí">← Zpět</button>
+    <div class="dots" id="dots"></div>
+    <span class="counter" id="counter">1 / 1</span>
+    <button class="nav-btn" id="nextBtn" aria-label="Další">Další →</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function each(sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
+
+  /* ---------- navigace ---------- */
+  var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+  var total = slides.length, current = 0;
+  var dotsEl = $("dots"), counterEl = $("counter"), prevBtn = $("prevBtn"), nextBtn = $("nextBtn");
+  slides.forEach(function (s, i) {
+    s.hidden = i !== 0;
+    var d = el("button", "dot"); d.setAttribute("aria-label", "Snímek " + (i + 1));
+    d.addEventListener("click", function () { goTo(i); });
+    dotsEl.appendChild(d);
+  });
+  var dotEls = Array.prototype.slice.call(dotsEl.children);
+  function goTo(i) {
+    if (i < 0 || i >= total) return;
+    slides[current].hidden = true; current = i; slides[current].hidden = false;
+    dotEls.forEach(function (d, idx) { d.classList.toggle("is-active", idx === current); });
+    counterEl.textContent = (current + 1) + " / " + total;
+    prevBtn.disabled = current === 0; nextBtn.disabled = current === total - 1;
+  }
+  prevBtn.addEventListener("click", function () { goTo(current - 1); });
+  nextBtn.addEventListener("click", function () { goTo(current + 1); });
+  document.addEventListener("keydown", function (e) {
+    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+    if (e.key === "ArrowRight") goTo(current + 1);
+    if (e.key === "ArrowLeft") goTo(current - 1);
+  });
+
+  /* ---------- odhalení skrytého panelu ---------- */
+  each("[data-show]", function (b) {
+    b.addEventListener("click", function () { $(b.dataset.show).hidden = false; b.disabled = true; });
+  });
+
+  /* ---------- postupné zprávy v chatu ---------- */
+  each("[data-next]", function (b) {
+    var items = Array.prototype.slice.call($(b.dataset.next).children), shown = 1;
+    items.forEach(function (x, i) { x.hidden = i > 0; });
+    b.addEventListener("click", function () {
+      if (shown < items.length) { items[shown].hidden = false; shown++; }
+      if (shown >= items.length) b.disabled = true;
+    });
+  });
+
+  /* ---------- karty s detailem ---------- */
+  each("[data-tabs]", function (g) {
+    var btns = Array.prototype.slice.call(g.querySelectorAll("[data-panel]"));
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        btns.forEach(function (x) { x.classList.remove("is-active"); $(x.dataset.panel).hidden = true; });
+        b.classList.add("is-active"); $(b.dataset.panel).hidden = false;
+      });
+    });
+    if (btns.length) btns[0].click();
+  });
+
+  /* ---------- kvízy a dilemata ---------- */
+  each("[data-quiz]", function (box) {
+    var Q = JSON.parse($(box.dataset.quiz).textContent);
+    var scoreEl = box.querySelector(".score"), textEl = box.querySelector(".clue"),
+        seg = box.querySelector(".seg"), fb = box.querySelector(".feedback");
+    var graded = Q.filter(function (q) { return q.a !== null && q.a !== undefined; }).length;
+    var i = 0, ok = 0, answered = false;
+    function score() {
+      if (Q.length === 1) { scoreEl.textContent = ""; return; }
+      scoreEl.textContent = "Otázka " + (i + 1) + " z " + Q.length + (graded ? " · správně " + ok : "");
+    }
+    function render() {
+      answered = false; var q = Q[i];
+      score(); textEl.innerHTML = q.t; fb.innerHTML = ""; seg.innerHTML = "";
+      var opts = q.o || ["Pravda", "Není pravda"];
+      var btns = opts.map(function (o, k) {
+        var b = el("button", "calc-btn", o);
+        b.addEventListener("click", function () { answer(k, btns); });
+        seg.appendChild(b); return b;
+      });
+    }
+    function answer(k, btns) {
+      if (answered) return; answered = true;
+      var q = Q[i], isG = q.a !== null && q.a !== undefined, right = isG && k === q.a;
+      if (right) ok++;
+      btns.forEach(function (b, j) { b.disabled = true; if (isG && j === q.a) b.classList.add("is-right"); });
+      if (isG && !right) btns[k].classList.add("is-wrong");
+      if (!isG) btns[k].classList.add("is-active");
+      var head = isG ? (right ? "Správně." : "Tentokrát ne.") : "";
+      var extra = q.fo ? q.fo[k] : "";
+      fb.innerHTML = (head ? "<b>" + head + "</b> " : "") + (extra ? extra + " " : "") + (q.f || "");
+      score();
+      var label = Q.length === 1 ? "Zkusit jinou možnost" : (i === Q.length - 1 ? "Výsledek" : "Další →");
+      var nx = el("button", "calc-btn", label);
+      nx.addEventListener("click", next); seg.appendChild(nx);
+    }
+    function next() {
+      if (Q.length === 1) { render(); return; }
+      if (i === Q.length - 1) {
+        textEl.innerHTML = graded ? "<b>Výsledek: " + ok + " z " + graded + ".</b>" : "<b>Hotovo.</b>";
+        fb.innerHTML = ""; seg.innerHTML = ""; scoreEl.textContent = "";
+        var again = el("button", "calc-btn", "Znovu");
+        again.addEventListener("click", function () { i = 0; ok = 0; render(); });
+        seg.appendChild(again); return;
+      }
+      i++; render();
+    }
+    render();
+  });
+
+  /* ---------- šíření: každý pošle dál ---------- */
+  each("[data-spread]", function (b) {
+    var out = $(b.dataset.spread), k = +b.dataset.k, step = 0, total = 1, fresh = 1;
+    var big = out.querySelector(".ks-big"), txt = out.querySelector("p");
+    function show() {
+      big.textContent = total.toLocaleString("cs-CZ");
+      txt.innerHTML = step === 0 ? "Fotku má zatím jen autor." :
+        "Krok " + step + ": nově ji dostalo <b>" + fresh.toLocaleString("cs-CZ") + "</b> lidí. Celkem ji vidělo <b>" + total.toLocaleString("cs-CZ") + "</b>.";
+    }
+    b.addEventListener("click", function () { step++; fresh = fresh * k; total += fresh; show(); });
+    var r = $(b.dataset.reset);
+    if (r) r.addEventListener("click", function () { step = 0; total = 1; fresh = 1; show(); });
+    show();
+  });
+
+  /* ---------- otisk (hash) ---------- */
+  function fnv1a(s) {
+    var h = 0x811c9dc5;
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+    return ("00000000" + h.toString(16)).slice(-8);
+  }
+  each("[data-hash]", function (b) {
+    b.addEventListener("click", function () {
+      var out = $(b.dataset.out), row = el("div", "compare-row");
+      row.appendChild(el("span", null, "„" + b.dataset.hash + "“"));
+      row.appendChild(el("span", null, "<code>" + fnv1a(b.dataset.hash) + "</code>"));
+      out.appendChild(row);
+    });
+  });
+
+  /* ---------- Cyberball ---------- */
+  var cb = $("cyberball");
+  if (cb) {
+    var status = $("cbStatus"), log = $("cbLog"), tA = $("cbA"), tB = $("cbB"), cbStart = $("cbStart");
+    var names = { A: "Anička", B: "Petr", T: "ty" }, dat = { A: "Aničce", B: "Petrovi" }, phase = 0, throwsToYou = 0;
+    function line(t) { log.insertBefore(el("li", null, t), log.firstChild); while (log.children.length > 6) log.removeChild(log.lastChild); }
+    function setHolder(h) {
+      var you = h === "T"; tA.disabled = !you; tB.disabled = !you;
+      status.innerHTML = you ? "<b>Míč máš ty.</b> Komu ho hodíš?" : "Míč má <b>" + names[h] + "</b>.";
+    }
+    function others(from, n) {
+      if (n === 0) { setHolder(from); return; }
+      setHolder(from);
+      setTimeout(function () {
+        var to;
+        if (phase < 3) { to = "T"; }
+        else { to = from === "A" ? "B" : "A"; }
+        line(names[from] + " hází " + (to === "T" ? "tobě" : dat[to]) + ".");
+        if (to === "T") { phase++; throwsToYou++; setHolder("T"); return; }
+        others(to, n - 1);
+      }, 900);
+    }
+    function youThrow(to) {
+      line("Házíš " + (to === "A" ? "Aničce" : "Petrovi") + ".");
+      others(to, phase < 3 ? 1 : 12);
+      if (phase >= 3) setTimeout(function () { status.innerHTML = "Míč už k tobě nepřiletí. <b>Jak se teď cítíš?</b>"; tA.disabled = tB.disabled = true; cbStart.disabled = false; cbStart.textContent = "Znovu"; }, 900 * 13);
+    }
+    tA.addEventListener("click", function () { youThrow("A"); });
+    tB.addEventListener("click", function () { youThrow("B"); });
+    cbStart.addEventListener("click", function () { cbStart.disabled = true; log.innerHTML = ""; phase = 0; others("A", 1); });
+    tA.disabled = tB.disabled = true;
+    status.textContent = "Zmáčkni Start. Hrajete tři a házíte si míč.";
+  }
+
+  goTo(0);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Vlastní MCP server: Školní diář</title>
+<link rel="stylesheet" href="../styl.css">
+<script src="../nav.js" defer></script>
+</head>
+<body class="deck">
+<div class="app">
+  <div class="stage" id="stage">
+
+    <!-- 0 titul -->
+    <section class="slide title-slide"><div class="slide-inner">
+      <div class="eyebrow">Práce s AI · 02</div>
+      <h1>Vlastní MCP server: Školní diář</h1>
+      <p class="lede">Jak dát jazykovému modelu přístup k rozvrhu, úkolům a známkám. Napíšeme server v Pythonu, který si s ním „povídá“.</p>
+      <p class="hint">Kód serveru a studijní text najdeš vedle prezentace.</p>
+    </div></section>
+
+    <!-- 1 otázka -->
+    <section class="slide pause-slide"><div class="slide-inner">
+      <div class="eyebrow">Na začátek</div>
+      <div class="qmark">?</div>
+      <h2>„Připrav mi plán, co se mám naučit přes víkend.“</h2>
+      <p class="lede">Co by AI potřebovala vědět, aby plán dával smysl?</p>
+      <p class="lede">Které úkoly máš odevzdat, kdy píšeš testy, ze kterých předmětů máš horší známky. Nic z toho chat neví.</p>
+    </div></section>
+
+    <!-- 2 problém -->
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Problém</div>
+      <h2 class="slide-title">Model nevidí tvůj svět</h2>
+      <div class="compare-grid">
+        <div class="compare-col"><div class="compare-head">Možnost 1: zkopírovat</div>
+          <div class="compare-row"><span>Postup</span><span>ručně vložit úkoly a známky do chatu</span></div>
+          <div class="compare-row"><span>Nevýhoda</span><span>pracné, příště znovu</span></div>
+          <div class="compare-row"><span>Riziko</span><span>vložíš víc, než je potřeba</span></div>
+        </div>
+        <div class="compare-col"><div class="compare-head">Možnost 2: dát mu nástroj</div>
+          <div class="compare-row"><span>Postup</span><span>model si údaje řekne sám</span></div>
+          <div class="compare-row"><span>Výhoda</span><span>vždy aktuální data</span></div>
+          <div class="compare-row"><span>Kontrola</span><span>dostane jen to, co nástroj vrátí</span></div>
+        </div>
+      </div>
+    </div></section>
+
+    <!-- 3 nástroj -->
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Pojem</div>
+      <h2 class="slide-title">Nástroj je funkce s popisem</h2>
+      <p class="lede">Model dostane seznam nástrojů: <b>název</b>, <b>popis</b> a <b>parametry</b>. Místo odpovědi pak může napsat „zavolej <code>znamky</code> s parametrem Matematika“.</p>
+      <div class="panel">
+        <span class="meta">Nejdůležitější věta hodiny</span>
+        <h3>Model jen žádá, spouští program</h3>
+        <p>Jazykový model umí jen psát text. Funkci spustí program okolo něj, říká se mu <b>agent</b>. Výsledek pošle modelu zpátky a ten pokračuje.</p>
+      </div>
+    </div></section>
+
+    <!-- 4 MCP -->
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Standard</div>
+      <h2 class="slide-title">MCP: USB pro umělou inteligenci</h2>
+      <p class="lede"><b>Model Context Protocol</b> je otevřený standard, jak nástroje a data připojit k AI aplikacím. Zveřejnila ho firma Anthropic v listopadu 2024, dnes ho podporuje řada aplikací a vývojových nástrojů.</p>
+      <ul class="summary-list">
+        <li><b>MCP server</b> nabízí nástroje: tvůj Školní diář, kalendář, databáze, soubory.</li>
+        <li><b>MCP klient</b> je součást agenta nebo aplikace, která se k serveru připojí.</li>
+        <li>Server napíšeš <b>jednou</b> a připojíš ho k jakémukoli agentovi, který MCP umí.</li>
+      </ul>
+    </div></section>
+
+    <!-- 5 schéma -->
+    <section class="slide"><div class="slide-inner wide">
+      <div class="eyebrow">Jak to do sebe zapadá</div>
+      <h2 class="slide-title">Od dotazu k souboru s daty</h2>
+      <div class="split">
+        <div class="stack">
+          <p class="lede"><b>Student</b> napíše dotaz agentovi.</p>
+          <p class="lede"><b>Agent</b> pošle dotaz a seznam nástrojů modelu. Když model o nástroj požádá, agent ho zavolá přes MCP.</p>
+          <p class="lede"><b>Server</b> přečte data a vrátí text.</p>
+        </div>
+        <pre class="code">  STUDENT
+     │  „plán na víkend“
+     ▼
+  AGENT ◄────► MODEL
+  (Python)     (Ollama)
+     │  MCP: zavolej kalendar(7)
+     ▼
+  MCP SERVER „Školní diář“
+     │
+     ▼
+  data.json</pre>
+      </div>
+    </div></section>
+
+    <!-- 6 co server nabízí -->
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Co server nabízí</div>
+      <h2 class="slide-title">Tři druhy věcí</h2>
+      <ul class="summary-list">
+        <li><b>Nástroje (tools)</b>: funkce, které model volá. <code>znamky()</code>, <code>kalendar()</code>. Dnes hlavně tyhle.</li>
+        <li><b>Zdroje (resources)</b>: data ke čtení, třeba celý rozvrh jako dokument.</li>
+        <li><b>Šablony promptů (prompts)</b>: připravená zadání, která si uživatel vybere, třeba „Plán na víkend“.</li>
+      </ul>
+    </div></section>
+
+    <!-- 7 kód -->
+    <section class="slide"><div class="slide-inner wide">
+      <div class="eyebrow">Kód</div>
+      <h2 class="slide-title">Celý server v jedné obrazovce</h2>
+      <pre class="code">from mcp.server import MCPServer
+
+mcp = MCPServer("Školní diář")
+
+@mcp.tool()
+def znamky(predmet: str = "") -> str:
+    """Vrátí známky (1 nejlepší, 5 nejhorší) a vážený průměr."""
+    ...   # přečte data.json a sestaví text
+
+if __name__ == "__main__":
+    mcp.run()</pre>
+      <p class="lede">Dekorátor <code>@mcp.tool()</code> udělá z obyčejné funkce nástroj. <b>Název</b> je jméno funkce, <b>popis</b> je dokumentační řetězec, <b>parametry</b> se vezmou z hlavičky.</p>
+    </div></section>
+
+    <!-- 8 simulace -->
+    <section class="slide"><div class="slide-inner wide">
+      <div class="eyebrow">Krok za krokem</div>
+      <h2 class="slide-title">Co se děje uvnitř agenta</h2>
+      <p class="score" id="simScore"></p>
+      <div class="panel" id="simPanel"></div>
+      <pre class="code" id="simCode"></pre>
+      <div class="seg">
+        <button class="calc-btn" id="simPrev">← Krok zpět</button>
+        <button class="calc-btn" id="simNext">Další krok →</button>
+      </div>
+    </div></section>
+
+    <!-- 9 popis je prompt -->
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Navázání na správný prompt</div>
+      <h2 class="slide-title">Popis nástroje je prompt</h2>
+      <p class="lede">Model se podle popisu rozhoduje, <b>jestli</b> a <b>jak</b> nástroj použít.</p>
+      <div class="compare-grid">
+        <div class="compare-col"><div class="compare-head">Špatný popis</div>
+          <div class="compare-row"><span>Název</span><span><code>data(x)</code></span></div>
+          <div class="compare-row"><span>Popis</span><span>„Vrátí data.“</span></div>
+          <div class="compare-row"><span>Model</span><span>neví, kdy ho volat ani co je x</span></div>
+        </div>
+        <div class="compare-col"><div class="compare-head">Dobrý popis</div>
+          <div class="compare-row"><span>Název</span><span><code>kalendar(dni)</code></span></div>
+          <div class="compare-row"><span>Popis</span><span>„Vrátí písemky, testy a akce v příštích N dnech.“</span></div>
+          <div class="compare-row"><span>Model</span><span>ví, kdy a s jakým číslem</span></div>
+        </div>
+      </div>
+    </div></section>
+
+    <!-- 10 bezpečnost -->
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Bezpečnost</div>
+      <h2 class="slide-title">Server smí jen to, co mu dovolíš</h2>
+      <ul class="summary-list">
+        <li><b>Čtecí a zapisovací nástroje.</b> <code>znamky()</code> jen čte, <code>splnit_ukol()</code> mění data. Zápis má agent potvrdit u uživatele.</li>
+        <li><b>Model se může splést.</b> Zavolá špatný nástroj nebo vymyslí parametr. Server musí vstup zkontrolovat.</li>
+        <li><b>Cizí server může lhát.</b> Do popisu nástroje lze schovat pokyn pro model. Připojuj jen servery, kterým věříš.</li>
+        <li><b>Hesla nepatří do kódu.</b> Ani do popisů nástrojů.</li>
+      </ul>
+    </div></section>
+
+    <!-- 11 proč ne EduPage -->
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Proč vymyšlená data</div>
+      <h2 class="slide-title">Proč nepřipojíme skutečnou EduPage</h2>
+      <div class="panel">
+        <span class="meta">Osobní údaje</span>
+        <h3>Známky jsou citlivá data</h3>
+        <p>Napojení na školní systém by znamenalo vložit přihlašovací údaje do programu a posílat známky modelu. To si má rozhodnout škola, ne my v hodině. Proto <b>vlastní Školní diář</b> s vymyšlenou studentkou. Princip je úplně stejný.</p>
+      </div>
+    </div></section>
+
+    <!-- 12 aktivita -->
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Aktivita</div>
+      <h2 class="slide-title">Rozšiř Školní diář</h2>
+      <ol class="summary-list">
+        <li><b>Spusť</b> server v MCP Inspectoru: <code>mcp dev server.py</code>. Zavolej ručně <code>znamky</code> a <code>kalendar</code>.</li>
+        <li><b>Přidej</b> do <code>data.json</code> jídelníček a napiš nástroj <code>jidelnicek(den)</code>.</li>
+        <li><b>Napiš</b> k němu dobrý popis a vyzkoušej ho v Inspectoru.</li>
+        <li><b>Zeptej se agenta</b>: „Co je v úterý k obědu a co mám ten den za hodiny?“</li>
+        <li><b>Navíc</b>: nástroj <code>pridat_ukol(predmet, zadani, za_dni)</code>.</li>
+      </ol>
+    </div></section>
+
+    <!-- 13 kvíz -->
+    <section class="slide"><div class="slide-inner">
+      <div class="eyebrow">Zkouška</div>
+      <h2 class="slide-title">Pravda, nebo ne?</h2>
+      <p class="score" id="qzScore"></p>
+      <div class="clue" id="qzText"></div>
+      <div class="seg">
+        <button class="calc-btn" data-a="1">Pravda</button>
+        <button class="calc-btn" data-a="0">Není pravda</button>
+        <button class="calc-btn" id="qzNext" hidden>Další →</button>
+      </div>
+      <div class="feedback" id="qzFb"></div>
+    </div></section>
+
+    <!-- 14 shrnutí -->
+    <section class="slide summary-slide"><div class="slide-inner">
+      <div class="eyebrow">Shrnutí</div>
+      <h2 class="slide-title">Co si odneseš</h2>
+      <ul class="summary-list">
+        <li><b>Nástroj</b> je funkce s názvem, popisem a parametry. Model o něj jen žádá, spouští ho agent.</li>
+        <li><b>MCP</b> je standard, jak nástroje připojit k libovolnému agentovi. Server a klient.</li>
+        <li>V Pythonu stačí <code>MCPServer</code> a dekorátor <code>@mcp.tool()</code>.</li>
+        <li>Popis nástroje je prompt: čím přesnější, tím lépe ho model použije.</li>
+        <li>Zapisovací nástroje potvrzuj, cizím serverům nevěř naslepo, hesla do kódu nedávej.</li>
+      </ul>
+    </div></section>
+
+    <!-- 15 zdroje -->
+    <section class="slide summary-slide"><div class="slide-inner wide">
+      <div class="eyebrow">Zdroje</div>
+      <h2 class="slide-title">Odkud informace jsou</h2>
+      <div class="src-cols">
+        <div class="src-group"><h3>Protokol a knihovna</h3><ul class="src-list">
+          <li>modelcontextprotocol.io: specifikace a úvod do MCP</li>
+          <li>py.sdk.modelcontextprotocol.io: MCP Python SDK, verze 2</li>
+        </ul></div>
+        <div class="src-group"><h3>Lokální model</h3><ul class="src-list">
+          <li>docs.ollama.com: Tool calling (volání nástrojů z Pythonu)</li>
+          <li>ollama.com: modely s podporou nástrojů (např. Qwen 3)</li>
+        </ul></div>
+      </div>
+    </div></section>
+
+  </div>
+
+  <div class="navbar">
+    <a class="nav-btn home-btn" href="../index.html" aria-label="Všechny materiály" title="Všechny materiály"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a>
+    <button class="nav-btn" id="prevBtn" aria-label="Předchozí">← Zpět</button>
+    <div class="dots" id="dots"></div>
+    <span class="counter" id="counter">1 / 1</span>
+    <button class="nav-btn" id="nextBtn" aria-label="Další">Další →</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+
+  /* ---------- navigace ---------- */
+  var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+  var total = slides.length, current = 0;
+  var dotsEl = $("dots"), counterEl = $("counter"), prevBtn = $("prevBtn"), nextBtn = $("nextBtn");
+  slides.forEach(function (s, i) {
+    s.hidden = i !== 0;
+    var d = el("button", "dot"); d.setAttribute("aria-label", "Snímek " + (i + 1));
+    d.addEventListener("click", function () { goTo(i); });
+    dotsEl.appendChild(d);
+  });
+  var dotEls = Array.prototype.slice.call(dotsEl.children);
+  function goTo(i) {
+    if (i < 0 || i >= total) return;
+    slides[current].hidden = true; current = i; slides[current].hidden = false;
+    dotEls.forEach(function (d, idx) { d.classList.toggle("is-active", idx === current); });
+    counterEl.textContent = (current + 1) + " / " + total;
+    prevBtn.disabled = current === 0; nextBtn.disabled = current === total - 1;
+  }
+  prevBtn.addEventListener("click", function () { goTo(current - 1); });
+  nextBtn.addEventListener("click", function () { goTo(current + 1); });
+  document.addEventListener("keydown", function (e) {
+    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+    if (e.key === "ArrowRight") goTo(current + 1);
+    if (e.key === "ArrowLeft") goTo(current - 1);
+  });
+
+  /* ---------- 8: simulace agenta ---------- */
+  var SIM = [
+    { who: "Student → agent", h: "Dotaz", p: "Studentka napíše dotaz. Agent ho pošle modelu spolu se seznamem šesti nástrojů Školního diáře.",
+      c: "dotaz:    Připrav mi plán, co se mám naučit přes víkend.\nnástroje: dnes, rozvrh, domaci_ukoly, kalendar, znamky, splnit_ukol" },
+    { who: "Model → agent", h: "Model neodpovídá, ale žádá", p: "Model ví, že bez údajů plán neudělá. Vrátí žádost o tři nástroje najednou. Sám je spustit neumí.",
+      c: "tool_calls:\n  dnes()\n  domaci_ukoly()\n  kalendar(dni=7)" },
+    { who: "Agent → MCP server", h: "Agent volá server", p: "Agent pošle přes MCP tři požadavky. Server přečte data.json a vrátí obyčejný text.",
+      c: "dnes         → Dnes je sobota 28. 11.\ndomaci_ukoly → [1] Matematika: sbírka str. 42 (pondělí)\n               [4] Fyzika: protokol hustota (pondělí)\n               [2] Český jazyk: čtenářský deník (čtvrtek)\nkalendar     → úterý: písemka Matematika – kvadratické rovnice\n               středa: test Angličtina – Unit 4\n               čtvrtek: zkoušení Dějepis – husitství" },
+    { who: "Model → agent", h: "Model chce vědět víc", p: "Vidí písemku z matematiky. Než rozhodne, kolik času jí dát, zeptá se na známky.",
+      c: "tool_calls:\n  znamky(predmet=\"Matematika\")" },
+    { who: "Agent → MCP server", h: "Další volání", p: "Server spočítá vážený průměr a vrátí ho.",
+      c: "znamky → Matematika: průměr 3.00\n         3 (Lineární rovnice), 4 (Rozklad mnohočlenů), 2 (DÚ)" },
+    { who: "Model → student", h: "Hotová odpověď", p: "Model už o nic nežádá, napíše plán. Agent smyčku ukončí. Všechny údaje pocházejí z nástrojů, ne z hádání.",
+      c: "Sobota: úkol z matematiky + protokol z fyziky (odevzdání v pondělí).\nNeděle: kvadratické rovnice na úterní písemku (průměr 3,00,\n        dej jim nejvíc času), 20 minut slovíčka Unit 4.\nPondělí večer: husitství na čtvrteční zkoušení, začít deník." }
+  ];
+  var sI = 0;
+  function simRender() {
+    var s = SIM[sI];
+    $("simScore").textContent = "Krok " + (sI + 1) + " z " + SIM.length + " · " + s.who;
+    $("simPanel").innerHTML = "<span class=\"meta\">" + s.who + "</span><h3>" + s.h + "</h3><p>" + s.p + "</p>";
+    $("simCode").textContent = s.c;
+    $("simPrev").disabled = sI === 0;
+    $("simNext").textContent = sI === SIM.length - 1 ? "Znovu od začátku" : "Další krok →";
+  }
+  $("simNext").addEventListener("click", function () { sI = sI === SIM.length - 1 ? 0 : sI + 1; simRender(); });
+  $("simPrev").addEventListener("click", function () { if (sI > 0) { sI--; simRender(); } });
+  simRender();
+
+  /* ---------- 13: kvíz ---------- */
+  var Q = [
+    { t: "Když model zavolá nástroj, spustí funkci sám uvnitř sebe.", a: 0, f: "Model jen napíše žádost. Funkci spustí agent a výsledek modelu pošle zpátky." },
+    { t: "Jeden MCP server lze připojit k různým agentům a aplikacím.", a: 1, f: "Právě k tomu standard slouží: server napíšeš jednou a připojí se ke každému klientovi, který MCP umí." },
+    { t: "Na popisu nástroje nezáleží, model si ho stejně vyzkouší.", a: 0, f: "Model se podle popisu rozhoduje, jestli a jak nástroj použít. Popis je prompt." },
+    { t: "Ve stdio serveru je lepší ladit přes print().", a: 0, f: "Server komunikuje přes standardní výstup. Text z print() by komunikaci rozbil. Ladicí výpisy patří do sys.stderr." }
+  ];
+  var qI = 0, qOk = 0, qAns = false;
+  var ansBtns = Array.prototype.slice.call(document.querySelectorAll("[data-a]"));
+  function qRender() {
+    qAns = false;
+    $("qzScore").textContent = "Tvrzení " + (qI + 1) + " z " + Q.length + " · správně " + qOk;
+    $("qzText").textContent = Q[qI].t;
+    $("qzFb").innerHTML = "";
+    $("qzNext").hidden = true;
+    ansBtns.forEach(function (b) { b.hidden = false; b.disabled = false; b.classList.remove("is-right", "is-wrong"); });
+  }
+  ansBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      if (qAns) return;
+      qAns = true;
+      var q = Q[qI], ok = +b.dataset.a === q.a;
+      if (ok) qOk++;
+      ansBtns.forEach(function (x) { if (+x.dataset.a === q.a) x.classList.add("is-right"); x.disabled = true; });
+      if (!ok) b.classList.add("is-wrong");
+      $("qzScore").textContent = "Tvrzení " + (qI + 1) + " z " + Q.length + " · správně " + qOk;
+      $("qzFb").innerHTML = "<b>" + (ok ? "Správně." : "Tentokrát ne.") + "</b> " + q.f;
+      $("qzNext").hidden = false;
+      $("qzNext").textContent = qI === Q.length - 1 ? "Výsledek" : "Další →";
+    });
+  });
+  $("qzNext").addEventListener("click", function () {
+    if (qI === Q.length - 1) {
+      $("qzText").innerHTML = "<b>Výsledek: " + qOk + " z " + Q.length + ".</b>";
+      $("qzFb").innerHTML = qOk === Q.length ? "Výborně." : "Projdi si ještě snímek se simulací agenta.";
+      ansBtns.forEach(function (b) { b.hidden = true; });
+      $("qzNext").textContent = "Znovu";
+      qI = -1; qOk = 0;
+      return;
+    }
+    qI++; qRender();
+  });
+  qRender();
+
+  goTo(0);
+})();
+</script>
+</body>
+</html>
