@@ -9,7 +9,7 @@ Rasterization is the step in between: deciding WHICH pixels to colour.
 You will write it yourself - a line, a filled circle and then a whole
 small scene, like a browser drawing an SVG file.
 
-Your work: draw_line_naive, draw_line_dda, fill_circle, render_scene.
+Your work: draw_line_basic, draw_line_dda, fill_circle, render_scene.
 Already done, for those interested: draw_line_bresenham (a faster line
 using whole numbers only) and fill_circle_aa (circle with a smooth edge).
 
@@ -20,7 +20,7 @@ No photo is needed. The program opens a window with a tiny canvas
 (48 x 32 pixels) shown magnified, so that every pixel is a visible square.
 Buttons at the top draw test patterns with your functions:
 
-    Naive / DDA / Bresenham   a "fan" of 16 lines in all directions
+    Basic / DDA / Bresenham   a "fan" of 16 lines in all directions
     Scene                     a small picture described like an SVG file
     Circles / AA circles      filled circles, without / with smoothing
 
@@ -127,8 +127,8 @@ def clamp(value):
 # Your work starts here
 # ---------------------------------------------------------------------------
 
-def draw_line_naive(img, x0, y0, x1, y1, color=INK):
-    """1) Naive line using the equation y = k*x + q.
+def draw_line_basic(img, x0, y0, x1, y1, color=INK):
+    """1) Basic line using the equation y = k*x + q.
 
     k = (y1 - y0) / (x1 - x0)     slope
     q = y0 - k * x0               where the line crosses x = 0
@@ -136,7 +136,7 @@ def draw_line_naive(img, x0, y0, x1, y1, color=INK):
     Then look closely at the result - it is NOT correct for every line.
     """
     # TODO
-    raise NotImplementedError("Implement draw_line_naive()")
+    raise NotImplementedError("Implement draw_line_basic()")
 
 
 def draw_line_dda(img, x0, y0, x1, y1, color=INK):
@@ -337,7 +337,7 @@ def pattern_circles(circle_function):
 
 
 PATTERNS = [
-    ("Naive", lambda: pattern_fan(draw_line_naive)),
+    ("Basic", lambda: pattern_fan(draw_line_basic)),
     ("DDA", lambda: pattern_fan(draw_line_dda)),
     ("Bresenham", lambda: pattern_fan(draw_line_bresenham)),
     ("Scene", lambda: pattern_scene),

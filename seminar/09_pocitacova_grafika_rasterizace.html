@@ -12,7 +12,7 @@
 <div class="wrap">
 <aside class="toc" aria-label="Obsah">
   <details open><summary>Obsah</summary><h2>Úkoly</h2>
-  <ol><li><a href="#uvod">Co je rasterizace</a></li><li><a href="#priprava">Příprava</a></li><li class="grp">Úsečka</li><li><a href="#u1">1 · Spusť a prozkoumej kostru</a></li><li><a href="#u2">2 · Naivní úsečka</a></li><li><a href="#u3">3 · Úsečka do všech směrů</a></li><li class="grp">Od vektoru k obrázku</li><li><a href="#u4">4 · Vyplněný kruh</a></li><li><a href="#u5">5 · Mini prohlížeč SVG</a></li><li class="grp">Pro zájemce</li><li><a href="#z1">Bresenhamův algoritmus</a></li><li><a href="#z2">Vyhlazování hran</a></li><li><a href="#maturita">K maturitě</a></li></ol></details>
+  <ol><li><a href="#uvod">Co je rasterizace</a></li><li><a href="#priprava">Příprava</a></li><li class="grp">Úsečka</li><li><a href="#u1">1 · Spusť a prozkoumej kostru</a></li><li><a href="#u2">2 · Úsečka podle rovnice přímky</a></li><li><a href="#u3">3 · Úsečka do všech směrů</a></li><li class="grp">Od vektoru k obrázku</li><li><a href="#u4">4 · Vyplněný kruh</a></li><li><a href="#u5">5 · Mini prohlížeč SVG</a></li><li class="grp">Pro zájemce</li><li><a href="#z1">Bresenhamův algoritmus</a></li><li><a href="#z2">Vyhlazování hran</a></li><li><a href="#maturita">K maturitě</a></li></ol></details>
 </aside>
 <main>
 <header class="hero">
@@ -45,21 +45,21 @@
 <p>Okno ukazuje plátno o velikosti jen <strong>48 × 32 pixelů</strong>, ale zvětšené, takže každý pixel je vidět jako čtvereček v mřížce. Tenká <strong>růžová čára</strong> je přesný vektorový tvar, tedy to, co se snažíš nakreslit. Tvé pixely by ji měly co nejlépe kopírovat.</p>
 <table>
   <tr><th>Tlačítko</th><th>Co nakreslí</th></tr>
-  <tr><td><em>Naive</em>, <em>DDA</em>, <em>Bresenham</em></td><td>„vějíř“ 16 úseček ze středu do všech směrů; první dvě kreslí tvoje funkce, Bresenham je hotový</td></tr>
+  <tr><td><em>Basic</em>, <em>DDA</em>, <em>Bresenham</em></td><td>„vějíř“ 16 úseček ze středu do všech směrů; první dvě kreslí tvoje funkce, Bresenham je hotový</td></tr>
   <tr><td><em>Scene</em></td><td>malý obrázek (domek, strom, slunce) popsaný stejně jako soubor SVG</td></tr>
   <tr><td><em>Circles</em>, <em>AA circles</em></td><td>tři vyplněné kruhy: tvou funkcí a hotovou funkcí s vyhlazením</td></tr>
   <tr><td><em>Resolution −</em> / <em>+</em></td><td>totéž na plátně 1× až 4× větším (48 × 32 až 192 × 128 px)</td></tr>
   <tr><td><em>Grid</em>, <em>Ideal</em></td><td>zapne a vypne mřížku a růžový přesný tvar</td></tr>
   <tr><td><em>Save</em></td><td>uloží aktuální pohled do složky <code>output</code></td></tr>
 </table>
-<div class="note tip"><b class="lbl">Pravidlo</b><p>Píšeš čtyři funkce: <code>draw_line_naive</code>, <code>draw_line_dda</code>, <code>fill_circle</code> a <code>render_scene</code>. Pixely měníš <strong>jen</strong> funkcí <code>put_pixel(img, x, y, color)</code>. Nepoužívej <code>ImageDraw</code> ani jiné hotové kreslicí funkce. Program je sám používá jen na mřížku a růžový přesný tvar.</p></div>
+<div class="note tip"><b class="lbl">Pravidlo</b><p>Píšeš čtyři funkce: <code>draw_line_basic</code>, <code>draw_line_dda</code>, <code>fill_circle</code> a <code>render_scene</code>. Pixely měníš <strong>jen</strong> funkcí <code>put_pixel(img, x, y, color)</code>. Nepoužívej <code>ImageDraw</code> ani jiné hotové kreslicí funkce. Program je sám používá jen na mřížku a růžový přesný tvar.</p></div>
 <div class="note warn"><b class="lbl">Souřadnice</b><p>Osa x roste doprava, osa <strong>y roste dolů</strong>, stejně jako v SVG a na každé obrazovce. Pixel (0, 0) je levý horní roh.</p></div>
 </section>
 
 <p class="part">Úsečka</p>
 <section id="u1" class="task">
 <div class="task-head"><h2><span class="num">1</span> Spusť a prozkoumej kostru</h2><span class="time">5 min</span></div>
-<p>Klikni na <em>Naive</em>. Ve stavovém řádku dole se objeví, že funkce ještě není hotová. Pak si v souboru přečti pomocné funkce <code>put_pixel</code> a <code>to_pixel</code> a odpověz:</p>
+<p>Klikni na <em>Basic</em>. Ve stavovém řádku dole se objeví, že funkce ještě není hotová. Pak si v souboru přečti pomocné funkce <code>put_pixel</code> a <code>to_pixel</code> a odpověz:</p>
 <ul>
   <li>Proč <code>put_pixel</code> odmítne souřadnice <code>(3.7, 2)</code>?</li>
   <li>Co udělá <code>put_pixel</code> s pixelem mimo plátno, třeba <code>(100, 5)</code>?</li>
@@ -69,13 +69,13 @@
 <details class="hint"><summary>Nápověda</summary><div><p>Pixel je políčko v mřížce, ne bod v rovině. Má celé číslo řádku a sloupce. Pro velikost použij vzorec z minulého cvičení: šířka × výška × 3 bajty.</p></div></details>
 <details class="sol"><summary>Řešení</summary><div><p>Pixel s číslem sloupce 3,7 neexistuje. Rozhodnout, jestli z 3,7 bude pixel 3, nebo 4, je přesně ta práce, kterou rasterizace dělá, a <code>put_pixel</code> ji za tebe dělat nebude.</p><p>Pixely mimo plátno <code>put_pixel</code> tiše přeskočí. Tvary tedy mohou z plátna přečnívat a program nespadne. Tomu se říká <em>ořezání</em> (clipping).</p><p>Plátno má 48 × 32 = 1 536 pixelů, nekomprimovaně 1 536 × 3 = 4 608 bajtů.</p><p><code>to_pixel(2.5)</code> vrátí 3, ale <code>round(2.5)</code> vrátí 2. Python zaokrouhluje přesné půlky k sudému číslu („bankéřské zaokrouhlování“), takže 3,5 dá 4, ale 2,5 dá 2. U čar by to dělalo nepravidelné schůdky, proto v celém cvičení používej <code>to_pixel</code>.</p></div></details>
 </section><section id="u2" class="task">
-<div class="task-head"><h2><span class="num">2</span> Naivní úsečka</h2><span class="time">8 min</span></div>
-<p>Doplň funkci <code>draw_line_naive(img, x0, y0, x1, y1, color)</code> přes rovnici přímky ze základní školy:</p>
+<div class="task-head"><h2><span class="num">2</span> Úsečka podle rovnice přímky</h2><span class="time">8 min</span></div>
+<p>Doplň funkci <code>draw_line_basic(img, x0, y0, x1, y1, color)</code> přes rovnici přímky ze základní školy:</p>
 <p><code>y = k · x + q</code>, kde směrnice <code>k = (y1 − y0) / (x1 − x0)</code> a posun <code>q = y0 − k · x0</code>.</p>
-<p>Pro každé celé <code>x</code> od <code>x0</code> do <code>x1</code> spočítej <code>y</code>, zaokrouhli ho funkcí <code>to_pixel</code> a obarvi pixel. Pak klikni na <em>Naive</em>.</p>
+<p>Pro každé celé <code>x</code> od <code>x0</code> do <code>x1</code> spočítej <code>y</code>, zaokrouhli ho funkcí <code>to_pixel</code> a obarvi pixel. Pak klikni na <em>Basic</em>.</p>
 <p><strong>Co máš vidět:</strong> vějíř nebude celý. Najdi <strong>tři různé chyby</strong> a u každé vysvětli, proč nastala. Jedna z nich je vidět jen ve stavovém řádku.</p>
 <details class="hint"><summary>Nápověda</summary><div><p>Cyklus je <code>for x in range(x0, x1 + 1)</code>. Plus jedna proto, že <code>range</code> poslední hodnotu nezahrnuje, a koncový bod chceme nakreslit. Při hledání chyb si všimni: kolik pixelů dostane strmá čára? Co udělá <code>range(24, 5)</code>? Čemu se rovná <code>x1 − x0</code> u svislé čáry?</p></div></details>
-<details class="sol"><summary>Řešení</summary><div><pre><code class="language-python">def draw_line_naive(img, x0, y0, x1, y1, color=INK):
+<details class="sol"><summary>Řešení</summary><div><pre><code class="language-python">def draw_line_basic(img, x0, y0, x1, y1, color=INK):
     k = (y1 - y0) / (x1 - x0)
     q = y0 - k * x0
     for x in range(x0, x1 + 1):
@@ -109,7 +109,7 @@
         x = x0 + i * dx / steps
         y = y0 + i * dy / steps
         put_pixel(img, to_pixel(x), to_pixel(y), color)</code></pre>
-<p>Po delší ose se posouváme vždy přesně o 1 pixel, po kratší o méně než 1. Díky tomu nevzniknou díry. Doleva i nahoru to funguje samo, protože <code>dx</code> a <code>dy</code> mohou být záporné, a svislá čára už nedělí nulou.</p><p>Čára má vždy přesně <code>steps + 1</code> pixelů. Proto <code>put_pixel</code> běží víckrát než u naivní verze, i když čáry nejsou o nic delší: naivní verze je kreslila neúplně.</p><p>Takhle zhruba kreslí čáru každý program. Ve skutečnosti se používá rychlejší varianta, která místo desetinných čísel počítá jen s celými. Najdeš ji níž v části <a href="#z1">Pro zájemce</a>.</p></div></details>
+<p>Po delší ose se posouváme vždy přesně o 1 pixel, po kratší o méně než 1. Díky tomu nevzniknou díry. Doleva i nahoru to funguje samo, protože <code>dx</code> a <code>dy</code> mohou být záporné, a svislá čára už nedělí nulou.</p><p>Čára má vždy přesně <code>steps + 1</code> pixelů. Proto <code>put_pixel</code> běží víckrát než v úkolu 2, i když čáry nejsou o nic delší: verze z úkolu 2 je kreslila neúplně.</p><p>Takhle zhruba kreslí čáru každý program. Ve skutečnosti se používá rychlejší varianta, která místo desetinných čísel počítá jen s celými. Najdeš ji níž v části <a href="#z1">Pro zájemce</a>.</p></div></details>
 </section>
 
 <p class="part">Od vektoru k obrázku</p>
@@ -197,7 +197,7 @@
   <li>Co dělá prohlížeč, když zobrazuje SVG: načte popis tvarů, přepočítá souřadnice na pixely, rasterizuje s vyhlazením, složí s okolím. Při zvětšení proběhne rasterizace znovu.</li>
   <li>Proč vektor při zvětšení neztrácí kvalitu a rastr ano.</li>
   <li>Co je aliasing (schůdky) a jak funguje antialiasing.</li>
-  <li>Proč naivní kreslení přes <code>y = kx + q</code> nestačí a jak to řeší krokování po delší ose.</li>
+  <li>Proč kreslení přes <code>y = kx + q</code> nestačí a jak to řeší krokování po delší ose.</li>
 </ul>
 </div>
 </section>
