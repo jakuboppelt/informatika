@@ -20,6 +20,15 @@
   <h1 id="titul">Materiály k Informatice <span class="t">&lt;/&gt;</span></h1>
   <p class="tagline">Všechno je nakonec jen hromada bitů.</p>
 </header>
+<div class="search" role="search">
+  <label class="search-box">
+    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    <span class="sr">Hledat v materiálech</span>
+    <input type="search" id="hledat" placeholder="Hledat v materiálech…" autocomplete="off" spellcheck="false">
+    <kbd aria-hidden="true">/</kbd>
+  </label>
+</div>
+<section id="vysledky" class="search-results" aria-live="polite" hidden></section>
 <p class="fold-all"><button type="button" id="foldAll">Rozbalit vše</button></p>
 
 <details class="block" id="informace">
@@ -403,5 +412,6 @@
   window.addEventListener("hashchange", function () { skoc(decodeURIComponent(location.hash.slice(1))); });
 })();
 </script>
+<script src="search.js" defer></script>
 </body>
 </html>
