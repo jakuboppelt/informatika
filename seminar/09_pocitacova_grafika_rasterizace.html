@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rasterizace – cvičení</title>
+<link rel="stylesheet" href="../styl.css">
+<script src="../nav.js" defer></script>
+</head>
+<body class="doc">
+<a class="home-fab" href="../index.html" aria-label="Všechny materiály" title="Všechny materiály"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a>
+<div class="wrap">
+<aside class="toc" aria-label="Obsah">
+  <details open><summary>Obsah</summary><h2>Úkoly</h2>
+  <ol><li><a href="#uvod">Co je rasterizace</a></li><li><a href="#priprava">Příprava</a></li><li class="grp">Úsečka</li><li><a href="#u1">1 · Spusť a prozkoumej kostru</a></li><li><a href="#u2">2 · Naivní úsečka</a></li><li><a href="#u3">3 · Úsečka do všech směrů</a></li><li class="grp">Od vektoru k obrázku</li><li><a href="#u4">4 · Vyplněný kruh</a></li><li><a href="#u5">5 · Mini prohlížeč SVG</a></li><li class="grp">Pro zájemce</li><li><a href="#z1">Bresenhamův algoritmus</a></li><li><a href="#z2">Vyhlazování hran</a></li><li><a href="#maturita">K maturitě</a></li></ol></details>
+</aside>
+<main>
+<header class="hero">
+  <p class="back"><a href="../index.html">← Všechny materiály</a></p>
+  <p class="eyebrow">Informatika · Seminář · Maturitní otázka 9 · Cvičení</p>
+  <h1>Cvičení: rasterizace – jak se z vektoru stanou pixely</h1>
+  <p class="lead">Vektorový obrázek je jen popis: „úsečka z A do B“, „kruh se středem S a poloměrem r“. Monitor ale umí jen rozsvítit pixely. Napíšeš si sám krok, který mezi tím stojí, a uvidíš, co dělá prohlížeč pokaždé, když zobrazí SVG. Stačí ti rovnice přímky a Pythagorova věta.</p>
+  <div class="facts">
+    <div><span class="k">Úkolů</span><span class="v">5, od nejlehčího, plus čtení pro zájemce</span></div>
+    <div><span class="k">Čas</span><span class="v">zhruba 45 minut</span></div>
+    <div><span class="k">Potřebuješ</span><span class="v">Python 3 a Pillow, fotku ne</span></div>
+    <div><span class="k">Když se zasekneš</span><span class="v">nejdřív Nápověda, až potom Řešení</span></div>
+  </div>
+</header>
+
+<section id="uvod">
+<h2>Co je rasterizace</h2>
+<p>Vektorová grafika ukládá <strong>tvary</strong> jako matematický popis, rastrová grafika ukládá <strong>mřížku pixelů</strong>. Obrazovka i tiskárna pracují s pixely (body), takže každý vektorový obrázek se musí před zobrazením převést na rastr. Tomuto převodu se říká <strong>rasterizace</strong>: pro každý tvar rozhodnout, které pixely obarvit.</p>
+<p>Úsečka v matematice nemá žádnou tloušťku a prochází mezi pixely, jak se jí zachce. Pixel je buď obarvený, nebo ne. Rasterizace je proto vždy <em>přibližná</em> a ty schůdky, které na šikmé čáře uvidíš, jsou její nevyhnutelný důsledek. Říká se jim <strong>aliasing</strong>.</p>
+<p>Kdykoli zvětšíš SVG v prohlížeči, rasterizuje se znovu, pro nové rozlišení. Proto vektor při zvětšení neztrácí ostrost. Rastr (PNG, JPEG) má pixely pevně dané a při zvětšení se jen roztahují.</p>
+</section>
+
+<section id="priprava">
+<h2>Příprava</h2>
+<ol>
+  <li>Stáhni si kostru programu: <a href="09_raster.py" download="raster.py"><strong>raster.py</strong></a>. Ulož ji do prázdné složky.</li>
+  <li>Pillow máš nainstalovaný z minulého cvičení. Pokud ne: <code>pip install pillow</code>, případně <code>python -m pip install pillow</code>.</li>
+  <li>Spusť program: <code>python raster.py</code>. Fotku tentokrát nepotřebuješ, kreslíš na prázdné plátno.</li>
+</ol>
+<p>Okno ukazuje plátno o velikosti jen <strong>48 × 32 pixelů</strong>, ale zvětšené, takže každý pixel je vidět jako čtvereček v mřížce. Tenká <strong>růžová čára</strong> je přesný vektorový tvar, tedy to, co se snažíš nakreslit. Tvé pixely by ji měly co nejlépe kopírovat.</p>
+<table>
+  <tr><th>Tlačítko</th><th>Co nakreslí</th></tr>
+  <tr><td><em>Naive</em>, <em>DDA</em>, <em>Bresenham</em></td><td>„vějíř“ 16 úseček ze středu do všech směrů; první dvě kreslí tvoje funkce, Bresenham je hotový</td></tr>
+  <tr><td><em>Scene</em></td><td>malý obrázek (domek, strom, slunce) popsaný stejně jako soubor SVG</td></tr>
+  <tr><td><em>Circles</em>, <em>AA circles</em></td><td>tři vyplněné kruhy: tvou funkcí a hotovou funkcí s vyhlazením</td></tr>
+  <tr><td><em>Resolution −</em> / <em>+</em></td><td>totéž na plátně 1× až 4× větším (48 × 32 až 192 × 128 px)</td></tr>
+  <tr><td><em>Grid</em>, <em>Ideal</em></td><td>zapne a vypne mřížku a růžový přesný tvar</td></tr>
+  <tr><td><em>Save</em></td><td>uloží aktuální pohled do složky <code>output</code></td></tr>
+</table>
+<div class="note tip"><b class="lbl">Pravidlo</b><p>Píšeš čtyři funkce: <code>draw_line_naive</code>, <code>draw_line_dda</code>, <code>fill_circle</code> a <code>render_scene</code>. Pixely měníš <strong>jen</strong> funkcí <code>put_pixel(img, x, y, color)</code>. Nepoužívej <code>ImageDraw</code> ani jiné hotové kreslicí funkce. Program je sám používá jen na mřížku a růžový přesný tvar.</p></div>
+<div class="note warn"><b class="lbl">Souřadnice</b><p>Osa x roste doprava, osa <strong>y roste dolů</strong>, stejně jako v SVG a na každé obrazovce. Pixel (0, 0) je levý horní roh.</p></div>
+</section>
+
+<p class="part">Úsečka</p>
+<section id="u1" class="task">
+<div class="task-head"><h2><span class="num">1</span> Spusť a prozkoumej kostru</h2><span class="time">5 min</span></div>
+<p>Klikni na <em>Naive</em>. Ve stavovém řádku dole se objeví, že funkce ještě není hotová. Pak si v souboru přečti pomocné funkce <code>put_pixel</code> a <code>to_pixel</code> a odpověz:</p>
+<ul>
+  <li>Proč <code>put_pixel</code> odmítne souřadnice <code>(3.7, 2)</code>?</li>
+  <li>Co udělá <code>put_pixel</code> s pixelem mimo plátno, třeba <code>(100, 5)</code>?</li>
+  <li>Kolik pixelů má plátno a kolik bajtů by zabralo nekomprimovaně (24 bitů na pixel)?</li>
+  <li>Co vrátí <code>to_pixel(2.5)</code> a co vestavěné <code>round(2.5)</code>? Vyzkoušej v Pythonu.</li>
+</ul>
+<details class="hint"><summary>Nápověda</summary><div><p>Pixel je políčko v mřížce, ne bod v rovině. Má celé číslo řádku a sloupce. Pro velikost použij vzorec z minulého cvičení: šířka × výška × 3 bajty.</p></div></details>
+<details class="sol"><summary>Řešení</summary><div><p>Pixel s číslem sloupce 3,7 neexistuje. Rozhodnout, jestli z 3,7 bude pixel 3, nebo 4, je přesně ta práce, kterou rasterizace dělá, a <code>put_pixel</code> ji za tebe dělat nebude.</p><p>Pixely mimo plátno <code>put_pixel</code> tiše přeskočí. Tvary tedy mohou z plátna přečnívat a program nespadne. Tomu se říká <em>ořezání</em> (clipping).</p><p>Plátno má 48 × 32 = 1 536 pixelů, nekomprimovaně 1 536 × 3 = 4 608 bajtů.</p><p><code>to_pixel(2.5)</code> vrátí 3, ale <code>round(2.5)</code> vrátí 2. Python zaokrouhluje přesné půlky k sudému číslu („bankéřské zaokrouhlování“), takže 3,5 dá 4, ale 2,5 dá 2. U čar by to dělalo nepravidelné schůdky, proto v celém cvičení používej <code>to_pixel</code>.</p></div></details>
+</section><section id="u2" class="task">
+<div class="task-head"><h2><span class="num">2</span> Naivní úsečka</h2><span class="time">8 min</span></div>
+<p>Doplň funkci <code>draw_line_naive(img, x0, y0, x1, y1, color)</code> přes rovnici přímky ze základní školy:</p>
+<p><code>y = k · x + q</code>, kde směrnice <code>k = (y1 − y0) / (x1 − x0)</code> a posun <code>q = y0 − k · x0</code>.</p>
+<p>Pro každé celé <code>x</code> od <code>x0</code> do <code>x1</code> spočítej <code>y</code>, zaokrouhli ho funkcí <code>to_pixel</code> a obarvi pixel. Pak klikni na <em>Naive</em>.</p>
+<p><strong>Co máš vidět:</strong> vějíř nebude celý. Najdi <strong>tři různé chyby</strong> a u každé vysvětli, proč nastala. Jedna z nich je vidět jen ve stavovém řádku.</p>
+<details class="hint"><summary>Nápověda</summary><div><p>Cyklus je <code>for x in range(x0, x1 + 1)</code>. Plus jedna proto, že <code>range</code> poslední hodnotu nezahrnuje, a koncový bod chceme nakreslit. Při hledání chyb si všimni: kolik pixelů dostane strmá čára? Co udělá <code>range(24, 5)</code>? Čemu se rovná <code>x1 − x0</code> u svislé čáry?</p></div></details>
+<details class="sol"><summary>Řešení</summary><div><pre><code class="language-python">def draw_line_naive(img, x0, y0, x1, y1, color=INK):
+    k = (y1 - y0) / (x1 - x0)
+    q = y0 - k * x0
+    for x in range(x0, x1 + 1):
+        y = k * x + q
+        put_pixel(img, x, to_pixel(y), color)</code></pre>
+<p>Tři chyby:</p>
+<ol>
+  <li><strong>Strmé čáry mají díry.</strong> Pro každé <code>x</code> se kreslí právě jeden pixel. Strmá čára ale na jeden krok v <code>x</code> vystoupá o několik pixelů v <code>y</code>, takže se mezi nimi nic nenakreslí.</li>
+  <li><strong>Čáry vedoucí doleva chybí úplně.</strong> Když je <code>x1 &lt; x0</code>, je <code>range(x0, x1 + 1)</code> prázdný a cyklus neproběhne ani jednou.</li>
+  <li><strong>Svislé čáry spadnou</strong> na <code>ZeroDivisionError</code>, protože <code>x1 − x0 = 0</code>. Svislá přímka nemá směrnici, v rovnici <code>y = kx + q</code> ji vůbec zapsat nejde.</li>
+</ol>
+<p>Ze všech chyb plyne jedno poučení: krokovat po ose <code>x</code> je dobré jen pro „ploché“ čáry. Stavový řádek ukazuje také počet volání <code>put_pixel</code>. Zapamatuj si ho a porovnej s dalším úkolem.</p></div></details>
+</section><section id="u3" class="task">
+<div class="task-head"><h2><span class="num">3</span> Úsečka do všech směrů</h2><span class="time">8 min</span></div>
+<p>Oprav všechny tři chyby najednou. Doplň <code>draw_line_dda(img, x0, y0, x1, y1, color)</code> takto:</p>
+<ol>
+  <li>Spočítej <code>dx = x1 − x0</code>, <code>dy = y1 − y0</code> a počet kroků <code>steps = max(|dx|, |dy|)</code>. Krokuješ tedy po té ose, ve které je čára delší.</li>
+  <li>V kroku <code>i</code> (od 0 do <code>steps</code>) je bod úsečky <code>x = x0 + i · dx / steps</code>, <code>y = y0 + i · dy / steps</code>. Oba zaokrouhli a obarvi pixel.</li>
+  <li>Nezapomeň na případ, kdy je začátek i konec stejný bod (<code>steps = 0</code>).</li>
+</ol>
+<p><strong>Co máš vidět:</strong> celý vějíř, všechny čáry bez děr, a žádná chyba ve stavovém řádku. Tento postup se jmenuje <strong>DDA</strong> (Digital Differential Analyzer).</p>
+<details class="hint"><summary>Nápověda</summary><div><p>Absolutní hodnotu spočítá <code>abs()</code>. Při <code>steps = 0</code> by se dělilo nulou, proto ten případ ošetři hned na začátku: obarvi jeden pixel a funkci ukonči příkazem <code>return</code>.</p></div></details>
+<details class="sol"><summary>Řešení</summary><div><pre><code class="language-python">def draw_line_dda(img, x0, y0, x1, y1, color=INK):
+    dx = x1 - x0
+    dy = y1 - y0
+    steps = max(abs(dx), abs(dy))
+    if steps == 0:                       # start == end: a single pixel
+        put_pixel(img, x0, y0, color)
+        return
+    for i in range(steps + 1):
+        x = x0 + i * dx / steps
+        y = y0 + i * dy / steps
+        put_pixel(img, to_pixel(x), to_pixel(y), color)</code></pre>
+<p>Po delší ose se posouváme vždy přesně o 1 pixel, po kratší o méně než 1. Díky tomu nevzniknou díry. Doleva i nahoru to funguje samo, protože <code>dx</code> a <code>dy</code> mohou být záporné, a svislá čára už nedělí nulou.</p><p>Čára má vždy přesně <code>steps + 1</code> pixelů. Proto <code>put_pixel</code> běží víckrát než u naivní verze, i když čáry nejsou o nic delší: naivní verze je kreslila neúplně.</p><p>Takhle zhruba kreslí čáru každý program. Ve skutečnosti se používá rychlejší varianta, která místo desetinných čísel počítá jen s celými. Najdeš ji níž v části <a href="#z1">Pro zájemce</a>.</p></div></details>
+</section>
+
+<p class="part">Od vektoru k obrázku</p>
+<section id="u4" class="task">
+<div class="task-head"><h2><span class="num">4</span> Vyplněný kruh</h2><span class="time">8 min</span></div>
+<p>Doplň <code>fill_circle(img, cx, cy, r, color)</code>. Pixel patří do kruhu, když jeho střed leží uvnitř, tedy když platí</p>
+<p><code>(x − cx)² + (y − cy)² ≤ r²</code></p>
+<p>To je Pythagorova věta: vzdálenost středu pixelu od středu kruhu je nejvýš <code>r</code>. Netestuj celé plátno, jen čtverec kolem kruhu od <code>cx − r</code> do <code>cx + r</code> (a stejně pro <code>y</code>). Pak klikni na <em>Circles</em>.</p>
+<p><strong>Otázka</strong> (vrať se k ní po úkolu 5): slunce ve scéně má poloměr přesně 4 a nahoře, dole a po stranách má „čudlík“, jeden osamělý pixel. Proč? Co se stane, když v podmínce použiješ <code>&lt;</code> místo <code>≤</code>?</p>
+<details class="hint"><summary>Nápověda</summary><div><p>Střed i poloměr mohou být desetinná čísla, ale <code>range</code> potřebuje celá. Použij <code>math.floor(cy - r)</code> a <code>math.ceil(cy + r) + 1</code>. Modul <code>math</code> je v kostře už importovaný.</p></div></details>
+<details class="sol"><summary>Řešení</summary><div><pre><code class="language-python">def fill_circle(img, cx, cy, r, color=INK):
+    for y in range(math.floor(cy - r), math.ceil(cy + r) + 1):
+        for x in range(math.floor(cx - r), math.ceil(cx + r) + 1):
+            if (x - cx) ** 2 + (y - cy) ** 2 &lt;= r ** 2:
+                put_pixel(img, x, y, color)</code></pre>
+<p>Testujeme jen čtverec kolem kruhu, protože ostatní pixely kruhu nepatří. U plátna 48 × 32 a malého kruhu je to rozdíl desítek oproti 1 536 testům na kruh.</p><p>Čudlíky jsou pixely <code>(cx ± 4, cy)</code> a <code>(cx, cy ± 4)</code>. Jejich střed leží <em>přesně</em> na kružnici, takže podmínka <code>≤</code> je zahrne, ale jejich sousedé už venku jsou. S <code>&lt;</code> zmizí. Na tomhle příkladu je vidět, jak rasterizace závisí na drobných rozhodnutích o tom, co je „uvnitř“.</p></div></details>
+</section>
+<section id="u5" class="task">
+<div class="task-head"><h2><span class="num">5</span> Mini prohlížeč SVG</h2><span class="time">10 min</span></div>
+<p>V kostře je proměnná <code>SCENE</code>, obrázek domku popsaný jako seznam tvarů. Je to totéž, co by v souboru SVG vypadalo takto:</p>
+<pre><code class="language-markup">&lt;svg viewBox="0 0 48 32" xmlns="http://www.w3.org/2000/svg"&gt;
+  &lt;line x1="1" y1="27" x2="46" y2="27" stroke="green"/&gt;
+  &lt;polygon points="8,27 8,15 24,15 24,27" fill="none" stroke="brown"/&gt;
+  &lt;polygon points="6,15 16,5 26,15" fill="none" stroke="red"/&gt;
+  &lt;polygon points="13,27 13,20 18,20 18,27" fill="none" stroke="brown"/&gt;
+  &lt;line x1="37" y1="27" x2="37" y2="21" stroke="brown"/&gt;
+  &lt;circle cx="37" cy="18" r="3.5" fill="green"/&gt;
+  &lt;circle cx="40" cy="7" r="4" fill="orange"/&gt;
+&lt;/svg&gt;</code></pre>
+<p>Souřadnice jsou v jednotkách <code>viewBox</code>, tedy na „papíře“ 48 × 32, ne v pixelech. Doplň <code>render_scene(img, scene, scale)</code>:</p>
+<ol>
+  <li>Projdi seznam tvarů. První položka každého tvaru říká, o jaký tvar jde: <code>"line"</code>, <code>"polygon"</code>, nebo <code>"circle"</code>.</li>
+  <li>Každou souřadnici vynásob <code>scale</code>. U čar a mnohoúhelníků ji pak zaokrouhli <code>to_pixel</code> a kresli svou funkcí <code>draw_line_dda</code>.</li>
+  <li>Mnohoúhelník je uzavřený: spoj každý bod s dalším a poslední bod s prvním.</li>
+  <li>Kruhy kresli svou funkcí <code>fill_circle</code>. U kruhu se nezaokrouhluje, střed i poloměr smí být desetinné.</li>
+</ol>
+<p>Klikni na <em>Scene</em> a potom několikrát na <em>Resolution +</em>. <strong>Otázky:</strong> Co se mezi rozlišeními změnilo a co zůstalo stejné? Proč obrázek zůstává ostrý? Ulož si SVG výše do souboru <code>domek.svg</code>, otevři ho v prohlížeči a zvětšuj ho klávesou Ctrl + plus. Co prohlížeč dělá při každém zvětšení?</p>
+<details class="hint"><summary>Nápověda</summary><div><p>Tvar rozbalíš podle typu, třeba <code>_, x0, y0, x1, y1, color = shape</code> pro úsečku. U mnohoúhelníku pomůže index <code>(i + 1) % len(points)</code>: pro poslední bod vyjde 0, tedy první bod.</p></div></details>
+<details class="sol"><summary>Řešení</summary><div><pre><code class="language-python">def render_scene(img, scene, scale):
+    for shape in scene:
+        kind = shape[0]
+        if kind == "line":
+            _, x0, y0, x1, y1, color = shape
+            draw_line_dda(img, to_pixel(x0 * scale), to_pixel(y0 * scale),
+                          to_pixel(x1 * scale), to_pixel(y1 * scale), color)
+        elif kind == "polygon":
+            _, points, color = shape
+            pixels = [(to_pixel(x * scale), to_pixel(y * scale)) for x, y in points]
+            for i in range(len(pixels)):
+                xa, ya = pixels[i]
+                xb, yb = pixels[(i + 1) % len(pixels)]
+                draw_line_dda(img, xa, ya, xb, yb, color)
+        elif kind == "circle":
+            _, cx, cy, r, color = shape
+            fill_circle(img, cx * scale, cy * scale, r * scale, color)</code></pre>
+<p><strong>Stejný zůstal popis scény</strong>, seznam <code>SCENE</code> se nezměnil ani o číslo. <strong>Změnil se počet pixelů</strong>, do kterých se popis převedl: při 4× rozlišení je jich 16× víc a schůdky na střeše jsou čtyřikrát menší.</p><p>Přesně tohle dělá prohlížeč se souborem SVG:</p>
+<ol>
+  <li><strong>Načte</strong> soubor, což je obyčejný text (XML), a z něj seznam tvarů.</li>
+  <li><strong>Přepočítá souřadnice</strong> z <code>viewBox</code> na pixely obrazovky podle velikosti okna, zoomu a hustoty displeje. To je tvoje násobení <code>scale</code>.</li>
+  <li><strong>Rasterizuje</strong> každý tvar, tedy rozhodne, které pixely obarvit (obrys, výplň), a hrany vyhladí (viz <a href="#z2">Pro zájemce</a>).</li>
+  <li><strong>Složí</strong> výsledek s tím, co je na stránce pod obrázkem.</li>
+</ol>
+<p>Při každém zvětšení proběhne rasterizace znovu, s větším <code>scale</code>. Proto je SVG ostré při jakémkoli zvětšení. PNG se při zvětšení nepřepočítá, protože už žádný popis tvarů nemá, má jen hotové pixely, a ty se roztáhnou.</p></div></details>
+</section>
+<p class="part">Pro zájemce</p>
+<section id="z1" class="task">
+<div class="task-head"><h2>Bresenhamův algoritmus</h2><span class="time">čtení</span></div>
+<p>Tlačítko <em>Bresenham</em> funguje od začátku. Kreslí ho hotová funkce <code>draw_line_bresenham</code> v kostře. Výsledek je stejný jako u tvé DDA, ale algoritmus (1962) <strong>nepotřebuje desetinná čísla ani dělení</strong>. Proto ho dodnes najdeš v ovladačích malých displejů, plotterech a 3D tiskárnách, kde je málo výkonu.</p>
+<p><strong>Myšlenka</strong> pro plochou čáru doprava dolů: jdeš vždy o pixel doprava a rozhoduješ jen, jestli <code>y</code> zůstane, nebo se posune o 1. Proměnná <code>error</code> si pamatuje, o kolik přesná přímka uteče od nakresleného pixelu. Každý krok přibude <code>dy / dx</code>, a jakmile je to aspoň půl pixelu, posuneš se o řádek a odečteš 1. Trik je, že se všechno vynásobí číslem <code>2 · dx</code>. Pak zbudou jen celá čísla: „přibude <code>dy / dx</code>“ se změní na <code>error += 2 * dy</code> a „půl pixelu“ na <code>dx</code>.</p>
+<p><strong>Otázky:</strong> Přečti si funkci v kostře. Kde se v ní prohazuje <code>x</code> a <code>y</code> a proč? Proč se kreslí vždy zleva doprava? Klikni na <em>DDA</em> a <em>Bresenham</em> a porovnej obrázky i počet volání <code>put_pixel</code>.</p>
+<details class="sol"><summary>Odpovědi</summary><div><p>Strmá čára (<code>|dy| &gt; |dx|</code>) se kreslí, jako by byla plochá: prohodí se role <code>x</code> a <code>y</code> a při kreslení se prohodí zpátky. Čára doleva se nakreslí jako tatáž čára doprava, protože se prohodí začátek a konec. Díky tomu stačí vyřešit jediný případ a ostatní se na něj převedou.</p><p>Obrázky vyjdou stejně a počet pixelů také. Rozdíl o pixel může vzniknout jen tam, kde přesná přímka prochází přesně polovinou mezi dvěma pixely. Desetinná čísla počítač navíc ukládá nepřesně (zkus v Pythonu <code>0.1 + 0.2</code>), celá čísla počítá přesně a na jednoduchém hardwaru rychleji.</p></div></details>
+</section><section id="z2" class="task">
+<div class="task-head"><h2>Vyhlazování hran</h2><span class="time">čtení</span></div>
+<p>Pixel na okraji kruhu je zčásti uvnitř a zčásti venku. Tvoje <code>fill_circle</code> ho buď celý obarví, nebo vůbec, odtud schůdky. <strong>Vyhlazování</strong> (antialiasing) ho obarví <em>částečně</em>, podle toho, jak velká část z něj v kruhu leží.</p>
+<p>Hotová funkce <code>fill_circle_aa</code> to dělá takto: každý pixel rozdělí na mřížku 4 × 4 malých bodů a spočítá, kolik z nich je v kruhu. Když je to třeba 8 ze 16, obarví pixel napůl, tedy barvou přesně mezi pozadím a kruhem.</p>
+<p>Klikni na <em>Circles</em> a <em>AA circles</em>, vypni <em>Grid</em> a odstup od monitoru. Který kruh vypadá kulatěji? <strong>Otázky:</strong> Kolikrát víc testů dělá vyhlazený kruh? Kde jinde jsi vyhlazování viděl?</p>
+<details class="sol"><summary>Odpovědi</summary><div><p>Z blízka vypadá okraj vyhlazeného kruhu rozmazaně, ale z dálky oko vidí hladkou křivku. Pixely jsou pořád stejně velké, jen nesou víc informace o tom, kudy hrana vede.</p><p>Je to 16 testů na pixel místo jednoho. Této metodě se říká <strong>supersampling</strong>. Vyhlazování vidíš všude: písmo na obrazovce, každé SVG v prohlížeči, hry (volba „anti-aliasing“, 4×, 8×). Ve hrách se dá vypnout proto, že stojí výkon.</p></div></details>
+</section>
+
+<section id="maturita">
+<h2>K maturitě</h2>
+<div class="note mat"><b class="lbl">Co bys měl umět vysvětlit</b>
+<ul>
+  <li>Co je rasterizace a proč ji každý vektorový obrázek před zobrazením potřebuje.</li>
+  <li>Co dělá prohlížeč, když zobrazuje SVG: načte popis tvarů, přepočítá souřadnice na pixely, rasterizuje s vyhlazením, složí s okolím. Při zvětšení proběhne rasterizace znovu.</li>
+  <li>Proč vektor při zvětšení neztrácí kvalitu a rastr ano.</li>
+  <li>Co je aliasing (schůdky) a jak funguje antialiasing.</li>
+  <li>Proč naivní kreslení přes <code>y = kx + q</code> nestačí a jak to řeší krokování po delší ose.</li>
+</ul>
+</div>
+</section>
+<p class="foot">Hotovo? Zkus obrys kružnice (jen pixely, jejichž vzdálenost od středu je zhruba <code>r</code>), tlustou čáru nebo vyplněný trojúhelník. Teorie o vektorové a rastrové grafice je ve <a href="09_pocitacova_grafika_studijni_text.html">studijním textu</a>.</p>
+</main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" data-manual></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script>
+(function () {
+  try { if (window.Prism) Prism.highlightAll(); } catch (e) {}
+  if (window.matchMedia('(max-width: 900px)').matches) { var d = document.querySelector('.toc details'); if (d) d.open = false; }
+})();
+</script>
+</body>
+</html>
